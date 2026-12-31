@@ -1373,12 +1373,16 @@
     const GSHEET_CONFIG_KEY = 'ghealthcare_gsheet_url_v1';
     const GSHEET_SPREADSHEET_ID = '1dLDsoTJG7SdsyrypXXW7JQTeCwHKpmIteq_bmb2CxzM';
     const GSHEET_SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1dLDsoTJG7SdsyrypXXW7JQTeCwHKpmIteq_bmb2CxzM/edit?gid=1747550128#gid=1747550128';
-    let gsheetWebhookUrl = '';
+    const DEFAULT_GSHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyStg7tSWSwE3IqnEauDOnfSticiXn4UfFYT24NfhFxnMjEgznPqW-wm3JsE_9MYp6zAg/exec';
+    let gsheetWebhookUrl = DEFAULT_GSHEET_WEBHOOK_URL;
     let gsheetSyncTimer = null;
     let gsheetPollInterval = null;
     let isPushingToGSheet = false;
     let lastGSheetFingerprint = '';
-    try { gsheetWebhookUrl = localStorage.getItem(GSHEET_CONFIG_KEY) || ''; } catch (e) { /* ignore */ }
+    try {
+      const savedSheetUrl = localStorage.getItem(GSHEET_CONFIG_KEY);
+      if (savedSheetUrl !== null && savedSheetUrl.trim()) gsheetWebhookUrl = savedSheetUrl.trim();
+    } catch (e) { /* ignore */ }
 
     const GOOGLE_APPS_SCRIPT_CODE = `// =========================================================================
 // G-HEALTH CARE PT. GRAHA PRIMA ENERGY — AUTO-SYNC 2 ARAH (WEBSITE <-> SHEETS)
@@ -5343,7 +5347,7 @@ Deno.serve(async (req) => {
         startMorphLoading(btn);
         const redirectTo = (window.location.origin && window.location.origin !== 'null')
           ? (window.location.origin + window.location.pathname)
-          : 'https://g-health-care.vercel.app';
+          : 'https://ghealth.gsmartjobsitegamjo.com';
         const { error } = await supabaseClient.auth.resetPasswordForEmail(u.email, { redirectTo });
         if (error) {
           resetMorphButton(btn);
