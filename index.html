@@ -502,11 +502,14 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <select id="dash-dept-filter" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
                     <option value="ALL">Semua Departemen</option>
-                    <option value="Produksi">Produksi</option>
-                    <option value="IT & Engineering">IT & Engineering</option>
-                    <option value="Finance & HR">Finance & HR</option>
-                    <option value="Logistik">Logistik</option>
-                    <option value="Sales & Ops">Sales & Ops</option>
+                    <option value="Management">Management</option>
+                    <option value="Departemen SHE">Departemen SHE</option>
+                    <option value="Departemen HR / GA">Departemen HR / GA</option>
+                    <option value="Departemen Produksi">Departemen Produksi</option>
+                    <option value="Departemen Plant">Departemen Plant</option>
+                    <option value="Departemen Logistik">Departemen Logistik</option>
+                    <option value="Departemen Engineering">Departemen Engineering</option>
+                    <option value="Vendor">Vendor</option>
                   </select>
                   <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
                     <button id="chart-type-pie" type="button" class="px-2.5 py-1 rounded-md font-semibold bg-white text-teal-700 shadow-sm transition">Pie</button>
@@ -590,12 +593,15 @@
                   <input id="hr-search-input" type="text" placeholder="Cari nama karyawan, NIK, atau obat..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500" />
                 </div>
                 <select id="hr-dept-filter" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                  <option value="ALL">Semua Dept</option>
-                  <option value="Produksi">Produksi</option>
-                  <option value="IT & Engineering">IT & Engineering</option>
-                  <option value="Finance & HR">Finance & HR</option>
-                  <option value="Logistik">Logistik</option>
-                  <option value="Sales & Ops">Sales & Ops</option>
+                  <option value="ALL">Semua Departemen</option>
+                  <option value="Management">Management</option>
+                  <option value="Departemen SHE">Departemen SHE</option>
+                  <option value="Departemen HR / GA">Departemen HR / GA</option>
+                  <option value="Departemen Produksi">Departemen Produksi</option>
+                  <option value="Departemen Plant">Departemen Plant</option>
+                  <option value="Departemen Logistik">Departemen Logistik</option>
+                  <option value="Departemen Engineering">Departemen Engineering</option>
+                  <option value="Vendor">Vendor</option>
                 </select>
                 <select id="hr-diag-filter" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
                   <option value="ALL">Semua Diagnosa</option>
@@ -953,12 +959,18 @@
                   <div>
                     <label class="block font-semibold text-slate-700 mb-1">Departemen</label>
                     <select name="dept" class="w-full px-3 py-2 rounded-xl border border-slate-200">
-                      <option value="Produksi">Produksi</option>
-                      <option value="IT & Engineering">IT & Engineering</option>
-                      <option value="Finance & HR">Finance & HR</option>
-                      <option value="Logistik">Logistik</option>
-                      <option value="Sales & Ops">Sales & Ops</option>
+                      <option value="Management">Management</option>
+                      <option value="Departemen SHE">Departemen SHE</option>
+                      <option value="Departemen HR / GA">Departemen HR / GA</option>
+                      <option value="Departemen Produksi" selected>Departemen Produksi</option>
+                      <option value="Departemen Plant">Departemen Plant</option>
+                      <option value="Departemen Logistik">Departemen Logistik</option>
+                      <option value="Departemen Engineering">Departemen Engineering</option>
+                      <option value="Vendor">Vendor (Input Manual)</option>
                     </select>
+                    <div class="vendor-manual-wrap hidden mt-1.5">
+                      <input name="dept_vendor_manual" type="text" placeholder="Ketik nama Vendor (contoh: PT. Mitra Jaya)" class="w-full px-3 py-2 rounded-xl border border-violet-300 bg-violet-50/40 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                    </div>
                   </div>
                   <div>
                     <label class="block font-semibold text-slate-700 mb-1">Nomor WA Aktif</label>
@@ -1023,12 +1035,14 @@
                 </div>
                 <select id="emp-dept-filter" class="text-xs sm:text-sm bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-700">
                   <option value="ALL">Semua Departemen</option>
-                  <option value="Produksi">Produksi</option>
-                  <option value="IT & Engineering">IT & Engineering</option>
-                  <option value="Finance & HR">Finance & HR</option>
-                  <option value="Logistik">Logistik</option>
-                  <option value="Sales & Ops">Sales & Ops</option>
-                  <option value="SHE Department">SHE Department</option>
+                  <option value="Management">Management</option>
+                  <option value="Departemen SHE">Departemen SHE</option>
+                  <option value="Departemen HR / GA">Departemen HR / GA</option>
+                  <option value="Departemen Produksi">Departemen Produksi</option>
+                  <option value="Departemen Plant">Departemen Plant</option>
+                  <option value="Departemen Logistik">Departemen Logistik</option>
+                  <option value="Departemen Engineering">Departemen Engineering</option>
+                  <option value="Vendor">Vendor</option>
                 </select>
               </div>
               <button id="emp-add-btn" type="button" class="neu-btn inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition shrink-0">
@@ -1099,56 +1113,125 @@
       'Unfit / SKS': '#e11d48'
     };
 
+    const GPE_DEPARTMENTS = [
+      'Management',
+      'Departemen SHE',
+      'Departemen HR / GA',
+      'Departemen Produksi',
+      'Departemen Plant',
+      'Departemen Logistik',
+      'Departemen Engineering',
+      'Vendor'
+    ];
+
     const DEPT_COLORS = {
-      'Produksi': '#0d9488',
-      'IT & Engineering': '#6366f1',
-      'Finance & HR': '#f59e0b',
-      'Logistik': '#0284c7',
-      'Sales & Ops': '#ec4899'
+      'Management': '#0f766e',
+      'Departemen SHE': '#16a34a',
+      'Departemen HR / GA': '#f59e0b',
+      'Departemen Produksi': '#0d9488',
+      'Departemen Plant': '#0284c7',
+      'Departemen Logistik': '#ea580c',
+      'Departemen Engineering': '#6366f1',
+      'Vendor': '#8b5cf6'
     };
+
+    function getDeptColor(dept) {
+      if (!dept) return '#64748b';
+      if (DEPT_COLORS[dept]) return DEPT_COLORS[dept];
+      if (String(dept).startsWith('Vendor')) return DEPT_COLORS['Vendor'];
+      return '#64748b';
+    }
+
+    function matchDeptFilter(itemDept, filterVal) {
+      if (!filterVal || filterVal === 'ALL') return true;
+      if (filterVal === 'Vendor') return itemDept === 'Vendor' || String(itemDept || '').startsWith('Vendor');
+      return itemDept === filterVal;
+    }
+
+    function renderDeptSelectHtml(selectedDept = 'Departemen Produksi') {
+      const isVendor = selectedDept && (selectedDept === 'Vendor' || String(selectedDept).startsWith('Vendor'));
+      const vendorText = String(selectedDept || '').replace(/^Vendor\s*-\s*/i, '').trim();
+      const opts = GPE_DEPARTMENTS.map(d => {
+        const label = d === 'Vendor' ? 'Vendor (Input Manual)' : d;
+        const sel = (isVendor && d === 'Vendor') || (!isVendor && selectedDept === d) ? 'selected' : '';
+        return `<option value="${d}" ${sel}>${label}</option>`;
+      }).join('');
+      return `
+        <select name="dept" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          ${opts}
+        </select>
+        <div class="vendor-manual-wrap ${isVendor ? '' : 'hidden'} mt-2">
+          <input name="dept_vendor_manual" type="text" value="${isVendor && vendorText && vendorText !== 'Vendor' ? escapeHtml(vendorText) : ''}" placeholder="Ketik nama Vendor (contoh: PT. Mitra Jaya)" class="w-full px-3 py-2 rounded-xl border border-violet-300 bg-violet-50/40 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" ${isVendor ? 'required' : ''} />
+        </div>
+      `;
+    }
+
+    function bindVendorManualToggle(formEl) {
+      if (!formEl) return;
+      const sel = formEl.querySelector('select[name="dept"]');
+      const wrap = formEl.querySelector('.vendor-manual-wrap');
+      const inp = formEl.querySelector('input[name="dept_vendor_manual"]');
+      if (!sel || !wrap || !inp) return;
+      const sync = () => {
+        const isV = sel.value === 'Vendor';
+        wrap.classList.toggle('hidden', !isV);
+        inp.required = isV;
+        if (isV && !inp.value) inp.focus();
+      };
+      sel.addEventListener('change', sync);
+    }
+
+    function resolveDeptValue(fd) {
+      const base = fd.get('dept') || 'Departemen Produksi';
+      if (base === 'Vendor') {
+        const manual = (fd.get('dept_vendor_manual') || '').trim();
+        return manual ? `Vendor - ${manual}` : 'Vendor';
+      }
+      return base;
+    }
 
     function getDefaultState() {
       return {
         records: [
-          { id: 'HR-101', nik: 'EMP-2041', name: 'Budi Santoso', phone: '081234561001', dept: 'Produksi', date: '2026-12-30', diagnosis: 'ISPA', status: 'Fit with Note', doctor: 'dr. Rina Wijaya', medicine: 'Paracetamol 500mg, Ambroxol', bp: '120/80', notes: 'Batuk ringan 2 hari, disarankan pakai masker di area produksi.' },
-          { id: 'HR-102', nik: 'EMP-1182', name: 'Siti Rahmawati', phone: '081234561002', dept: 'Finance & HR', date: '2026-12-30', diagnosis: 'Gastritis', status: 'Fit with Note', doctor: 'dr. Rina Wijaya', medicine: 'Antasida Doen, Omeprazole 20mg', bp: '115/75', notes: 'Nyeri ulu hati karena telat makan saat tutup buku akhir tahun.' },
-          { id: 'HR-103', nik: 'EMP-3094', name: 'Andi Pratama', phone: '081298762003', dept: 'Logistik', date: '2026-12-29', diagnosis: 'Cedera Ringan', status: 'Monitoring', doctor: 'dr. Hendra Kusuma', medicine: 'Natrium Diklofenak, Gel Pendingin', bp: '125/82', notes: 'Terkilir pergelangan tangan kanan saat bongkar muat, kontrol 3 hari lagi.' },
-          { id: 'HR-104', nik: 'EMP-1055', name: 'Dewi Lestari', phone: '081345671004', dept: 'IT & Engineering', date: '2026-12-29', diagnosis: 'Kelelahan & Stres', status: 'Fit with Note', doctor: 'dr. Rina Wijaya', medicine: 'Vitamin B-Complex, Magnesium', bp: '118/78', notes: 'Kurang tidur dan tegang leher, edukasi ergonomi & istirahat cukup.' },
-          { id: 'HR-105', nik: 'EMP-2210', name: 'Hendra Wijaya', phone: '081288993005', dept: 'Produksi', date: '2026-12-28', diagnosis: 'Hipertensi', status: 'Monitoring', doctor: 'dr. Hendra Kusuma', medicine: 'Amlodipine 5mg (rutin)', bp: '154/96', notes: 'Tekanan darah meningkat, masuk daftar pemantauan harian klinik.' },
-          { id: 'HR-106', nik: 'EMP-4012', name: 'Rizky Ramadhan', phone: '081577884006', dept: 'Sales & Ops', date: '2026-12-28', diagnosis: 'ISPA', status: 'Unfit / SKS', doctor: 'dr. Rina Wijaya', medicine: 'Paracetamol, Cetirizine, Vitamin C', bp: '122/80', notes: 'Demam 38.4°C, diberikan SKS istirahat 2 hari.' },
-          { id: 'HR-107', nik: 'EMP-1420', name: 'Nadia Putri', phone: '081122335007', dept: 'Finance & HR', date: '2026-12-27', diagnosis: 'MCU Rutin', status: 'Fit', doctor: 'dr. Rina Wijaya', medicine: '-', bp: '112/74', notes: 'Hasil MCU tahunan dalam batas normal seluruh parameter.' },
-          { id: 'HR-108', nik: 'EMP-2315', name: 'Agus Setiawan', phone: '081266556008', dept: 'Produksi', date: '2026-12-26', diagnosis: 'ISPA', status: 'Fit', doctor: 'dr. Hendra Kusuma', medicine: 'OBH Sirup, Vitamin C', bp: '120/78', notes: 'Gejala flu ringan membaik setelah terapi.' },
-          { id: 'HR-109', nik: 'EMP-3118', name: 'Fajar Nugroho', phone: '081399007009', dept: 'Logistik', date: '2026-12-25', diagnosis: 'Hipertensi', status: 'Monitoring', doctor: 'dr. Hendra Kusuma', medicine: 'Candesartan 8mg', bp: '148/92', notes: 'Kontrol rutin tekanan darah, kurangi konsumsi garam & kafein.' },
-          { id: 'HR-110', nik: 'EMP-1877', name: 'Clara Wijaya', phone: '081244558010', dept: 'IT & Engineering', date: '2026-12-24', diagnosis: 'Gastritis', status: 'Fit', doctor: 'dr. Rina Wijaya', medicine: 'Sucralfate Sirup', bp: '110/70', notes: 'Keluhan maag mereda, pola makan sudah diperbaiki.' },
-          { id: 'HR-111', nik: 'EMP-4099', name: 'Dimas Saputra', phone: '081377669011', dept: 'Sales & Ops', date: '2026-12-23', diagnosis: 'Kelelahan & Stres', status: 'Fit with Note', doctor: 'dr. Rina Wijaya', medicine: 'Multivitamin', bp: '124/80', notes: 'Migrain ringan pasca perjalanan dinas luar kota.' },
-          { id: 'HR-112', nik: 'EMP-2501', name: 'Taufik Hidayat', phone: '081255441012', dept: 'Produksi', date: '2026-12-22', diagnosis: 'Cedera Ringan', status: 'Fit', doctor: 'dr. Hendra Kusuma', medicine: 'Povidone Iodine, Kasa Steril', bp: '122/80', notes: 'Luka gores ringan jari kiri, sudah dibersihkan dan ditutup.' },
-          { id: 'HR-113', nik: 'EMP-1604', name: 'Rina Marlina', phone: '081188771013', dept: 'IT & Engineering', date: '2026-12-21', diagnosis: 'MCU Rutin', status: 'Fit', doctor: 'dr. Rina Wijaya', medicine: '-', bp: '116/76', notes: 'Fit to work, kolesterol dan gula darah normal.' },
-          { id: 'HR-114', nik: 'EMP-2903', name: 'Yusuf Maulana', phone: '081322111014', dept: 'Logistik', date: '2026-12-20', diagnosis: 'ISPA', status: 'Fit', doctor: 'dr. Hendra Kusuma', medicine: 'Paracetamol, Lozenges', bp: '118/78', notes: 'Radang tenggorokan ringan, sudah sembuh.' }
+          { id: 'HR-101', nik: 'EMP-2041', name: 'Budi Santoso', phone: '081234561001', dept: 'Departemen Produksi', date: '2026-12-30', diagnosis: 'ISPA', status: 'Fit with Note', doctor: 'dr. Annisa', medicine: 'Paracetamol 500mg, Ambroxol', bp: '120/80', spo2: '98%', complaint: 'Batuk ringan & tenggorokan gatal sejak 2 hari lalu', treatment: 'Pemberian Obat', treatment_detail: 'Paracetamol 500mg 3x1, Ambroxol 3x1', notes: 'Batuk ringan 2 hari, disarankan pakai masker di area produksi.' },
+          { id: 'HR-102', nik: 'EMP-1182', name: 'Siti Rahmawati', phone: '081234561002', dept: 'Departemen HR / GA', date: '2026-12-30', diagnosis: 'Gastritis', status: 'Fit with Note', doctor: 'dr. Annisa', medicine: 'Antasida Doen, Omeprazole 20mg', bp: '115/75', notes: 'Nyeri ulu hati karena telat makan saat tutup buku akhir tahun.' },
+          { id: 'HR-103', nik: 'EMP-3094', name: 'Andi Pratama', phone: '081298762003', dept: 'Departemen Logistik', date: '2026-12-29', diagnosis: 'Cedera Ringan', status: 'Monitoring', doctor: 'dr. Annisa', medicine: 'Natrium Diklofenak, Gel Pendingin', bp: '125/82', notes: 'Terkilir pergelangan tangan kanan saat bongkar muat, kontrol 3 hari lagi.' },
+          { id: 'HR-104', nik: 'EMP-1055', name: 'Dewi Lestari', phone: '081345671004', dept: 'Departemen Engineering', date: '2026-12-29', diagnosis: 'Kelelahan & Stres', status: 'Fit with Note', doctor: 'dr. Annisa', medicine: 'Vitamin B-Complex, Magnesium', bp: '118/78', notes: 'Kurang tidur dan tegang leher, edukasi ergonomi & istirahat cukup.' },
+          { id: 'HR-105', nik: 'EMP-2210', name: 'Hendra Wijaya', phone: '081288993005', dept: 'Departemen Produksi', date: '2026-12-28', diagnosis: 'Hipertensi', status: 'Monitoring', doctor: 'dr. Annisa', medicine: 'Amlodipine 5mg (rutin)', bp: '154/96', spo2: '97%', complaint: 'Pusing dan tengkuk terasa berat saat mulai shift', treatment: 'Pemberian Obat, Observasi', treatment_detail: 'Obat: Amlodipine 5mg • Observasi 1 jam di klinik hingga tensi stabil', notes: 'Tekanan darah meningkat, masuk daftar pemantauan harian klinik.' },
+          { id: 'HR-106', nik: 'EMP-4012', name: 'Rizky Ramadhan', phone: '081577884006', dept: 'Departemen Plant', date: '2026-12-28', diagnosis: 'ISPA', status: 'Unfit / SKS', doctor: 'dr. Annisa', medicine: 'Paracetamol, Cetirizine, Vitamin C', bp: '122/80', spo2: '98%', complaint: 'Demam tinggi 38.4°C, badan pegal, pilek', treatment: 'Pemberian Obat, Pemberian SKS', treatment_detail: 'Obat: Paracetamol, Cetirizine, Vitamin C • SKS Istirahat 2 hari', notes: 'Demam 38.4°C, diberikan SKS istirahat 2 hari.' },
+          { id: 'HR-107', nik: 'EMP-1420', name: 'Nadia Putri', phone: '081122335007', dept: 'Departemen SHE', date: '2026-12-27', diagnosis: 'MCU Rutin', status: 'Fit', doctor: 'dr. Annisa', medicine: '-', bp: '112/74', notes: 'Hasil MCU tahunan dalam batas normal seluruh parameter.' },
+          { id: 'HR-108', nik: 'EMP-2315', name: 'Agus Setiawan', phone: '081266556008', dept: 'Departemen Plant', date: '2026-12-26', diagnosis: 'ISPA', status: 'Fit', doctor: 'dr. Annisa', medicine: 'OBH Sirup, Vitamin C', bp: '120/78', notes: 'Gejala flu ringan membaik setelah terapi.' },
+          { id: 'HR-109', nik: 'EMP-3118', name: 'Fajar Nugroho', phone: '081399007009', dept: 'Departemen Logistik', date: '2026-12-25', diagnosis: 'Hipertensi', status: 'Monitoring', doctor: 'dr. Annisa', medicine: 'Candesartan 8mg', bp: '148/92', notes: 'Kontrol rutin tekanan darah, kurangi konsumsi garam & kafein.' },
+          { id: 'HR-110', nik: 'EMP-1877', name: 'Clara Wijaya', phone: '081244558010', dept: 'Management', date: '2026-12-24', diagnosis: 'Gastritis', status: 'Fit', doctor: 'dr. Annisa', medicine: 'Sucralfate Sirup', bp: '110/70', notes: 'Keluhan maag mereda, pola makan sudah diperbaiki.' },
+          { id: 'HR-111', nik: 'EMP-4099', name: 'Dimas Saputra', phone: '081377669011', dept: 'Vendor - PT. Mitra Teknik', date: '2026-12-23', diagnosis: 'Kelelahan & Stres', status: 'Fit with Note', doctor: 'dr. Annisa', medicine: 'Multivitamin', bp: '124/80', notes: 'Migrain ringan pasca pekerjaan maintenance alat berat.' },
+          { id: 'HR-112', nik: 'EMP-2501', name: 'Taufik Hidayat', phone: '081255441012', dept: 'Departemen Produksi', date: '2026-12-22', diagnosis: 'Cedera Ringan', status: 'Fit', doctor: 'dr. Annisa', medicine: 'Povidone Iodine, Kasa Steril', bp: '122/80', notes: 'Luka gores ringan jari kiri, sudah dibersihkan dan ditutup.' },
+          { id: 'HR-113', nik: 'EMP-1604', name: 'Rina Marlina', phone: '081188771013', dept: 'Departemen Engineering', date: '2026-12-21', diagnosis: 'MCU Rutin', status: 'Fit', doctor: 'dr. Annisa', medicine: '-', bp: '116/76', notes: 'Fit to work, kolesterol dan gula darah normal.' },
+          { id: 'HR-114', nik: 'EMP-2903', name: 'Yusuf Maulana', phone: '081322111014', dept: 'Departemen SHE', date: '2026-12-20', diagnosis: 'ISPA', status: 'Fit', doctor: 'dr. Annisa', medicine: 'Paracetamol, Lozenges', bp: '118/78', notes: 'Radang tenggorokan ringan, sudah sembuh.' }
         ],
         schedules: [
-          { id: 'CS-201', name: 'Hendra Wijaya', phone: '081288993005', dept: 'Produksi', type: 'Kontrol Hipertensi', date: '2026-12-31', time: '14:00', doctor: 'dr. Rina Wijaya', room: 'Poli Umum 1', status: 'Terjadwal' },
-          { id: 'CS-202', name: 'Andi Pratama', phone: '081298762003', dept: 'Logistik', type: 'Follow-up Cedera Tangan', date: '2027-01-02', time: '09:30', doctor: 'dr. Hendra Kusuma', room: 'Ruang Tindakan', status: 'Terjadwal' },
-          { id: 'CS-203', name: 'Rizky Ramadhan', phone: '081577884006', dept: 'Sales & Ops', type: 'Evaluasi Pasca SKS', date: '2027-01-02', time: '10:30', doctor: 'dr. Rina Wijaya', room: 'Poli Umum 1', status: 'Terjadwal' },
-          { id: 'CS-204', name: 'Fajar Nugroho', phone: '081399007009', dept: 'Logistik', type: 'Cek Tensi & Obat Rutin', date: '2027-01-03', time: '08:30', doctor: 'dr. Hendra Kusuma', room: 'Poli Umum 2', status: 'Terjadwal' },
-          { id: 'CS-205', name: 'Nadia Putri', phone: '081122335007', dept: 'Finance & HR', type: 'Konsultasi Hasil MCU', date: '2026-12-28', time: '11:00', doctor: 'dr. Rina Wijaya', room: 'Poli Umum 1', status: 'Selesai' },
-          { id: 'CS-206', name: 'Agus Setiawan', phone: '081266556008', dept: 'Produksi', type: 'Kontrol ISPA', date: '2026-12-27', time: '15:00', doctor: 'dr. Hendra Kusuma', room: 'Poli Umum 2', status: 'Terlewat' }
+          { id: 'CS-201', name: 'Hendra Wijaya', phone: '081288993005', dept: 'Departemen Produksi', type: 'Kontrol Hipertensi', date: '2026-12-31', time: '14:00', doctor: 'dr. Annisa', room: 'Poli Umum 1', status: 'Terjadwal' },
+          { id: 'CS-202', name: 'Andi Pratama', phone: '081298762003', dept: 'Departemen Logistik', type: 'Follow-up Cedera Tangan', date: '2027-01-02', time: '09:30', doctor: 'dr. Annisa', room: 'Ruang Tindakan', status: 'Terjadwal' },
+          { id: 'CS-203', name: 'Rizky Ramadhan', phone: '081577884006', dept: 'Departemen Plant', type: 'Evaluasi Pasca SKS', date: '2027-01-02', time: '10:30', doctor: 'dr. Annisa', room: 'Poli Umum 1', status: 'Terjadwal' },
+          { id: 'CS-204', name: 'Fajar Nugroho', phone: '081399007009', dept: 'Departemen Logistik', type: 'Cek Tensi & Obat Rutin', date: '2027-01-03', time: '08:30', doctor: 'dr. Annisa', room: 'Poli Umum 2', status: 'Terjadwal' },
+          { id: 'CS-205', name: 'Nadia Putri', phone: '081122335007', dept: 'Departemen SHE', type: 'Konsultasi Hasil MCU', date: '2026-12-28', time: '11:00', doctor: 'dr. Annisa', room: 'Poli Umum 1', status: 'Selesai' },
+          { id: 'CS-206', name: 'Agus Setiawan', phone: '081266556008', dept: 'Departemen Plant', type: 'Kontrol ISPA', date: '2026-12-27', time: '15:00', doctor: 'dr. Annisa', room: 'Poli Umum 2', status: 'Terlewat' }
         ],
         employees: [
-          { id: 'EMP-2041', nik: 'EMP-2041', name: 'Budi Santoso', dept: 'Produksi', position: 'Operator Produksi', phone: '081234561001', blood_type: 'O', status: 'Normal' },
-          { id: 'EMP-1182', nik: 'EMP-1182', name: 'Siti Rahmawati', dept: 'Finance & HR', position: 'Finance Officer', phone: '081234561002', blood_type: 'A', status: 'Normal' },
-          { id: 'EMP-3094', nik: 'EMP-3094', name: 'Andi Pratama', dept: 'Logistik', position: 'Staff Gudang', phone: '081298762003', blood_type: 'B', status: 'Monitoring' },
-          { id: 'EMP-1055', nik: 'EMP-1055', name: 'Dewi Lestari', dept: 'IT & Engineering', position: 'System Engineer', phone: '081345671004', blood_type: 'AB', status: 'Monitoring' },
-          { id: 'EMP-2210', nik: 'EMP-2210', name: 'Hendra Wijaya', dept: 'Produksi', position: 'Supervisor Shift', phone: '081288993005', blood_type: 'O', status: 'Monitoring' },
-          { id: 'EMP-4012', nik: 'EMP-4012', name: 'Rizky Ramadhan', dept: 'Sales & Ops', position: 'Field Coordinator', phone: '081577884006', blood_type: 'A', status: 'Normal' },
-          { id: 'EMP-3118', nik: 'EMP-3118', name: 'Fajar Nugroho', dept: 'Logistik', position: 'Driver Distribusi', phone: '081399007009', blood_type: 'B', status: 'Monitoring' },
-          { id: 'EMP-2600', nik: 'EMP-2600', name: 'Suryadi', dept: 'Produksi', position: 'Teknisi Mesin', phone: '081277445511', blood_type: 'O', status: 'Monitoring' }
+          { id: 'EMP-2041', nik: 'EMP-2041', name: 'Budi Santoso', dept: 'Departemen Produksi', position: 'Operator Produksi', phone: '081234561001', blood_type: 'O', status: 'Normal' },
+          { id: 'EMP-1182', nik: 'EMP-1182', name: 'Siti Rahmawati', dept: 'Departemen HR / GA', position: 'HR & GA Officer', phone: '081234561002', blood_type: 'A', status: 'Normal' },
+          { id: 'EMP-3094', nik: 'EMP-3094', name: 'Andi Pratama', dept: 'Departemen Logistik', position: 'Staff Logistik', phone: '081298762003', blood_type: 'B', status: 'Monitoring' },
+          { id: 'EMP-1055', nik: 'EMP-1055', name: 'Dewi Lestari', dept: 'Departemen Engineering', position: 'Mine Engineer', phone: '081345671004', blood_type: 'AB', status: 'Monitoring' },
+          { id: 'EMP-2210', nik: 'EMP-2210', name: 'Hendra Wijaya', dept: 'Departemen Produksi', position: 'Supervisor Shift', phone: '081288993005', blood_type: 'O', status: 'Monitoring' },
+          { id: 'EMP-4012', nik: 'EMP-4012', name: 'Rizky Ramadhan', dept: 'Departemen Plant', position: 'Mekanik Plant', phone: '081577884006', blood_type: 'A', status: 'Normal' },
+          { id: 'EMP-3118', nik: 'EMP-3118', name: 'Fajar Nugroho', dept: 'Departemen Logistik', position: 'Driver Distribusi', phone: '081399007009', blood_type: 'B', status: 'Monitoring' },
+          { id: 'EMP-2600', nik: 'EMP-2600', name: 'Suryadi', dept: 'Departemen Plant', position: 'Teknisi Alat Berat', phone: '081277445511', blood_type: 'O', status: 'Monitoring' }
         ],
         monitoring: [
-          { id: 'HM-301', name: 'Hendra Wijaya', phone: '081288993005', dept: 'Produksi', condition: 'Hipertensi Tahap 2', sys: 154, dia: 96, glucose: 112, hr: 84, updated: '31 Des 2026', risk: 'Risiko Tinggi', note: 'Wajib cek tensi setiap shift pagi sebelum masuk lini produksi.' },
-          { id: 'HM-302', name: 'Fajar Nugroho', phone: '081399007009', dept: 'Logistik', condition: 'Hipertensi Ringan', sys: 144, dia: 90, glucose: 105, hr: 78, updated: '30 Des 2026', risk: 'Waspada', note: 'Tensi mulai turun setelah minum obat teratur.' },
-          { id: 'HM-303', name: 'Suryadi', phone: '081277445511', dept: 'Produksi', condition: 'Diabetes Melitus Tipe 2', sys: 132, dia: 84, glucose: 215, hr: 80, updated: '30 Des 2026', risk: 'Risiko Tinggi', note: 'Gula darah sewaktu tinggi, dijadwalkan konsultasi gizi & dokter.' },
-          { id: 'HM-304', name: 'Dewi Lestari', phone: '081345671004', dept: 'IT & Engineering', condition: 'Kelelahan & Hipertensi Borderline', sys: 134, dia: 85, glucose: 98, hr: 88, updated: '29 Des 2026', risk: 'Waspada', note: 'Detak jantung sedikit tinggi saat stres kerja.' },
-          { id: 'HM-305', name: 'Andi Pratama', phone: '081298762003', dept: 'Logistik', condition: 'Pemulihan Cedera Ringan', sys: 122, dia: 80, glucose: 94, hr: 74, updated: '29 Des 2026', risk: 'Terkontrol', note: 'Pembengkakan sudah berkurang, nyeri minimal.' }
+          { id: 'HM-301', name: 'Hendra Wijaya', phone: '081288993005', dept: 'Departemen Produksi', condition: 'Hipertensi Tahap 2', sys: 154, dia: 96, glucose: 112, hr: 84, updated: '31 Des 2026', risk: 'Risiko Tinggi', note: 'Wajib cek tensi setiap shift pagi sebelum masuk lini produksi.' },
+          { id: 'HM-302', name: 'Fajar Nugroho', phone: '081399007009', dept: 'Departemen Logistik', condition: 'Hipertensi Ringan', sys: 144, dia: 90, glucose: 105, hr: 78, updated: '30 Des 2026', risk: 'Waspada', note: 'Tensi mulai turun setelah minum obat teratur.' },
+          { id: 'HM-303', name: 'Suryadi', phone: '081277445511', dept: 'Departemen Plant', condition: 'Diabetes Melitus Tipe 2', sys: 132, dia: 84, glucose: 215, hr: 80, updated: '30 Des 2026', risk: 'Risiko Tinggi', note: 'Gula darah sewaktu tinggi, dijadwalkan konsultasi gizi & dokter.' },
+          { id: 'HM-304', name: 'Dewi Lestari', phone: '081345671004', dept: 'Departemen Engineering', condition: 'Kelelahan & Hipertensi Borderline', sys: 134, dia: 85, glucose: 98, hr: 88, updated: '29 Des 2026', risk: 'Waspada', note: 'Detak jantung sedikit tinggi saat stres kerja.' },
+          { id: 'HM-305', name: 'Andi Pratama', phone: '081298762003', dept: 'Departemen Logistik', condition: 'Pemulihan Cedera Ringan', sys: 122, dia: 80, glucose: 94, hr: 74, updated: '29 Des 2026', risk: 'Terkontrol', note: 'Pembengkakan sudah berkurang, nyeri minimal.' }
         ],
         reminders: [
           { id: 'RM-401', title: 'Kontrol Tensi Harian — Hendra Wijaya', patient_name: 'Hendra Wijaya', wa_number: '081288993005', category: 'Kontrol Pasien', due: 'Hari ini, 14:00', priority: 'Tinggi', done: false, notified: false },
@@ -1680,6 +1763,29 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
       return `${sapaan}\n\nIni pengingat kontrol kesehatan dari *Klinik G-Health Care*:\n• Agenda: ${title}\n• Jadwal: ${due}\n\nMohon konfirmasi kehadiran Anda ke klinik sesuai jadwal tersebut. Terima kasih dan tetap jaga kesehatan!`;
     }
 
+    function buildWaDirectUrl(waRaw, msg) {
+      const norm = normalizeWaNumber(waRaw);
+      if (!norm) return '';
+      return `https://api.whatsapp.com/send?phone=${norm}&text=${encodeURIComponent(msg)}`;
+    }
+
+    function buildMonitoringWaMessage(m) {
+      const sender = (currentUser && currentUser.name) ? currentUser.name : 'Tim Medik G-Health Care';
+      return `Halo Bapak/Ibu ${m.name},\n\nSalam sehat dari *${sender} — G-Health Care PT. Graha Prima Energy*.\n\nIni adalah pesan pengingat pemantauan kesehatan (Health Monitoring) untuk kondisi *${m.condition}* (Catatan terakhir: Tensi ${m.sys}/${m.dia} mmHg, Gula Darah ${m.glucose} mg/dL, Status: ${m.risk}).\n\nMohon berkenan meluangkan waktu ke Klinik G-Health Care untuk pengecekan rutin & kontrol kesehatan. Terima kasih dan tetap jaga kesehatan!`;
+    }
+
+    function launchExternalWa(url) {
+      if (!url) return false;
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return true;
+    }
+
     function openWhatsAppControl(waRaw, patientName, title, due) {
       const norm = normalizeWaNumber(waRaw);
       if (!norm) {
@@ -1687,8 +1793,8 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
         return false;
       }
       const msg = buildControlWaMessage(patientName, title, due);
-      const url = `https://wa.me/${norm}?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      const url = buildWaDirectUrl(norm, msg);
+      launchExternalWa(url);
       return true;
     }
 
@@ -1741,9 +1847,9 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
         defaultView: 'dashboard'
       },
       hr: {
-        role: 'hr', name: 'Nadia Putri (HR/HSE)', initials: 'HR', subtitle: 'Role: HR / HSE (Agregat)',
+        role: 'hr', name: 'SHE Department (PT. GPE)', initials: 'SH', subtitle: 'Role: SHE / HR Admin',
         avatarClass: 'bg-indigo-100 text-indigo-700',
-        views: ['dashboard', 'employees', 'control-schedule', 'report'],
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'pharmacy', 'report'],
         defaultView: 'dashboard'
       },
       karyawan: {
@@ -1814,16 +1920,14 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
         btn.classList.toggle('hidden', !allowed);
       });
 
-      // Topbar quick add button only for Dokter
-      document.getElementById('quick-add-record-btn').classList.toggle('hidden', currentUser.role !== 'dokter');
-      // HR Privacy Banner
-      document.getElementById('hr-privacy-banner').classList.toggle('hidden', currentUser.role !== 'hr');
-      // Hide Diagnosis drilldown individual records for HR
+      // Topbar quick add button for Dokter & SHE/HR
+      const isStaff = currentUser.role === 'dokter' || currentUser.role === 'hr';
+      document.getElementById('quick-add-record-btn').classList.toggle('hidden', !isStaff);
+      document.getElementById('hr-privacy-banner').classList.add('hidden');
       const drillBox = document.getElementById('pie-drilldown-box');
-      if (drillBox) drillBox.classList.toggle('hidden', currentUser.role === 'hr');
-      // Hide Control Schedule add button for HR
+      if (drillBox) drillBox.classList.toggle('hidden', !isStaff);
       const csAddBtn = document.getElementById('cs-add-btn');
-      if (csAddBtn) csAddBtn.classList.toggle('hidden', currentUser.role !== 'dokter');
+      if (csAddBtn) csAddBtn.classList.toggle('hidden', !isStaff);
 
       if (!currentUser.views.includes(activeView)) {
         switchView(currentUser.defaultView);
@@ -2223,9 +2327,7 @@ Deno.serve(async () => {
     // ==================== RENDER DASHBOARD & INTERACTIVE PIE CHARTS ====================
     function renderDashboard() {
       const deptFilter = document.getElementById('dash-dept-filter').value;
-      const filteredRecords = deptFilter === 'ALL'
-        ? state.records
-        : state.records.filter(r => r.dept === deptFilter);
+      const filteredRecords = state.records.filter(r => matchDeptFilter(r.dept, deptFilter));
 
       // Aggregate by diagnosis
       const diagCounts = {};
@@ -2480,7 +2582,7 @@ Deno.serve(async () => {
 
       const list = state.records.filter(r => {
         const matchQ = !q || r.name.toLowerCase().includes(q) || r.nik.toLowerCase().includes(q) || r.medicine.toLowerCase().includes(q) || r.diagnosis.toLowerCase().includes(q);
-        const matchDept = dept === 'ALL' || r.dept === dept;
+        const matchDept = matchDeptFilter(r.dept, dept);
         const matchDiag = diag === 'ALL' || r.diagnosis === diag;
         return matchQ && matchDept && matchDiag;
       });
@@ -2541,26 +2643,41 @@ Deno.serve(async () => {
             </div>
             <span class="text-xs font-semibold px-3 py-1 rounded-full border ${getStatusBadgeClass(r.status)}">${escapeHtml(r.status)}</span>
           </div>
-          <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
             <div class="p-3 rounded-xl border border-slate-200">
               <div class="text-slate-500">Tanggal Kunjungan</div>
               <div class="font-semibold text-slate-900 mt-0.5">${escapeHtml(r.date)}</div>
             </div>
             <div class="p-3 rounded-xl border border-slate-200">
-              <div class="text-slate-500">Tekanan Darah</div>
-              <div class="font-semibold text-slate-900 mt-0.5">${escapeHtml(r.bp)} mmHg</div>
+              <div class="text-slate-500">Tensi / Tekanan Darah</div>
+              <div class="font-semibold text-slate-900 mt-0.5">${escapeHtml(r.bp || '-')} mmHg</div>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200">
+              <div class="text-slate-500">Saturasi Oksigen (SpO2)</div>
+              <div class="font-semibold text-sky-700 mt-0.5">${escapeHtml(r.spo2 || '98%')}</div>
             </div>
             <div class="p-3 rounded-xl border border-slate-200">
               <div class="text-slate-500">Diagnosa</div>
               <div class="font-semibold text-slate-900 mt-0.5">${escapeHtml(r.diagnosis)}</div>
             </div>
-            <div class="p-3 rounded-xl border border-slate-200">
-              <div class="text-slate-500">Dokter Pemeriksa</div>
+            <div class="p-3 rounded-xl border border-slate-200 sm:col-span-2">
+              <div class="text-slate-500">Dokter / Tim Medik</div>
               <div class="font-semibold text-slate-900 mt-0.5">${escapeHtml(r.doctor)}</div>
             </div>
           </div>
+          ${r.complaint ? `
+          <div class="p-3 rounded-xl border border-amber-200/80 bg-amber-50/40 text-xs">
+            <div class="text-amber-800 font-semibold mb-1">Keluhan Sakit</div>
+            <div class="text-slate-800">${escapeHtml(r.complaint)}</div>
+          </div>` : ''}
+          ${r.treatment ? `
+          <div class="p-3 rounded-xl border border-teal-200/80 bg-teal-50/40 text-xs">
+            <div class="text-teal-800 font-semibold mb-1">Penanganan Medis</div>
+            <div class="font-bold text-teal-900">${escapeHtml(r.treatment)}</div>
+            ${r.treatment_detail ? `<div class="text-slate-700 mt-1">${escapeHtml(r.treatment_detail)}</div>` : ''}
+          </div>` : ''}
           <div class="p-3 rounded-xl border border-slate-200 text-xs">
-            <div class="text-slate-500 font-medium mb-1">Terapi / Obat Diberikan</div>
+            <div class="text-slate-500 font-medium mb-1">Terapi / Jenis Obat Diberikan</div>
             <div class="text-slate-900 font-semibold">${escapeHtml(r.medicine)}</div>
           </div>
           <div class="p-3 rounded-xl border border-slate-200 text-xs">
@@ -2600,13 +2717,7 @@ Deno.serve(async () => {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Departemen</label>
-              <select name="dept" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                <option value="Produksi">Produksi</option>
-                <option value="IT & Engineering">IT & Engineering</option>
-                <option value="Finance & HR">Finance & HR</option>
-                <option value="Logistik">Logistik</option>
-                <option value="Sales & Ops">Sales & Ops</option>
-              </select>
+              ${renderDeptSelectHtml('Departemen Produksi')}
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Diagnosa</label>
@@ -2663,7 +2774,9 @@ Deno.serve(async () => {
         </form>
       `);
       document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
-      document.getElementById('add-record-form').addEventListener('submit', (e) => {
+      const addRecForm = document.getElementById('add-record-form');
+      bindVendorManualToggle(addRecForm);
+      addRecForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
         const newRec = {
@@ -2671,8 +2784,7 @@ Deno.serve(async () => {
           nik: fd.get('nik').trim(),
           name: fd.get('name').trim(),
           phone: (fd.get('phone') || '').trim(),
-          phone: fd.get('phone').trim(),
-          dept: fd.get('dept'),
+          dept: resolveDeptValue(fd),
           date: '2026-12-31',
           diagnosis: fd.get('diagnosis'),
           status: fd.get('status'),
@@ -2728,7 +2840,7 @@ Deno.serve(async () => {
               ${s.phone ? `<span class="text-emerald-700 font-medium">• WA: ${escapeHtml(formatWaDisplay(s.phone))}</span>` : ''}
             </div>
             <div class="flex items-center gap-1.5">
-              ${s.status !== 'Selesai' && s.phone ? `<button type="button" data-cs-wa="${s.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold transition"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>WA Kontrol</span></button>` : ''}
+              ${s.status !== 'Selesai' && s.phone ? `<a href="${buildWaDirectUrl(s.phone, buildControlWaMessage(s.name, s.type, s.date + ', ' + s.time + ' WIB (' + s.room + ')'))}" target="_blank" rel="noopener noreferrer" data-cs-wa="${s.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold transition"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>WA Kontrol</span></a>` : ''}
               ${s.status !== 'Selesai' ? `<button type="button" data-cs-done="${s.id}" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition">Selesai</button>` : ''}
               <button type="button" data-cs-del="${s.id}" class="px-2 py-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-xs transition" aria-label="Hapus jadwal">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -2738,13 +2850,10 @@ Deno.serve(async () => {
         </div>
       `).join('');
 
-      container.querySelectorAll('[data-cs-wa]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = state.schedules.find(x => x.id === btn.dataset.csWa);
-          if (item) {
-            openWhatsAppControl(item.phone, item.name, item.type, `${item.date}, ${item.time} WIB (${item.room})`);
-            showToast(`Membuka WhatsApp kontrol untuk ${item.name}`);
-          }
+      container.querySelectorAll('[data-cs-wa]').forEach(link => {
+        link.addEventListener('click', () => {
+          const item = state.schedules.find(x => x.id === link.dataset.csWa);
+          if (item) showToast(`Membuka WhatsApp kontrol untuk ${item.name}`);
         });
       });
       container.querySelectorAll('[data-cs-done]').forEach(btn => {
@@ -2781,13 +2890,7 @@ Deno.serve(async () => {
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Departemen</label>
-              <select name="dept" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                <option value="Produksi">Produksi</option>
-                <option value="IT & Engineering">IT & Engineering</option>
-                <option value="Finance & HR">Finance & HR</option>
-                <option value="Logistik">Logistik</option>
-                <option value="Sales & Ops">Sales & Ops</option>
-              </select>
+              ${renderDeptSelectHtml('Departemen Produksi')}
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2830,13 +2933,17 @@ Deno.serve(async () => {
         </form>
       `);
       document.getElementById('cancel-sched-btn').addEventListener('click', closeModal);
-      document.getElementById('add-schedule-form').addEventListener('submit', (e) => {
+      const addSchedForm = document.getElementById('add-schedule-form');
+      bindVendorManualToggle(addSchedForm);
+      addSchedForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
+        const empMatch = (state.employees || []).find(x => x.name.toLowerCase() === fd.get('name').trim().toLowerCase());
         const newSched = {
           id: 'CS-' + (201 + state.schedules.length + Math.floor(Math.random() * 50)),
           name: fd.get('name').trim(),
-          dept: fd.get('dept'),
+          phone: empMatch ? empMatch.phone : '',
+          dept: resolveDeptValue(fd),
           type: fd.get('type').trim(),
           date: fd.get('date'),
           time: fd.get('time'),
@@ -2894,7 +3001,13 @@ Deno.serve(async () => {
             <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500 gap-2">
               <span class="truncate">${m.phone ? 'WA: ' + escapeHtml(formatWaDisplay(m.phone)) : 'Update: ' + escapeHtml(m.updated)}</span>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" data-hm-wa="${m.id}" class="neu-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-600 hover:bg-green-700 text-white text-[11px] font-semibold"><i data-lucide="message-circle" class="w-3 h-3"></i><span>WA</span></button>
+                ${(() => {
+                  const hmPhone = m.phone || (state.employees || []).find(e => e.name.toLowerCase() === m.name.toLowerCase())?.phone || '';
+                  const hmUrl = buildWaDirectUrl(hmPhone, buildMonitoringWaMessage(m));
+                  return hmUrl
+                    ? `<a href="${hmUrl}" target="_blank" rel="noopener noreferrer" data-hm-wa="${m.id}" class="neu-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-600 hover:bg-green-700 text-white text-[11px] font-semibold"><i data-lucide="message-circle" class="w-3 h-3"></i><span>WA</span></a>`
+                    : `<button type="button" data-hm-wa-missing="${m.id}" class="neu-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-300 text-slate-600 text-[11px] font-semibold"><i data-lucide="message-circle" class="w-3 h-3"></i><span>WA</span></button>`;
+                })()}
                 <button type="button" data-hm-update="${m.id}" class="px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 font-semibold">Update</button>
               </div>
             </div>
@@ -2905,10 +3018,20 @@ Deno.serve(async () => {
       grid.querySelectorAll('[data-hm-update]').forEach(btn => {
         btn.addEventListener('click', () => openMonitoringModal(btn.dataset.hmUpdate));
       });
-      grid.querySelectorAll('[data-hm-wa]').forEach(btn => {
+      grid.querySelectorAll('[data-hm-wa]').forEach(link => {
+        link.addEventListener('click', () => {
+          const m = state.monitoring.find(x => x.id === link.dataset.hmWa);
+          if (m) {
+            m.last_wa_sent = 'Terkirim hari ini';
+            saveState();
+            showToast(`Membuka WhatsApp pengingat untuk ${m.name}`);
+            setTimeout(() => renderAll(), 150);
+          }
+        });
+      });
+      grid.querySelectorAll('[data-hm-wa-missing]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const m = state.monitoring.find(x => x.id === btn.dataset.hmWa);
-          if (m) sendMonitoringWaReminder(m);
+          showToast('Nomor WA belum diisi. Klik Update Vital untuk menambahkan nomor WA.', 'error');
         });
       });
     }
@@ -2924,9 +3047,7 @@ Deno.serve(async () => {
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Departemen</label>
-              <select name="dept" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                ${['Produksi', 'IT & Engineering', 'Finance & HR', 'Logistik', 'Sales & Ops'].map(d => `<option value="${d}" ${existing && existing.dept === d ? 'selected' : ''}>${d}</option>`).join('')}
-              </select>
+              ${renderDeptSelectHtml(existing ? existing.dept : 'Departemen Produksi')}
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2968,7 +3089,9 @@ Deno.serve(async () => {
         </form>
       `);
       document.getElementById('cancel-hm-btn').addEventListener('click', closeModal);
-      document.getElementById('hm-form').addEventListener('submit', (e) => {
+      const hmFormEl = document.getElementById('hm-form');
+      bindVendorManualToggle(hmFormEl);
+      hmFormEl.addEventListener('submit', (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
         const sys = Number(fd.get('sys')) || 120;
@@ -2981,7 +3104,7 @@ Deno.serve(async () => {
 
         let monPayload = null;
         if (existing) {
-          existing.dept = fd.get('dept');
+          existing.dept = resolveDeptValue(fd);
           existing.phone = (fd.get('phone') || '').trim();
           existing.condition = fd.get('condition').trim();
           existing.sys = sys;
@@ -2997,7 +3120,7 @@ Deno.serve(async () => {
             id: 'HM-' + (301 + state.monitoring.length + Math.floor(Math.random() * 50)),
             name: fd.get('name').trim(),
             phone: (fd.get('phone') || '').trim(),
-            dept: fd.get('dept'),
+            dept: resolveDeptValue(fd),
             condition: fd.get('condition').trim(),
             sys, dia, glucose, hr, risk,
             updated: '31 Des 2026',
@@ -3021,13 +3144,11 @@ Deno.serve(async () => {
         showToast(`Nomor WA untuk ${m.name} belum terdaftar.`, 'error');
         return;
       }
-      const sender = currentUser.name || 'Tim Medik G-Health Care';
-      const msg = `Halo Bapak/Ibu ${m.name},\n\nSalam sehat dari *${sender} — G-Health Care PT. Graha Prima Energy*.\n\nIni adalah pesan pengingat pemantauan kesehatan (Health Monitoring) untuk kondisi *${m.condition}* (Catatan terakhir: Tensi ${m.sys}/${m.dia} mmHg, Gula Darah ${m.glucose} mg/dL, Status: ${m.risk}).\n\nMohon berkenan meluangkan waktu ke Klinik G-Health Care untuk pengecekan rutin & kontrol kesehatan. Terima kasih dan tetap jaga kesehatan!`;
-      const url = `https://wa.me/${norm}?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      const url = buildWaDirectUrl(norm, buildMonitoringWaMessage(m));
+      launchExternalWa(url);
       m.last_wa_sent = 'Terkirim hari ini';
       saveState();
-      renderAll();
+      setTimeout(() => renderAll(), 150);
       showToast(`Pesan pengingat WA dibuka untuk ${m.name} (${formatWaDisplay(norm)})!`);
     }
 
@@ -3043,6 +3164,7 @@ Deno.serve(async () => {
       }
       box.innerHTML = mons.map(m => {
         const wa = m.phone || (state.employees || []).find(e => e.name.toLowerCase() === m.name.toLowerCase())?.phone || '';
+        const waUrl = buildWaDirectUrl(wa, buildMonitoringWaMessage(m));
         return `
           <div class="p-3.5 rounded-xl bg-white/90 border border-teal-200/80 shadow-sm flex items-center justify-between gap-3">
             <div class="min-w-0">
@@ -3053,18 +3175,31 @@ Deno.serve(async () => {
               <div class="text-[11px] text-slate-600 truncate mt-0.5">${escapeHtml(m.dept)} • ${escapeHtml(m.condition)} (${m.sys}/${m.dia} mmHg)</div>
               <div class="text-[11px] text-emerald-700 font-medium mt-0.5">WA: ${escapeHtml(formatWaDisplay(wa))} ${m.last_wa_sent ? '• <span class="text-teal-600">✓ ' + escapeHtml(m.last_wa_sent) + '</span>' : ''}</div>
             </div>
-            <button type="button" data-rem-mon-wa="${m.id}" class="neu-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold shadow-sm shrink-0 transition">
+            ${waUrl ? `
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" data-rem-mon-wa="${m.id}" class="neu-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold shadow-sm shrink-0 transition">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
               <span>Kirim WA</span>
-            </button>
+            </a>` : `
+            <button type="button" data-rem-mon-wa-missing="${m.id}" class="neu-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-300 text-slate-600 text-xs font-bold shrink-0">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>No WA Kosong</span>
+            </button>`}
           </div>
         `;
       }).join('');
-      box.querySelectorAll('[data-rem-mon-wa]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const m = (state.monitoring || []).find(x => x.id === btn.dataset.remMonWa);
-          if (m) sendMonitoringWaReminder(m);
+      box.querySelectorAll('[data-rem-mon-wa]').forEach(link => {
+        link.addEventListener('click', () => {
+          const m = (state.monitoring || []).find(x => x.id === link.dataset.remMonWa);
+          if (m) {
+            m.last_wa_sent = 'Terkirim hari ini';
+            saveState();
+            showToast(`Membuka WhatsApp untuk ${m.name}...`);
+            setTimeout(() => renderAll(), 150);
+          }
         });
+      });
+      box.querySelectorAll('[data-rem-mon-wa-missing]').forEach(btn => {
+        btn.addEventListener('click', () => showToast('Nomor WA belum diisi di Health Monitoring.', 'error'));
       });
     }
 
@@ -3081,7 +3216,7 @@ Deno.serve(async () => {
 
       const list = emps.filter(e => {
         const mQ = !q || e.name.toLowerCase().includes(q) || (e.nik || '').toLowerCase().includes(q) || (e.position || '').toLowerCase().includes(q) || (e.phone || '').includes(q);
-        const mD = dept === 'ALL' || e.dept === dept;
+        const mD = matchDeptFilter(e.dept, dept);
         return mQ && mD;
       });
 
@@ -3089,11 +3224,17 @@ Deno.serve(async () => {
       document.getElementById('emp-empty-state').classList.toggle('hidden', list.length > 0);
       tbody.innerHTML = list.map(e => {
         const isMon = monNames.has(e.name.toLowerCase()) || e.status === 'Monitoring';
+        const visitCount = (state.records || []).filter(r => (r.nik && e.nik && r.nik.toLowerCase() === e.nik.toLowerCase()) || r.name.toLowerCase() === e.name.toLowerCase()).length;
         return `
-          <tr class="hover:bg-slate-50/80 transition">
+          <tr class="hover:bg-teal-50/50 transition">
             <td class="py-3 px-3">
-              <div class="font-bold text-slate-900">${escapeHtml(e.name)}</div>
-              <div class="text-[11px] text-slate-500">${escapeHtml(e.nik)}</div>
+              <button type="button" data-emp-open="${e.id}" class="text-left group focus:outline-none">
+                <div class="font-bold text-teal-800 group-hover:text-teal-600 group-hover:underline flex items-center gap-1.5">
+                  <span>${escapeHtml(e.name)}</span>
+                  <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-teal-500 opacity-70 group-hover:opacity-100"></i>
+                </div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(e.nik)} • <span class="text-teal-700 font-medium">${visitCount} riwayat kunjungan</span></div>
+              </button>
             </td>
             <td class="py-3 px-3">
               <div class="font-medium text-slate-800">${escapeHtml(e.dept)}</div>
@@ -3102,20 +3243,26 @@ Deno.serve(async () => {
             <td class="py-3 px-3 text-emerald-700 font-semibold whitespace-nowrap">${escapeHtml(formatWaDisplay(e.phone))}</td>
             <td class="py-3 px-3 font-bold text-slate-700">${escapeHtml(e.blood_type || '-')}</td>
             <td class="py-3 px-3">
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${isMon ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">${isMon ? 'Health Monitoring' : 'Normal'}</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${isMon ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">${isMon ? 'Health Monitoring' : 'Bukan Monitoring'}</span>
             </td>
             <td class="py-3 px-3 text-right whitespace-nowrap space-x-1">
-              ${e.phone ? `<button type="button" data-emp-wa="${e.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold">WA</button>` : ''}
-              ${currentUser.role === 'dokter' ? `<button type="button" data-emp-del="${e.id}" class="px-2 py-1 rounded-lg text-rose-500 hover:bg-rose-50 text-xs font-semibold">Hapus</button>` : ''}
+              <button type="button" data-emp-open="${e.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition">
+                <i data-lucide="clipboard-plus" class="w-3 h-3"></i><span>Periksa</span>
+              </button>
+              ${e.phone ? `<a href="${buildWaDirectUrl(e.phone, buildControlWaMessage(e.name, 'Informasi & Kontrol Kesehatan Klinik G-Health Care', 'Sesuai jadwal operasional klinik'))}" target="_blank" rel="noopener noreferrer" data-emp-wa="${e.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold"><i data-lucide="message-circle" class="w-3 h-3"></i><span>WA</span></a>` : ''}
+              ${(currentUser.role === 'dokter' || currentUser.role === 'hr') ? `<button type="button" data-emp-del="${e.id}" class="px-2 py-1 rounded-lg text-rose-500 hover:bg-rose-50 text-xs font-semibold">Hapus</button>` : ''}
             </td>
           </tr>
         `;
       }).join('');
 
-      tbody.querySelectorAll('[data-emp-wa]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const e = emps.find(x => x.id === btn.dataset.empWa);
-          if (e) openWhatsAppControl(e.phone, e.name, 'Informasi & Kontrol Kesehatan Klinik G-Health Care', 'Sesuai jadwal operasional klinik');
+      tbody.querySelectorAll('[data-emp-open]').forEach(btn => {
+        btn.addEventListener('click', () => openEmployeeClinicModal(btn.dataset.empOpen, 'exam'));
+      });
+      tbody.querySelectorAll('[data-emp-wa]').forEach(link => {
+        link.addEventListener('click', () => {
+          const e = emps.find(x => x.id === link.dataset.empWa);
+          if (e) showToast(`Membuka WhatsApp untuk ${e.name}...`);
         });
       });
       tbody.querySelectorAll('[data-emp-del]').forEach(btn => {
@@ -3127,6 +3274,351 @@ Deno.serve(async () => {
           renderAll();
           showToast('Data karyawan dihapus.', 'info');
         });
+      });
+    }
+
+    function openEmployeeClinicModal(empId, initialTab = 'exam') {
+      const emp = (state.employees || []).find(x => x.id === empId || x.nik === empId);
+      if (!emp) return;
+      const monEntry = (state.monitoring || []).find(m => m.name.toLowerCase() === emp.name.toLowerCase());
+      const isMon = !!monEntry || emp.status === 'Monitoring';
+      const history = (state.records || []).filter(r =>
+        (r.nik && emp.nik && r.nik.toLowerCase() === emp.nik.toLowerCase()) ||
+        r.name.toLowerCase() === emp.name.toLowerCase()
+      );
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const phOpts = (state.pharmacy || []).map(p => `<option value="${p.id}">${escapeHtml(p.name)} (Stok: ${p.stock} ${escapeHtml(p.unit)})</option>`).join('');
+      const waUrl = emp.phone ? buildWaDirectUrl(emp.phone, buildControlWaMessage(emp.name, 'Tindak Lanjut Pemeriksaan Klinik G-Health Care', 'Hari ini')) : '';
+
+      openModal(`Pemeriksaan & Riwayat — ${emp.name}`, `
+        <div class="space-y-4 text-xs sm:text-sm">
+          <!-- Header Profil Karyawan -->
+          <div class="p-3.5 rounded-2xl bg-gradient-to-r from-teal-50 via-white to-sky-50 border border-teal-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-base font-extrabold text-slate-900">${escapeHtml(emp.name)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${escapeHtml(emp.nik)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700">Gol. Darah ${escapeHtml(emp.blood_type || '-')}</span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1">${escapeHtml(emp.dept)} • ${escapeHtml(emp.position || '-')}</div>
+              <div class="text-[11px] text-emerald-700 font-semibold mt-0.5">WA: ${escapeHtml(formatWaDisplay(emp.phone))}</div>
+            </div>
+            ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="neu-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold shrink-0"><i data-lucide="message-circle" class="w-4 h-4"></i><span>Chat WA</span></a>` : ''}
+          </div>
+
+          <!-- Status Health Monitoring Banner -->
+          <div class="p-3 rounded-xl border ${isMon ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-emerald-50/70 border-emerald-200 text-emerald-900'} flex items-start justify-between gap-3">
+            <div class="text-xs">
+              <div class="font-extrabold flex items-center gap-1.5">
+                <i data-lucide="${isMon ? 'alert-triangle' : 'shield-check'}" class="w-4 h-4 ${isMon ? 'text-amber-600' : 'text-emerald-600'}"></i>
+                <span>${isMon ? 'TERDAFTAR KARYAWAN HEALTH MONITORING' : 'BUKAN KARYAWAN HEALTH MONITORING (Status Normal)'}</span>
+              </div>
+              ${monEntry ? `<div class="mt-1 text-[11px] text-amber-800">Kondisi Pantauan: <strong>${escapeHtml(monEntry.condition)}</strong> • Tensi terakhir: <strong>${monEntry.sys}/${monEntry.dia} mmHg</strong> • Gula: <strong>${monEntry.glucose} mg/dL</strong> • Risiko: <strong>${escapeHtml(monEntry.risk)}</strong></div>` : `<div class="mt-0.5 text-[11px] text-emerald-800/80">Total riwayat kunjungan klinik tercatat: <strong>${history.length} kali</strong>.</div>`}
+            </div>
+          </div>
+
+          <!-- Tab Switcher -->
+          <div class="flex gap-2 border-b border-slate-200 pb-2">
+            <button type="button" id="emp-tab-exam" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${initialTab === 'exam' ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+              + Catat Pemeriksaan &amp; Keluhan
+            </button>
+            <button type="button" id="emp-tab-history" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${initialTab === 'history' ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+              Riwayat Sakit (${history.length})
+            </button>
+          </div>
+
+          <!-- TAB 1: FORM PEMERIKSAAN KLINIK -->
+          <form id="emp-clinic-exam-form" class="space-y-3.5 ${initialTab === 'exam' ? '' : 'hidden'}">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tensi / Tekanan Darah (mmHg) *</label>
+                <input name="bp" required placeholder="Contoh: 120/80" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Saturasi Oksigen / SpO2 (%) *</label>
+                <input name="spo2" required value="98%" placeholder="Contoh: 98%" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Keluhan Sakit Karyawan *</label>
+              <textarea name="complaint" rows="2" required placeholder="Tuliskan keluhan sakit yang disampaikan karyawan (misal: pusing, demam sejak semalam, batuk, mual...)" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Diagnosa</label>
+                <select name="diagnosis" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="ISPA">ISPA</option>
+                  <option value="Hipertensi">Hipertensi</option>
+                  <option value="Gastritis">Gastritis</option>
+                  <option value="Cedera Ringan">Cedera Ringan</option>
+                  <option value="Kelelahan & Stres">Kelelahan &amp; Stres</option>
+                  <option value="MCU Rutin">MCU Rutin</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Status Fit-to-Work</label>
+                <select name="status" id="emp-exam-status" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="Fit">Fit</option>
+                  <option value="Fit with Note" selected>Fit with Note</option>
+                  <option value="Monitoring">Monitoring</option>
+                  <option value="Unfit / SKS">Unfit / SKS</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 4 PILIHAN PENANGANAN MEDIS -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="text-xs font-bold text-slate-800">Penanganan / Tindakan Tim Medik (pilih satu atau lebih):</div>
+
+              <!-- 1. Pemberian Obat -->
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200/90 space-y-2">
+                <label class="flex items-center gap-2 text-xs font-bold text-teal-800 cursor-pointer">
+                  <input type="checkbox" name="tr_obat" checked class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500" />
+                  <span>1. Pemberian Obat (Jenis Obat)</span>
+                </label>
+                <div id="tr-obat-box" class="space-y-2 pl-6">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <select name="ph_item_id" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs">
+                      <option value="">-- Potong Stok Farmasi (Opsional) --</option>
+                      ${phOpts}
+                    </select>
+                    <input type="number" name="ph_qty" min="1" value="1" placeholder="Qty" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+                  </div>
+                  <input name="medicine_text" placeholder="Ketik jenis obat &amp; dosis (contoh: Paracetamol 500mg 3x1, Ambroxol)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+                </div>
+              </div>
+
+              <!-- 2. Observasi -->
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200/90 space-y-2">
+                <label class="flex items-center gap-2 text-xs font-bold text-sky-800 cursor-pointer">
+                  <input type="checkbox" name="tr_observasi" class="w-4 h-4 rounded text-sky-600 focus:ring-sky-500" />
+                  <span>2. Observasi</span>
+                </label>
+                <div id="tr-obs-box" class="hidden pl-6">
+                  <input name="obs_note" placeholder="Contoh: Observasi 1 jam di ruang klinik, evaluasi ulang tensi &amp; SpO2" class="w-full px-2.5 py-1.5 rounded-lg border border-sky-200 text-xs" />
+                </div>
+              </div>
+
+              <!-- 3. Pemberian SKS -->
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200/90 space-y-2">
+                <label class="flex items-center gap-2 text-xs font-bold text-amber-800 cursor-pointer">
+                  <input type="checkbox" name="tr_sks" class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500" />
+                  <span>3. Pemberian SKS (Surat Keterangan Sakit)</span>
+                </label>
+                <div id="tr-sks-box" class="hidden pl-6 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input type="number" name="sks_days" min="1" value="1" placeholder="Jumlah hari istirahat" class="px-2.5 py-1.5 rounded-lg border border-amber-200 text-xs" />
+                  <input name="sks_note" placeholder="Keterangan SKS (misal: Istirahat di rumah/mess)" class="px-2.5 py-1.5 rounded-lg border border-amber-200 text-xs" />
+                </div>
+              </div>
+
+              <!-- 4. Rujukan -->
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200/90 space-y-2">
+                <label class="flex items-center gap-2 text-xs font-bold text-rose-800 cursor-pointer">
+                  <input type="checkbox" name="tr_rujukan" class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500" />
+                  <span>4. Rujukan</span>
+                </label>
+                <div id="tr-ruj-box" class="hidden pl-6">
+                  <input name="referral_to" placeholder="Tujuan RS / Faskes rujukan &amp; alasan (contoh: IGD RSUD — butuh cek lab lanjutan)" class="w-full px-2.5 py-1.5 rounded-lg border border-rose-200 text-xs" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs font-semibold text-amber-900 cursor-pointer">
+                <input type="checkbox" name="add_to_monitoring" ${isMon ? 'checked' : ''} class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500" />
+                <span>Tandai / Masukkan ke Health Monitoring</span>
+              </label>
+              <input name="notes" placeholder="Catatan tambahan dokter / tim medik (opsional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+              <button type="button" id="cancel-emp-exam-btn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Tutup</button>
+              <button type="submit" class="neu-btn px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm">Simpan Pemeriksaan</button>
+            </div>
+          </form>
+
+          <!-- TAB 2: RIWAYAT SAKIT KARYAWAN -->
+          <div id="emp-clinic-history-pane" class="space-y-3 ${initialTab === 'history' ? '' : 'hidden'}">
+            ${history.length ? history.map(r => `
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-extrabold text-slate-900">${escapeHtml(r.date)}</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(r.id)}</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getStatusBadgeClass(r.status)}">${escapeHtml(r.status)}</span>
+                  </div>
+                  <button type="button" data-hist-rec="${r.id}" class="text-[11px] font-bold text-teal-700 hover:text-teal-900 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 transition">Detail / PDF GPE</button>
+                </div>
+                <div class="flex flex-wrap gap-2 text-[11px]">
+                  <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 font-semibold">Tensi: ${escapeHtml(r.bp || '-')} mmHg</span>
+                  <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 font-semibold">SpO2: ${escapeHtml(r.spo2 || '98%')}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-semibold">Diagnosa: ${escapeHtml(r.diagnosis)}</span>
+                </div>
+                ${r.complaint ? `<div class="text-xs text-slate-700"><strong class="text-slate-900">Keluhan:</strong> ${escapeHtml(r.complaint)}</div>` : ''}
+                ${r.treatment ? `<div class="text-xs text-teal-800"><strong class="text-teal-900">Penanganan:</strong> ${escapeHtml(r.treatment)}${r.treatment_detail ? ' — ' + escapeHtml(r.treatment_detail) : ''}</div>` : ''}
+                <div class="text-xs text-slate-600"><strong class="text-slate-800">Obat:</strong> ${escapeHtml(r.medicine || '-')} • <span class="text-slate-500">Pemeriksa: ${escapeHtml(r.doctor || '-')}</span></div>
+                ${r.notes ? `<div class="text-[11px] text-slate-500 italic">${escapeHtml(r.notes)}</div>` : ''}
+              </div>
+            `).join('') : '<div class="py-8 text-center text-xs text-slate-400">Belum ada riwayat sakit / kunjungan klinik untuk karyawan ini.</div>'}
+          </div>
+        </div>
+      `);
+
+      const tabExam = document.getElementById('emp-tab-exam');
+      const tabHist = document.getElementById('emp-tab-history');
+      const formEl = document.getElementById('emp-clinic-exam-form');
+      const histEl = document.getElementById('emp-clinic-history-pane');
+
+      const setTab = (t) => {
+        const isE = t === 'exam';
+        formEl.classList.toggle('hidden', !isE);
+        histEl.classList.toggle('hidden', isE);
+        tabExam.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition ${isE ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+        tabHist.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition ${!isE ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+      };
+      tabExam.addEventListener('click', () => setTab('exam'));
+      tabHist.addEventListener('click', () => setTab('history'));
+      document.getElementById('cancel-emp-exam-btn').addEventListener('click', closeModal);
+
+      // Toggle 4 treatment detail boxes
+      const bindToggle = (cbName, boxId, extraFn) => {
+        const cb = formEl.querySelector(`input[name="${cbName}"]`);
+        const box = document.getElementById(boxId);
+        if (!cb || !box) return;
+        cb.addEventListener('change', () => {
+          box.classList.toggle('hidden', !cb.checked);
+          if (extraFn) extraFn(cb.checked);
+        });
+      };
+      bindToggle('tr_obat', 'tr-obat-box');
+      bindToggle('tr_observasi', 'tr-obs-box');
+      bindToggle('tr_sks', 'tr-sks-box', (checked) => {
+        if (checked) document.getElementById('emp-exam-status').value = 'Unfit / SKS';
+      });
+      bindToggle('tr_rujukan', 'tr-ruj-box');
+
+      histEl.querySelectorAll('[data-hist-rec]').forEach(btn => {
+        btn.addEventListener('click', () => showRecordDetailModal(btn.dataset.histRec));
+      });
+
+      formEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(formEl);
+        const treatments = [];
+        const details = [];
+        let medStr = (fd.get('medicine_text') || '').trim();
+
+        if (fd.get('tr_obat')) {
+          treatments.push('Pemberian Obat');
+          const phItemId = fd.get('ph_item_id');
+          const phQty = Math.max(1, Number(fd.get('ph_qty')) || 1);
+          if (phItemId) {
+            const phItem = (state.pharmacy || []).find(x => x.id === phItemId);
+            if (phItem) {
+              phItem.stock = Math.max(0, phItem.stock - phQty);
+              const phTxt = `${phItem.name} (${phQty} ${phItem.unit})`;
+              medStr = medStr ? `${medStr}, ${phTxt}` : phTxt;
+              state.pharmacyLogs = state.pharmacyLogs || [];
+              state.pharmacyLogs.unshift({ date: todayIso, item: phItem.name, delta: -phQty, note: `Pemeriksaan ${emp.name}` });
+              sbSyncOp(sb => sb.from('pharmacy_items').update({ stock: phItem.stock }).eq('id', phItem.id));
+            }
+          }
+          if (medStr) details.push(`Obat: ${medStr}`);
+        }
+        if (fd.get('tr_observasi')) {
+          treatments.push('Observasi');
+          const obsNote = (fd.get('obs_note') || '').trim();
+          details.push(obsNote ? `Observasi: ${obsNote}` : 'Observasi di ruang klinik');
+        }
+        if (fd.get('tr_sks')) {
+          treatments.push('Pemberian SKS');
+          const days = Number(fd.get('sks_days')) || 1;
+          const sksNote = (fd.get('sks_note') || '').trim();
+          details.push(`SKS ${days} hari${sksNote ? ' (' + sksNote + ')' : ''}`);
+        }
+        if (fd.get('tr_rujukan')) {
+          treatments.push('Rujukan');
+          const refTo = (fd.get('referral_to') || '').trim();
+          details.push(refTo ? `Rujukan: ${refTo}` : 'Dirujuk ke Faskes/RS');
+        }
+
+        const bpVal = (fd.get('bp') || '120/80').trim();
+        let spo2Val = (fd.get('spo2') || '98%').trim();
+        if (spo2Val && !spo2Val.endsWith('%')) spo2Val += '%';
+        const complaintVal = (fd.get('complaint') || '').trim();
+        const diagVal = fd.get('diagnosis');
+        const statusVal = fd.get('status');
+        const extraNotes = (fd.get('notes') || '').trim();
+        const combinedNotes = [
+          complaintVal ? `Keluhan: ${complaintVal}` : '',
+          treatments.length ? `Penanganan: ${treatments.join(', ')}${details.length ? ' (' + details.join(' • ') + ')' : ''}` : '',
+          `SpO2: ${spo2Val}`,
+          extraNotes
+        ].filter(Boolean).join(' | ');
+
+        const newRec = {
+          id: 'HR-' + (101 + state.records.length + Math.floor(Math.random() * 90)),
+          nik: emp.nik,
+          name: emp.name,
+          phone: emp.phone || '',
+          dept: emp.dept,
+          date: todayIso,
+          diagnosis: diagVal,
+          status: statusVal,
+          doctor: currentUser.name || 'dr. Annisa',
+          medicine: medStr || '-',
+          bp: bpVal,
+          spo2: spo2Val,
+          complaint: complaintVal,
+          treatment: treatments.length ? treatments.join(', ') : 'Konsultasi',
+          treatment_detail: details.join(' • '),
+          notes: combinedNotes
+        };
+        state.records.unshift(newRec);
+        sbSyncOp(sb => sb.from('health_records').insert({
+          id: newRec.id, nik: newRec.nik, name: newRec.name, phone: newRec.phone, dept: newRec.dept,
+          date: newRec.date, diagnosis: newRec.diagnosis, status: newRec.status, doctor: newRec.doctor,
+          medicine: newRec.medicine, bp: newRec.bp, notes: newRec.notes
+        }));
+
+        // Optional: Sync Health Monitoring status if checked
+        if (fd.get('add_to_monitoring')) {
+          emp.status = 'Monitoring';
+          const parts = bpVal.split('/');
+          const sys = Number(parts[0]) || 120;
+          const dia = Number(parts[1]) || 80;
+          const risk = (sys >= 150 || dia >= 95) ? 'Risiko Tinggi' : (sys >= 135 || dia >= 85) ? 'Waspada' : 'Terkontrol';
+          if (monEntry) {
+            monEntry.sys = sys;
+            monEntry.dia = dia;
+            monEntry.risk = risk;
+            monEntry.updated = todayIso;
+            monEntry.note = `${complaintVal} (SpO2 ${spo2Val})`;
+            sbSyncOp(sb => sb.from('health_monitoring').upsert(monEntry, { onConflict: 'id' }));
+          } else {
+            const newMon = {
+              id: 'HM-' + (301 + state.monitoring.length + Math.floor(Math.random() * 90)),
+              name: emp.name,
+              phone: emp.phone || '',
+              dept: emp.dept,
+              condition: `${diagVal} — ${complaintVal.slice(0, 45)}`,
+              sys, dia, glucose: 100, hr: 80,
+              updated: todayIso,
+              risk,
+              note: `SpO2: ${spo2Val}. ${details.join(' • ')}`
+            };
+            state.monitoring.unshift(newMon);
+            sbSyncOp(sb => sb.from('health_monitoring').insert(newMon));
+          }
+          sbSyncOp(sb => sb.from('employees').update({ status: 'Monitoring' }).eq('id', emp.id));
+        }
+
+        saveState();
+        renderAll();
+        showToast(`Pemeriksaan ${emp.name} tersimpan ke Health Record & Riwayat!`);
+        openEmployeeClinicModal(emp.id, 'history');
       });
     }
 
@@ -3146,14 +3638,7 @@ Deno.serve(async () => {
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Departemen</label>
-              <select name="dept" class="w-full px-3 py-2 rounded-xl border border-slate-200">
-                <option value="Produksi">Produksi</option>
-                <option value="IT & Engineering">IT & Engineering</option>
-                <option value="Finance & HR">Finance & HR</option>
-                <option value="Logistik">Logistik</option>
-                <option value="Sales & Ops">Sales & Ops</option>
-                <option value="SHE Department">SHE Department</option>
-              </select>
+              ${renderDeptSelectHtml('Departemen Produksi')}
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Jabatan</label>
@@ -3182,7 +3667,9 @@ Deno.serve(async () => {
         </form>
       `);
       document.getElementById('emp-cancel-btn').addEventListener('click', closeModal);
-      document.getElementById('emp-add-form').addEventListener('submit', (e) => {
+      const empAddForm = document.getElementById('emp-add-form');
+      bindVendorManualToggle(empAddForm);
+      empAddForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
         const nik = fd.get('nik').trim();
@@ -3190,7 +3677,7 @@ Deno.serve(async () => {
           id: nik,
           nik,
           name: fd.get('name').trim(),
-          dept: fd.get('dept'),
+          dept: resolveDeptValue(fd),
           position: fd.get('position').trim(),
           phone: fd.get('phone').trim(),
           blood_type: fd.get('blood_type'),
@@ -3234,7 +3721,12 @@ Deno.serve(async () => {
           </div>
           <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
             <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${r.priority === 'Tinggi' ? 'bg-rose-100 text-rose-700' : r.priority === 'Sedang' ? 'bg-amber-100 text-amber-700' : 'bg-slate-200 text-slate-700'}">${escapeHtml(r.priority)}</span>
-            ${!r.done ? `<button type="button" data-rem-notify="${r.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold shadow-sm transition"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>${r.notified ? 'Kirim WA Lagi' : 'Kirim WA'}</span></button>` : ''}
+            ${!r.done ? (() => {
+              const rUrl = buildWaDirectUrl(r.wa_number, buildControlWaMessage(r.patient_name, r.title, r.due));
+              return rUrl
+                ? `<a href="${rUrl}" target="_blank" rel="noopener noreferrer" data-rem-notify="${r.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-semibold shadow-sm transition"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>${r.notified ? 'Kirim WA Lagi' : 'Kirim WA'}</span></a>`
+                : `<button type="button" data-rem-notify-missing="${r.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-300 text-slate-600 text-xs font-semibold"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>No WA Kosong</span></button>`;
+            })() : ''}
             <button type="button" data-rem-del="${r.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" aria-label="Hapus reminder">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
@@ -3253,10 +3745,12 @@ Deno.serve(async () => {
           }
         });
       });
-      container.querySelectorAll('[data-rem-notify]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = state.reminders.find(x => x.id === btn.dataset.remNotify);
-          if (item) {
+      container.querySelectorAll('[data-rem-notify]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const item = state.reminders.find(x => x.id === link.dataset.remNotify);
+          if (!item) return;
+          if (waGwConfig.mode === 'gateway' && waGwConfig.endpoint && waGwConfig.endpoint.startsWith('https://')) {
+            e.preventDefault();
             dispatchWaReminder(item).then(ok => {
               if (!ok) return;
               item.notified = true;
@@ -3264,8 +3758,17 @@ Deno.serve(async () => {
               sbSyncOp(sb => sb.from('reminders').update({ notified: true }).eq('id', item.id));
               renderAll();
             });
+          } else {
+            item.notified = true;
+            saveState();
+            sbSyncOp(sb => sb.from('reminders').update({ notified: true }).eq('id', item.id));
+            showToast(`Membuka WhatsApp untuk ${item.patient_name || 'karyawan'}...`);
+            setTimeout(() => renderAll(), 150);
           }
         });
+      });
+      container.querySelectorAll('[data-rem-notify-missing]').forEach(btn => {
+        btn.addEventListener('click', () => showToast('Nomor WhatsApp pasien belum diisi.', 'error'));
       });
       container.querySelectorAll('[data-rem-del]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3404,7 +3907,7 @@ Deno.serve(async () => {
 
       const depts = Object.keys(deptStats);
       const counts = depts.map(d => deptStats[d].total);
-      const colors = depts.map(d => DEPT_COLORS[d] || '#64748b');
+      const colors = depts.map(d => getDeptColor(d));
       const totalRecs = state.records.length || 1;
 
       // Pie Chart: Department Distribution
@@ -3515,7 +4018,7 @@ Deno.serve(async () => {
         return `
           <tr class="${isHL ? 'bg-teal-50/70' : 'hover:bg-slate-50'}">
             <td class="py-2.5 px-3 font-semibold text-slate-900 flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full" style="background:${DEPT_COLORS[d] || '#64748b'}"></span>
+              <span class="w-2.5 h-2.5 rounded-full" style="background:${getDeptColor(d)}"></span>
               ${escapeHtml(d)}
             </td>
             <td class="py-2.5 px-3 font-semibold text-slate-800">${st.total}</td>
@@ -3771,9 +4274,11 @@ Deno.serve(async () => {
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;margin-bottom:18px;">
           <div style="background:#f0fdfa;padding:12px;border-radius:12px;border:1px solid #99f6e4;"><strong>Nama Karyawan:</strong><br/>${escapeHtml(r.name)} (${escapeHtml(r.nik)})</div>
           <div style="background:#f0f9ff;padding:12px;border-radius:12px;border:1px solid #bae6fd;"><strong>Departemen:</strong><br/>${escapeHtml(r.dept)}</div>
-          <div style="background:#fffbeb;padding:12px;border-radius:12px;border:1px solid #fde68a;"><strong>Diagnosa &amp; Tensi:</strong><br/>${escapeHtml(r.diagnosis)} • ${escapeHtml(r.bp)} mmHg</div>
+          <div style="background:#fffbeb;padding:12px;border-radius:12px;border:1px solid #fde68a;"><strong>Diagnosa, Tensi &amp; SpO2:</strong><br/>${escapeHtml(r.diagnosis)} • ${escapeHtml(r.bp || '-')} mmHg • SpO2 ${escapeHtml(r.spo2 || '98%')}</div>
           <div style="background:#f5f3ff;padding:12px;border-radius:12px;border:1px solid #ddd6fe;"><strong>Status Fit-to-Work:</strong><br/>${escapeHtml(r.status)}</div>
         </div>
+        ${r.complaint ? `<div style="background:#fffbeb;padding:14px;border-radius:12px;border:1px solid #fde68a;font-size:13px;margin-bottom:12px;"><strong>Keluhan Sakit:</strong> ${escapeHtml(r.complaint)}</div>` : ''}
+        ${r.treatment ? `<div style="background:#f0fdfa;padding:14px;border-radius:12px;border:1px solid #99f6e4;font-size:13px;margin-bottom:12px;"><strong>Penanganan Medis:</strong> ${escapeHtml(r.treatment)}${r.treatment_detail ? ' — ' + escapeHtml(r.treatment_detail) : ''}</div>` : ''}
         <div style="background:#f8fafc;padding:14px;border-radius:12px;border:1px solid #e2e8f0;font-size:13px;margin-bottom:12px;">
           <strong>Terapi / Obat Diberikan:</strong> ${escapeHtml(r.medicine)}
         </div>
@@ -4047,14 +4552,16 @@ Deno.serve(async () => {
       });
 
       // Employee Portal Booking form
-      document.getElementById('emp-booking-form').addEventListener('submit', (e) => {
+      const empBookForm = document.getElementById('emp-booking-form');
+      bindVendorManualToggle(empBookForm);
+      empBookForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
         const newBook = {
           id: 'CS-' + (201 + state.schedules.length + Math.floor(Math.random() * 50)),
           name: fd.get('name').trim(),
           phone: fd.get('phone').trim(),
-          dept: fd.get('dept'),
+          dept: resolveDeptValue(fd),
           type: fd.get('type').trim(),
           date: fd.get('date'),
           time: fd.get('time'),
