@@ -126,6 +126,56 @@
       body { background: #fff !important; }
       main { padding: 0 !important; }
     }
+    /* ==================== MORPHING LOADING BUTTON ==================== */
+    .morph-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: width 0.34s cubic-bezier(0.4, 0, 0.2, 1),
+                  min-width 0.34s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-radius 0.34s cubic-bezier(0.4, 0, 0.2, 1),
+                  padding 0.32s ease,
+                  background-color 0.25s ease,
+                  transform 0.2s ease,
+                  box-shadow 0.25s ease !important;
+    }
+    .morph-btn.is-morphing {
+      width: 42px !important;
+      min-width: 42px !important;
+      height: 42px !important;
+      padding: 0 !important;
+      border-radius: 9999px !important;
+      pointer-events: none;
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.22), 0 8px 20px rgba(13, 148, 136, 0.28) !important;
+    }
+    .morph-btn.is-morphing.morph-success {
+      background: linear-gradient(135deg, #059669, #10b981) !important;
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.26), 0 8px 22px rgba(5, 150, 105, 0.32) !important;
+      transform: scale(1.06);
+    }
+    .morph-spinner {
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid rgba(255, 255, 255, 0.32);
+      border-top-color: #ffffff;
+      border-radius: 9999px;
+      animation: morphSpin 0.65s linear infinite;
+    }
+    .morph-check {
+      width: 20px;
+      height: 20px;
+      color: #ffffff;
+      animation: morphPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes morphSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes morphPop {
+      0% { opacity: 0; transform: scale(0.4); }
+      100% { opacity: 1; transform: scale(1); }
+    }
   </style>
 </head>
 <body class="bg-[#edf2f7] text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
@@ -315,7 +365,7 @@
           <div class="flex items-center gap-2.5">
             <div id="user-avatar-badge" class="w-8 h-8 rounded-full bg-teal-100 text-teal-700 font-bold text-xs flex items-center justify-center shrink-0">DR</div>
             <div class="min-w-0 flex-1">
-              <div id="user-display-name" class="text-xs font-semibold text-slate-800 truncate">dr. Rina Wijaya</div>
+              <div id="user-display-name" class="text-xs font-semibold text-slate-800 truncate">dr. Annisa</div>
               <div id="user-role-subtitle" class="text-[11px] text-slate-500 truncate">Role: Dokter / Perawat</div>
             </div>
           </div>
@@ -338,9 +388,9 @@
           </span>
           <span id="sb-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
         </button>
-        <button id="reset-demo-btn" type="button" class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition">
-          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-          <span>Reset Data Demo</span>
+        <button id="sync-live-btn" type="button" class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-medium text-teal-700 bg-teal-50/70 hover:bg-teal-100 transition">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span>Sinkronisasi Data Live</span>
         </button>
       </div>
     </aside>
@@ -368,7 +418,7 @@
           </div>
           <button id="header-supabase-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
             <span id="header-sb-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-            <span id="header-sb-text">Mode Demo</span>
+            <span id="header-sb-text">Menyambungkan...</span>
           </button>
           <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">
             <i data-lucide="calendar" class="w-3.5 h-3.5 text-teal-600"></i>
@@ -934,13 +984,13 @@
                 </span>
                 <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15">Portal Mandiri Karyawan</span>
               </div>
-              <h2 class="text-lg sm:text-xl font-bold">Halo, <span id="emp-welcome-name">Budi Santoso</span>!</h2>
+              <h2 class="text-lg sm:text-xl font-bold">Halo, <span id="emp-welcome-name">Karyawan PT. GPE</span>!</h2>
               <p class="text-xs sm:text-sm text-teal-100 mt-1">Booking antrean dokter/perawat klinik atau cek jadwal kontrol kamu di sini.</p>
             </div>
             <div class="bg-white/10 backdrop-blur rounded-xl p-3 text-xs space-y-1 shrink-0">
               <div class="font-semibold">Jam Operasional G-Health Care</div>
               <div class="text-teal-100">Senin – Jumat: 07:30 – 17:00 WIB</div>
-              <div class="text-teal-100">Dokter Jaga: dr. Rina Wijaya</div>
+              <div class="text-teal-100">Dokter Jaga: dr. Annisa</div>
             </div>
           </div>
 
@@ -953,7 +1003,7 @@
               <form id="emp-booking-form" class="space-y-3 text-xs">
                 <div>
                   <label class="block font-semibold text-slate-700 mb-1">Nama Karyawan</label>
-                  <input name="name" id="emp-book-name" value="Budi Santoso" required class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+                  <input name="name" id="emp-book-name" value="" placeholder="Nama lengkap karyawan" required class="w-full px-3 py-2 rounded-xl border border-slate-200" />
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
                   <div>
@@ -1095,7 +1145,7 @@
 
   <script>
     // ==================== INITIAL DATA & STATE ====================
-    const STORAGE_KEY = 'ghealthcare_state_v4';
+    const STORAGE_KEY = 'ghealthcare_prod_live_v5';
 
     const DIAGNOSIS_COLORS = {
       'ISPA': '#0d9488',
@@ -1192,68 +1242,13 @@
 
     function getDefaultState() {
       return {
-        records: [
-          { id: 'HR-101', nik: 'EMP-2041', name: 'Budi Santoso', phone: '081234561001', dept: 'Departemen Produksi', date: '2026-12-30', diagnosis: 'ISPA', status: 'Fit with Note', doctor: 'dr. Annisa', medicine: 'Paracetamol 500mg, Ambroxol', bp: '120/80', spo2: '98%', complaint: 'Batuk ringan & tenggorokan gatal sejak 2 hari lalu', treatment: 'Pemberian Obat', treatment_detail: 'Paracetamol 500mg 3x1, Ambroxol 3x1', notes: 'Batuk ringan 2 hari, disarankan pakai masker di area produksi.' },
-          { id: 'HR-102', nik: 'EMP-1182', name: 'Siti Rahmawati', phone: '081234561002', dept: 'Departemen HR / GA', date: '2026-12-30', diagnosis: 'Gastritis', status: 'Fit with Note', doctor: 'dr. Annisa', medicine: 'Antasida Doen, Omeprazole 20mg', bp: '115/75', notes: 'Nyeri ulu hati karena telat makan saat tutup buku akhir tahun.' },
-          { id: 'HR-103', nik: 'EMP-3094', name: 'Andi Pratama', phone: '081298762003', dept: 'Departemen Logistik', date: '2026-12-29', diagnosis: 'Cedera Ringan', status: 'Monitoring', doctor: 'dr. Annisa', medicine: 'Natrium Diklofenak, Gel Pendingin', bp: '125/82', notes: 'Terkilir pergelangan tangan kanan saat bongkar muat, kontrol 3 hari lagi.' },
-          { id: 'HR-104', nik: 'EMP-1055', name: 'Dewi Lestari', phone: '081345671004', dept: 'Departemen Engineering', date: '2026-12-29', diagnosis: 'Kelelahan & Stres', status: 'Fit with Note', doctor: 'dr. Annisa', medicine: 'Vitamin B-Complex, Magnesium', bp: '118/78', notes: 'Kurang tidur dan tegang leher, edukasi ergonomi & istirahat cukup.' },
-          { id: 'HR-105', nik: 'EMP-2210', name: 'Hendra Wijaya', phone: '081288993005', dept: 'Departemen Produksi', date: '2026-12-28', diagnosis: 'Hipertensi', status: 'Monitoring', doctor: 'dr. Annisa', medicine: 'Amlodipine 5mg (rutin)', bp: '154/96', spo2: '97%', complaint: 'Pusing dan tengkuk terasa berat saat mulai shift', treatment: 'Pemberian Obat, Observasi', treatment_detail: 'Obat: Amlodipine 5mg • Observasi 1 jam di klinik hingga tensi stabil', notes: 'Tekanan darah meningkat, masuk daftar pemantauan harian klinik.' },
-          { id: 'HR-106', nik: 'EMP-4012', name: 'Rizky Ramadhan', phone: '081577884006', dept: 'Departemen Plant', date: '2026-12-28', diagnosis: 'ISPA', status: 'Unfit / SKS', doctor: 'dr. Annisa', medicine: 'Paracetamol, Cetirizine, Vitamin C', bp: '122/80', spo2: '98%', complaint: 'Demam tinggi 38.4°C, badan pegal, pilek', treatment: 'Pemberian Obat, Pemberian SKS', treatment_detail: 'Obat: Paracetamol, Cetirizine, Vitamin C • SKS Istirahat 2 hari', notes: 'Demam 38.4°C, diberikan SKS istirahat 2 hari.' },
-          { id: 'HR-107', nik: 'EMP-1420', name: 'Nadia Putri', phone: '081122335007', dept: 'Departemen SHE', date: '2026-12-27', diagnosis: 'MCU Rutin', status: 'Fit', doctor: 'dr. Annisa', medicine: '-', bp: '112/74', notes: 'Hasil MCU tahunan dalam batas normal seluruh parameter.' },
-          { id: 'HR-108', nik: 'EMP-2315', name: 'Agus Setiawan', phone: '081266556008', dept: 'Departemen Plant', date: '2026-12-26', diagnosis: 'ISPA', status: 'Fit', doctor: 'dr. Annisa', medicine: 'OBH Sirup, Vitamin C', bp: '120/78', notes: 'Gejala flu ringan membaik setelah terapi.' },
-          { id: 'HR-109', nik: 'EMP-3118', name: 'Fajar Nugroho', phone: '081399007009', dept: 'Departemen Logistik', date: '2026-12-25', diagnosis: 'Hipertensi', status: 'Monitoring', doctor: 'dr. Annisa', medicine: 'Candesartan 8mg', bp: '148/92', notes: 'Kontrol rutin tekanan darah, kurangi konsumsi garam & kafein.' },
-          { id: 'HR-110', nik: 'EMP-1877', name: 'Clara Wijaya', phone: '081244558010', dept: 'Management', date: '2026-12-24', diagnosis: 'Gastritis', status: 'Fit', doctor: 'dr. Annisa', medicine: 'Sucralfate Sirup', bp: '110/70', notes: 'Keluhan maag mereda, pola makan sudah diperbaiki.' },
-          { id: 'HR-111', nik: 'EMP-4099', name: 'Dimas Saputra', phone: '081377669011', dept: 'Vendor - PT. Mitra Teknik', date: '2026-12-23', diagnosis: 'Kelelahan & Stres', status: 'Fit with Note', doctor: 'dr. Annisa', medicine: 'Multivitamin', bp: '124/80', notes: 'Migrain ringan pasca pekerjaan maintenance alat berat.' },
-          { id: 'HR-112', nik: 'EMP-2501', name: 'Taufik Hidayat', phone: '081255441012', dept: 'Departemen Produksi', date: '2026-12-22', diagnosis: 'Cedera Ringan', status: 'Fit', doctor: 'dr. Annisa', medicine: 'Povidone Iodine, Kasa Steril', bp: '122/80', notes: 'Luka gores ringan jari kiri, sudah dibersihkan dan ditutup.' },
-          { id: 'HR-113', nik: 'EMP-1604', name: 'Rina Marlina', phone: '081188771013', dept: 'Departemen Engineering', date: '2026-12-21', diagnosis: 'MCU Rutin', status: 'Fit', doctor: 'dr. Annisa', medicine: '-', bp: '116/76', notes: 'Fit to work, kolesterol dan gula darah normal.' },
-          { id: 'HR-114', nik: 'EMP-2903', name: 'Yusuf Maulana', phone: '081322111014', dept: 'Departemen SHE', date: '2026-12-20', diagnosis: 'ISPA', status: 'Fit', doctor: 'dr. Annisa', medicine: 'Paracetamol, Lozenges', bp: '118/78', notes: 'Radang tenggorokan ringan, sudah sembuh.' }
-        ],
-        schedules: [
-          { id: 'CS-201', name: 'Hendra Wijaya', phone: '081288993005', dept: 'Departemen Produksi', type: 'Kontrol Hipertensi', date: '2026-12-31', time: '14:00', doctor: 'dr. Annisa', room: 'Poli Umum 1', status: 'Terjadwal' },
-          { id: 'CS-202', name: 'Andi Pratama', phone: '081298762003', dept: 'Departemen Logistik', type: 'Follow-up Cedera Tangan', date: '2027-01-02', time: '09:30', doctor: 'dr. Annisa', room: 'Ruang Tindakan', status: 'Terjadwal' },
-          { id: 'CS-203', name: 'Rizky Ramadhan', phone: '081577884006', dept: 'Departemen Plant', type: 'Evaluasi Pasca SKS', date: '2027-01-02', time: '10:30', doctor: 'dr. Annisa', room: 'Poli Umum 1', status: 'Terjadwal' },
-          { id: 'CS-204', name: 'Fajar Nugroho', phone: '081399007009', dept: 'Departemen Logistik', type: 'Cek Tensi & Obat Rutin', date: '2027-01-03', time: '08:30', doctor: 'dr. Annisa', room: 'Poli Umum 2', status: 'Terjadwal' },
-          { id: 'CS-205', name: 'Nadia Putri', phone: '081122335007', dept: 'Departemen SHE', type: 'Konsultasi Hasil MCU', date: '2026-12-28', time: '11:00', doctor: 'dr. Annisa', room: 'Poli Umum 1', status: 'Selesai' },
-          { id: 'CS-206', name: 'Agus Setiawan', phone: '081266556008', dept: 'Departemen Plant', type: 'Kontrol ISPA', date: '2026-12-27', time: '15:00', doctor: 'dr. Annisa', room: 'Poli Umum 2', status: 'Terlewat' }
-        ],
-        employees: [
-          { id: 'EMP-2041', nik: 'EMP-2041', name: 'Budi Santoso', dept: 'Departemen Produksi', position: 'Operator Produksi', phone: '081234561001', blood_type: 'O', status: 'Normal' },
-          { id: 'EMP-1182', nik: 'EMP-1182', name: 'Siti Rahmawati', dept: 'Departemen HR / GA', position: 'HR & GA Officer', phone: '081234561002', blood_type: 'A', status: 'Normal' },
-          { id: 'EMP-3094', nik: 'EMP-3094', name: 'Andi Pratama', dept: 'Departemen Logistik', position: 'Staff Logistik', phone: '081298762003', blood_type: 'B', status: 'Monitoring' },
-          { id: 'EMP-1055', nik: 'EMP-1055', name: 'Dewi Lestari', dept: 'Departemen Engineering', position: 'Mine Engineer', phone: '081345671004', blood_type: 'AB', status: 'Monitoring' },
-          { id: 'EMP-2210', nik: 'EMP-2210', name: 'Hendra Wijaya', dept: 'Departemen Produksi', position: 'Supervisor Shift', phone: '081288993005', blood_type: 'O', status: 'Monitoring' },
-          { id: 'EMP-4012', nik: 'EMP-4012', name: 'Rizky Ramadhan', dept: 'Departemen Plant', position: 'Mekanik Plant', phone: '081577884006', blood_type: 'A', status: 'Normal' },
-          { id: 'EMP-3118', nik: 'EMP-3118', name: 'Fajar Nugroho', dept: 'Departemen Logistik', position: 'Driver Distribusi', phone: '081399007009', blood_type: 'B', status: 'Monitoring' },
-          { id: 'EMP-2600', nik: 'EMP-2600', name: 'Suryadi', dept: 'Departemen Plant', position: 'Teknisi Alat Berat', phone: '081277445511', blood_type: 'O', status: 'Monitoring' }
-        ],
-        monitoring: [
-          { id: 'HM-301', name: 'Hendra Wijaya', phone: '081288993005', dept: 'Departemen Produksi', condition: 'Hipertensi Tahap 2', sys: 154, dia: 96, glucose: 112, hr: 84, updated: '31 Des 2026', risk: 'Risiko Tinggi', note: 'Wajib cek tensi setiap shift pagi sebelum masuk lini produksi.' },
-          { id: 'HM-302', name: 'Fajar Nugroho', phone: '081399007009', dept: 'Departemen Logistik', condition: 'Hipertensi Ringan', sys: 144, dia: 90, glucose: 105, hr: 78, updated: '30 Des 2026', risk: 'Waspada', note: 'Tensi mulai turun setelah minum obat teratur.' },
-          { id: 'HM-303', name: 'Suryadi', phone: '081277445511', dept: 'Departemen Plant', condition: 'Diabetes Melitus Tipe 2', sys: 132, dia: 84, glucose: 215, hr: 80, updated: '30 Des 2026', risk: 'Risiko Tinggi', note: 'Gula darah sewaktu tinggi, dijadwalkan konsultasi gizi & dokter.' },
-          { id: 'HM-304', name: 'Dewi Lestari', phone: '081345671004', dept: 'Departemen Engineering', condition: 'Kelelahan & Hipertensi Borderline', sys: 134, dia: 85, glucose: 98, hr: 88, updated: '29 Des 2026', risk: 'Waspada', note: 'Detak jantung sedikit tinggi saat stres kerja.' },
-          { id: 'HM-305', name: 'Andi Pratama', phone: '081298762003', dept: 'Departemen Logistik', condition: 'Pemulihan Cedera Ringan', sys: 122, dia: 80, glucose: 94, hr: 74, updated: '29 Des 2026', risk: 'Terkontrol', note: 'Pembengkakan sudah berkurang, nyeri minimal.' }
-        ],
-        reminders: [
-          { id: 'RM-401', title: 'Kontrol Tensi Harian — Hendra Wijaya', patient_name: 'Hendra Wijaya', wa_number: '081288993005', category: 'Kontrol Pasien', due: 'Hari ini, 14:00', priority: 'Tinggi', done: false, notified: false },
-          { id: 'RM-402', title: 'Follow-up Cedera Tangan — Andi Pratama', patient_name: 'Andi Pratama', wa_number: '081298762003', category: 'Kontrol Pasien', due: '02 Jan 2027, 09:30', priority: 'Tinggi', done: false, notified: false },
-          { id: 'RM-403', title: 'Follow-up SKS & Fit-to-Work — Rizky Ramadhan', patient_name: 'Rizky Ramadhan', wa_number: '081577884006', category: 'Kontrol Pasien', due: '02 Jan 2027, 10:30', priority: 'Sedang', done: false, notified: false },
-          { id: 'RM-404', title: 'Cek Tensi & Obat Rutin — Fajar Nugroho', patient_name: 'Fajar Nugroho', wa_number: '081399007009', category: 'Kontrol Pasien', due: '03 Jan 2027, 08:30', priority: 'Sedang', done: false, notified: false },
-          { id: 'RM-405', title: 'Stok Amlodipine 5mg & Antasida Menipis (< 20 strip)', patient_name: 'Admin Farmasi', wa_number: '081199880001', category: 'Stok Obat', due: 'Besok, 09:00', priority: 'Tinggi', done: false, notified: true },
-          { id: 'RM-406', title: 'Penjadwalan MCU Tahunan Batch Q1 — Dept. Produksi', patient_name: 'Koordinator HR/HSE', wa_number: '081199880002', category: 'MCU', due: '05 Jan 2027', priority: 'Sedang', done: false, notified: false }
-        ],
-        pharmacy: [
-          { id: 'PH-501', name: 'Paracetamol 500mg', category: 'Obat', stock: 45, unit: 'Strip', min_stock: 20, expiry_date: '2027-08-15' },
-          { id: 'PH-502', name: 'Amlodipine 5mg', category: 'Obat', stock: 12, unit: 'Strip', min_stock: 20, expiry_date: '2027-04-20' },
-          { id: 'PH-503', name: 'Antasida Doen', category: 'Obat', stock: 15, unit: 'Strip', min_stock: 20, expiry_date: '2027-01-25' },
-          { id: 'PH-504', name: 'Vitamin B-Complex', category: 'Vitamin', stock: 38, unit: 'Strip', min_stock: 15, expiry_date: '2027-11-30' },
-          { id: 'PH-505', name: 'Povidone Iodine 30ml', category: 'Alkes', stock: 9, unit: 'Botol', min_stock: 10, expiry_date: '2027-02-10' },
-          { id: 'PH-506', name: 'Kasa Steril Box', category: 'Alkes', stock: 24, unit: 'Box', min_stock: 10, expiry_date: '2028-05-01' }
-        ],
-        pharmacyLogs: [
-          { id: 'PL-1', item: 'Paracetamol 500mg', type: 'KELUAR', qty: 2, ref: 'Health Record — Budi Santoso', date: '30 Des 2026' },
-          { id: 'PL-2', item: 'Amlodipine 5mg', type: 'KELUAR', qty: 3, ref: 'Health Record — Hendra Wijaya', date: '28 Des 2026' },
-          { id: 'PL-3', item: 'Kasa Steril Box', type: 'MASUK', qty: 10, ref: 'Restock Bulanan Farmasi', date: '26 Des 2026' }
-        ]
+        records: [],
+        schedules: [],
+        employees: [],
+        monitoring: [],
+        reminders: [],
+        pharmacy: [],
+        pharmacyLogs: []
       };
     }
 
@@ -1307,6 +1302,42 @@ function doPost(e) {
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() })).setMimeType(ContentService.MimeType.JSON);
   }
+}
+
+// Tarik data 2-arah (Google Sheets -> Website G-Health Care)
+function doGet(e) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    function readSheet(name) {
+      var sh = ss.getSheetByName(name);
+      if (!sh || sh.getLastRow() < 2) return [];
+      var values = sh.getDataRange().getValues();
+      var headers = values[0].map(function(h) { return String(h).trim(); });
+      var out = [];
+      for (var i = 1; i < values.length; i++) {
+        var row = values[i];
+        if (row.every(function(c) { return c === '' || c === null || c === undefined; })) continue;
+        var obj = {};
+        for (var j = 0; j < headers.length; j++) {
+          if (headers[j]) obj[headers[j]] = row[j];
+        }
+        out.push(obj);
+      }
+      return out;
+    }
+    var payload = {
+      status: 'ok',
+      employees: readSheet('Daftar_Karyawan'),
+      records: readSheet('Health_Records'),
+      schedules: readSheet('Control_Schedule'),
+      monitoring: readSheet('Health_Monitoring'),
+      reminders: readSheet('Reminders_WA'),
+      pharmacy: readSheet('Stok_Obat_Alkes')
+    };
+    return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() })).setMimeType(ContentService.MimeType.JSON);
+  }
 }`;
 
     function updateGSheetBadge() {
@@ -1343,6 +1374,89 @@ function doPost(e) {
         if (showFeedback) showToast('Gagal mengirim ke Google Sheets. Cek URL Web App.', 'error');
         return false;
       }
+    }
+
+    function normalizeSheetEmployee(raw, idx) {
+      const nik = String(raw.nik || raw.NIK || raw.id || ('EMP-' + (1001 + idx))).trim();
+      const name = String(raw.name || raw.Nama || raw['Nama Karyawan'] || raw.nama || '').trim();
+      if (!name) return null;
+      return {
+        id: String(raw.id || nik),
+        nik,
+        name,
+        dept: String(raw.dept || raw.Departemen || raw.departemen || 'Departemen Produksi').trim(),
+        position: String(raw.position || raw.Jabatan || raw.jabatan || '-').trim(),
+        phone: String(raw.phone || raw.No_WA || raw['Nomor WA'] || raw['No WA'] || raw.wa || '').trim(),
+        blood_type: String(raw.blood_type || raw.Gol_Darah || raw['Gol. Darah'] || '-').trim(),
+        status: String(raw.status || raw.Status || 'Normal').trim()
+      };
+    }
+
+    async function pullFromGoogleSheets(showFeedback = false) {
+      if (!gsheetWebhookUrl || !gsheetWebhookUrl.startsWith('https://script.google.com/')) return false;
+      try {
+        const res = await fetch(gsheetWebhookUrl, { method: 'GET' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data.status !== 'ok') throw new Error(data.message || 'Respon tidak valid');
+        let count = 0;
+        if (Array.isArray(data.employees) && data.employees.length) {
+          const mapped = data.employees.map((r, i) => normalizeSheetEmployee(r, i)).filter(Boolean);
+          if (mapped.length) {
+            state.employees = mapped;
+            count += mapped.length;
+            sbSyncOp(sb => sb.from('employees').upsert(mapped, { onConflict: 'id' }));
+          }
+        }
+        if (Array.isArray(data.records) && data.records.length) { state.records = data.records; count += data.records.length; }
+        if (Array.isArray(data.schedules) && data.schedules.length) { state.schedules = data.schedules; count += data.schedules.length; }
+        if (Array.isArray(data.monitoring) && data.monitoring.length) { state.monitoring = data.monitoring; count += data.monitoring.length; }
+        if (Array.isArray(data.reminders) && data.reminders.length) { state.reminders = data.reminders; count += data.reminders.length; }
+        if (Array.isArray(data.pharmacy) && data.pharmacy.length) { state.pharmacy = data.pharmacy; count += data.pharmacy.length; }
+        saveState();
+        renderAll();
+        if (showFeedback) showToast(`Berhasil menarik ${count} baris data dari Google Sheets!`);
+        return true;
+      } catch (e) {
+        if (showFeedback) showToast('Gagal menarik data dari Google Sheets. Pastikan Web App sudah di-deploy dengan doGet & akses Anyone.', 'error');
+        return false;
+      }
+    }
+
+    // ==================== MORPHING LOADING BUTTON ENGINE ====================
+    function startMorphLoading(btn) {
+      if (!btn || btn.dataset.morphActive === '1') return;
+      btn.classList.add('morph-btn');
+      btn.dataset.morphActive = '1';
+      btn.dataset.morphOrigHtml = btn.innerHTML;
+      btn.dataset.morphOrigWidth = btn.style.width || '';
+      const rect = btn.getBoundingClientRect();
+      if (rect.width > 42) btn.style.width = rect.width + 'px';
+      btn.disabled = true;
+      requestAnimationFrame(() => {
+        btn.classList.add('is-morphing');
+        btn.innerHTML = '<span class="morph-spinner" aria-hidden="true"></span>';
+      });
+    }
+
+    function finishMorphSuccess(btn, callback = null, delayMs = 380) {
+      if (!btn) { if (callback) callback(); return; }
+      btn.classList.add('morph-success');
+      btn.innerHTML = '<svg class="morph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      setTimeout(() => {
+        resetMorphButton(btn);
+        if (callback) callback();
+      }, delayMs);
+    }
+
+    function resetMorphButton(btn) {
+      if (!btn) return;
+      btn.classList.remove('is-morphing', 'morph-success');
+      btn.style.width = btn.dataset.morphOrigWidth || '';
+      if (btn.dataset.morphOrigHtml) btn.innerHTML = btn.dataset.morphOrigHtml;
+      btn.disabled = false;
+      delete btn.dataset.morphActive;
+      if (window.lucide) lucide.createIcons();
     }
 
     function scheduleGSheetSync() {
@@ -1496,15 +1610,15 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
       const hdrText = document.getElementById('header-sb-text');
       if (!sideLabel) return;
       if (sbConnected) {
-        sideLabel.textContent = 'Supabase Terhubung';
+        sideLabel.textContent = 'Supabase Live';
         sideDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
         hdrDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
         hdrText.textContent = 'Supabase Live';
       } else {
-        sideLabel.textContent = 'Hubungkan Supabase';
-        sideDot.className = 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
-        hdrDot.className = 'w-2 h-2 rounded-full bg-slate-400';
-        hdrText.textContent = 'Mode Demo';
+        sideLabel.textContent = 'Database Offline';
+        sideDot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+        hdrDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        hdrText.textContent = 'Offline Lokal';
       }
     }
 
@@ -1519,17 +1633,20 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
         return false;
       }
       if (!window.supabase || !window.supabase.createClient) {
-        if (!silent) showToast('Library Supabase belum termuat, tetap di Mode Demo.', 'error');
+        if (!silent) showToast('Library Supabase belum termuat.', 'error');
         return false;
       }
       try {
-        supabaseClient = window.supabase.createClient(sbConfig.url, sbConfig.anonKey);
-        const [rRes, sRes, mRes, remRes, phRes] = await Promise.all([
+        if (!supabaseClient) {
+          supabaseClient = window.supabase.createClient(sbConfig.url, sbConfig.anonKey);
+        }
+        const [rRes, sRes, mRes, remRes, phRes, empRes] = await Promise.all([
           supabaseClient.from('health_records').select('*').order('created_at', { ascending: false }),
           supabaseClient.from('control_schedules').select('*').order('created_at', { ascending: false }),
           supabaseClient.from('health_monitoring').select('*').order('created_at', { ascending: false }),
           supabaseClient.from('reminders').select('*').order('created_at', { ascending: false }),
-          supabaseClient.from('pharmacy_items').select('*').order('created_at', { ascending: false })
+          supabaseClient.from('pharmacy_items').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('employees').select('*').order('created_at', { ascending: false })
         ]);
         const firstErr = rRes.error || sRes.error || mRes.error || remRes.error;
         if (firstErr) {
@@ -1540,22 +1657,18 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
         }
         sbConnected = true;
         updateSupabaseStatusUI();
-        const hasAny = (rRes.data && rRes.data.length) || (sRes.data && sRes.data.length) || (mRes.data && mRes.data.length) || (remRes.data && remRes.data.length);
-        if (hasAny) {
-          state = {
-            records: rRes.data || [],
-            schedules: sRes.data || [],
-            monitoring: mRes.data || [],
-            reminders: remRes.data || [],
-            pharmacy: (phRes && !phRes.error && phRes.data && phRes.data.length) ? phRes.data : state.pharmacy,
-            pharmacyLogs: state.pharmacyLogs
-          };
-          saveState();
-          renderAll();
-          if (!silent) showToast('Terhubung ke Supabase & data berhasil disinkronkan!');
-        } else {
-          if (!silent) showToast('Supabase terhubung! Tabel masih kosong — klik "Seed Data Demo" bila perlu.', 'info');
-        }
+        state = {
+          records: rRes.data || [],
+          schedules: sRes.data || [],
+          monitoring: mRes.data || [],
+          reminders: remRes.data || [],
+          pharmacy: (phRes && !phRes.error && Array.isArray(phRes.data)) ? phRes.data : (state.pharmacy || []),
+          employees: (empRes && !empRes.error && Array.isArray(empRes.data)) ? empRes.data : (state.employees || []),
+          pharmacyLogs: state.pharmacyLogs || []
+        };
+        saveState();
+        renderAll();
+        if (!silent) showToast('Data live Supabase berhasil disinkronkan!');
         return true;
       } catch (err) {
         sbConnected = false;
@@ -1639,8 +1752,8 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
 
           <div id="sb-panel-conn" class="space-y-3.5">
             <div class="p-3 rounded-xl ${sbConnected ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-slate-50 border border-slate-200 text-slate-600'} text-xs flex items-center justify-between gap-2">
-              <span class="font-medium">${sbConnected ? 'Terhubung ke Supabase Live Database' : 'Saat ini berjalan di Mode Demo (lokal)'}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${sbConnected ? 'bg-emerald-200 text-emerald-900' : 'bg-slate-200 text-slate-700'}">${sbConnected ? 'ONLINE' : 'DEMO'}</span>
+              <span class="font-medium">${sbConnected ? 'Terhubung ke Supabase Live Database (Produksi)' : 'Belum tersambung ke Supabase'}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${sbConnected ? 'bg-emerald-200 text-emerald-900' : 'bg-amber-100 text-amber-800'}">${sbConnected ? 'LIVE' : 'OFFLINE'}</span>
             </div>
             <form id="sb-connect-form" class="space-y-3">
               <div>
@@ -1653,7 +1766,7 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <div class="flex items-center gap-2">
-                  ${sbConnected ? '<button type="button" id="sb-seed-btn" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition">Seed Data Demo</button>' : ''}
+
                   ${sbConfig.url ? '<button type="button" id="sb-disconnect-btn" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">Putuskan</button>' : ''}
                 </div>
                 <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition">Hubungkan &amp; Sync</button>
@@ -1691,14 +1804,13 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
 
       document.getElementById('sb-copy-sql-btn').addEventListener('click', () => copyTextSafe(SUPABASE_SQL_SCHEMA));
 
-      const seedBtn = document.getElementById('sb-seed-btn');
-      if (seedBtn) seedBtn.addEventListener('click', async () => { await seedDemoToSupabase(); closeModal(); });
+
 
       const discBtn = document.getElementById('sb-disconnect-btn');
       if (discBtn) discBtn.addEventListener('click', () => {
         clearSupabaseConfig();
         closeModal();
-        showToast('Koneksi Supabase diputus — kembali ke Mode Demo.', 'info');
+        showToast('Koneksi Supabase diputus.', 'info');
       });
 
       document.getElementById('sb-connect-form').addEventListener('submit', async (e) => {
@@ -1758,9 +1870,33 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
       return '+' + norm.replace(/^62(\d{3})(\d{4})(\d+)$/, '62 $1-$2-$3');
     }
 
+    function getLatestPatientDiagnosis(name) {
+      if (!name) return '';
+      const target = String(name).trim().toLowerCase();
+      const rec = (state.records || []).find(r => r.name && r.name.trim().toLowerCase() === target && r.diagnosis && r.diagnosis !== 'Belum diisi');
+      if (rec) return rec.diagnosis;
+      const mon = (state.monitoring || []).find(m => m.name && m.name.trim().toLowerCase() === target && m.condition);
+      return mon ? mon.condition : '';
+    }
+
+    function getLatestPatientSchedule(name) {
+      if (!name) return '';
+      const target = String(name).trim().toLowerCase();
+      const sc = (state.schedules || []).find(x => x.name && x.name.trim().toLowerCase() === target && x.status !== 'Selesai');
+      return sc ? `${sc.date}, ${sc.time} WIB${sc.room ? ' (' + sc.room + ')' : ''}` : '';
+    }
+
     function buildControlWaMessage(patientName, title, due) {
-      const sapaan = patientName ? `Halo Bapak/Ibu ${patientName},` : 'Halo,';
-      return `${sapaan}\n\nIni pengingat kontrol kesehatan dari *Klinik G-Health Care*:\n• Agenda: ${title}\n• Jadwal: ${due}\n\nMohon konfirmasi kehadiran Anda ke klinik sesuai jadwal tersebut. Terima kasih dan tetap jaga kesehatan!`;
+      const sapaan = patientName ? `Halo Bapak/Ibu ${patientName},` : 'Halo Bapak/Ibu,';
+      const diagAuto = getLatestPatientDiagnosis(patientName);
+      const isGenericTitle = !title || title.startsWith('Informasi & Kontrol Kesehatan') || title.startsWith('Tindak Lanjut Pemeriksaan');
+      const agendaDetail = diagAuto || (!isGenericTitle ? title : '');
+      const agendaText = agendaDetail
+        ? `Informasi & Kontrol Kesehatan (${agendaDetail})`
+        : 'Informasi & Kontrol Kesehatan';
+      const isGenericDue = !due || due === 'Sesuai jadwal operasional klinik' || due === 'Hari ini';
+      const jadwalText = !isGenericDue ? due : (getLatestPatientSchedule(patientName) || due || 'Sesuai jadwal kontrol');
+      return `${sapaan}\n\nIni pengingat kontrol kesehatan dari *FAR GPE KM 32*:\n- Agenda: ${agendaText}\n- Jadwal: ${jadwalText}\n\nMohon konfirmasi kehadiran Anda ke klinik sesuai jadwal tersebut. Terima kasih dan tetap jaga kesehatan.`;
     }
 
     function buildWaDirectUrl(waRaw, msg) {
@@ -1770,8 +1906,9 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
     }
 
     function buildMonitoringWaMessage(m) {
-      const sender = (currentUser && currentUser.name) ? currentUser.name : 'Tim Medik G-Health Care';
-      return `Halo Bapak/Ibu ${m.name},\n\nSalam sehat dari *${sender} — G-Health Care PT. Graha Prima Energy*.\n\nIni adalah pesan pengingat pemantauan kesehatan (Health Monitoring) untuk kondisi *${m.condition}* (Catatan terakhir: Tensi ${m.sys}/${m.dia} mmHg, Gula Darah ${m.glucose} mg/dL, Status: ${m.risk}).\n\nMohon berkenan meluangkan waktu ke Klinik G-Health Care untuk pengecekan rutin & kontrol kesehatan. Terima kasih dan tetap jaga kesehatan!`;
+      const diagOrCond = getLatestPatientDiagnosis(m.name) || m.condition || '';
+      const sched = getLatestPatientSchedule(m.name) || 'Sesuai jadwal kontrol';
+      return buildControlWaMessage(m.name, diagOrCond, sched);
     }
 
     function launchExternalWa(url) {
@@ -1841,7 +1978,7 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
     // ==================== ROLE & AUTH STATE ====================
     const ROLE_PROFILES = {
       dokter: {
-        role: 'dokter', name: 'dr. Rina Wijaya', initials: 'DR', subtitle: 'Role: Dokter / Perawat',
+        role: 'dokter', name: 'dr. Annisa', initials: 'DA', subtitle: 'Role: Dokter / Tim Medik',
         avatarClass: 'bg-teal-100 text-teal-700',
         views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'pharmacy', 'report'],
         defaultView: 'dashboard'
@@ -1853,7 +1990,7 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
         defaultView: 'dashboard'
       },
       karyawan: {
-        role: 'karyawan', name: 'Budi Santoso', initials: 'BS', subtitle: 'Role: Karyawan • Produksi',
+        role: 'karyawan', name: 'Karyawan PT. GPE', initials: 'KR', subtitle: 'Role: Karyawan PT. GPE',
         avatarClass: 'bg-sky-100 text-sky-700',
         views: ['employee-portal'],
         defaultView: 'employee-portal'
@@ -2704,7 +2841,7 @@ Deno.serve(async () => {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Karyawan</label>
-              <input name="name" required placeholder="Contoh: Arif Rahman" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <input name="name" required placeholder="Nama lengkap karyawan" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">NIK &amp; No. WA Pasien</label>
@@ -2720,15 +2857,8 @@ Deno.serve(async () => {
               ${renderDeptSelectHtml('Departemen Produksi')}
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Diagnosa</label>
-              <select name="diagnosis" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                <option value="ISPA">ISPA</option>
-                <option value="Hipertensi">Hipertensi</option>
-                <option value="Gastritis">Gastritis</option>
-                <option value="Cedera Ringan">Cedera Ringan</option>
-                <option value="Kelelahan & Stres">Kelelahan & Stres</option>
-                <option value="MCU Rutin">MCU Rutin</option>
-              </select>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Diagnosa (Diisi Dokter / Medik)</label>
+              <input name="diagnosis" type="text" value="" placeholder="Kosong — diisi manual oleh Dokter / Tim Medik" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" />
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2786,9 +2916,9 @@ Deno.serve(async () => {
           phone: (fd.get('phone') || '').trim(),
           dept: resolveDeptValue(fd),
           date: '2026-12-31',
-          diagnosis: fd.get('diagnosis'),
+          diagnosis: (fd.get('diagnosis') || '').trim() || 'Belum diisi',
           status: fd.get('status'),
-          doctor: 'dr. Rina Wijaya',
+          doctor: currentUser.name || 'dr. Annisa',
           medicine: fd.get('medicine').trim() || '-',
           bp: fd.get('bp').trim() || '120/80',
           notes: fd.get('notes').trim() || 'Pemeriksaan rutin PT. Graha Prima Energy.'
@@ -2917,8 +3047,8 @@ Deno.serve(async () => {
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Dokter</label>
               <select name="doctor" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                <option value="dr. Rina Wijaya">dr. Rina Wijaya</option>
-                <option value="dr. Hendra Kusuma">dr. Hendra Kusuma</option>
+                <option value="dr. Annisa">dr. Annisa</option>
+                <option value="Tim Medik GPE">Tim Medik GPE</option>
               </select>
             </div>
             <div>
@@ -3347,15 +3477,8 @@ Deno.serve(async () => {
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Diagnosa</label>
-                <select name="diagnosis" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                  <option value="ISPA">ISPA</option>
-                  <option value="Hipertensi">Hipertensi</option>
-                  <option value="Gastritis">Gastritis</option>
-                  <option value="Cedera Ringan">Cedera Ringan</option>
-                  <option value="Kelelahan & Stres">Kelelahan &amp; Stres</option>
-                  <option value="MCU Rutin">MCU Rutin</option>
-                </select>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Diagnosa (Diisi Dokter / Medik)</label>
+                <input name="diagnosis" type="text" value="" placeholder="Kosong — diisi manual oleh Dokter / Tim Medik" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Status Fit-to-Work</label>
@@ -3548,7 +3671,7 @@ Deno.serve(async () => {
         let spo2Val = (fd.get('spo2') || '98%').trim();
         if (spo2Val && !spo2Val.endsWith('%')) spo2Val += '%';
         const complaintVal = (fd.get('complaint') || '').trim();
-        const diagVal = fd.get('diagnosis');
+        const diagVal = (fd.get('diagnosis') || '').trim() || 'Belum diisi';
         const statusVal = fd.get('status');
         const extraNotes = (fd.get('notes') || '').trim();
         const combinedNotes = [
@@ -3687,9 +3810,9 @@ Deno.serve(async () => {
         state.employees.unshift(newEmp);
         saveState();
         sbSyncOp(sb => sb.from('employees').upsert(newEmp, { onConflict: 'id' }));
-        closeModal();
+        setTimeout(() => { closeModal();
         renderAll();
-        showToast(`${newEmp.name} ditambahkan ke Daftar Karyawan.`);
+        showToast(`${newEmp.name} ditambahkan ke Daftar Karyawan.`); }, 560);
       });
     }
 
@@ -3800,7 +3923,7 @@ Deno.serve(async () => {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pasien / Penerima</label>
-              <input id="rem-patient-name" name="patient_name" required placeholder="Contoh: Hendra Wijaya" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <input id="rem-patient-name" name="patient_name" required placeholder="Nama lengkap karyawan" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Pasien</label>
@@ -3889,9 +4012,9 @@ Deno.serve(async () => {
         state.reminders.unshift(newRem);
         saveState();
         sbSyncOp(sb => sb.from('reminders').insert(newRem));
-        closeModal();
+        setTimeout(() => { closeModal();
         renderAll();
-        showToast(`Reminder WhatsApp untuk ${newRem.patient_name} berhasil ditambahkan.`);
+        showToast(`Reminder WhatsApp untuk ${newRem.patient_name} berhasil ditambahkan.`); }, 560);
       });
     }
 
@@ -4088,8 +4211,9 @@ Deno.serve(async () => {
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 ${isConnected ? '<button type="button" id="gsheet-disconnect-btn" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold">Matikan Sync</button>' : '<span></span>'}
-                <div class="flex items-center gap-2">
-                  <button type="submit" class="neu-btn px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold shadow-sm">Simpan &amp; Sync Sekarang</button>
+                <div class="flex flex-wrap items-center gap-2">
+                  ${isConnected ? '<button type="button" id="gsheet-pull-btn" class="morph-btn neu-btn px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm">Tarik dari Google Sheets</button>' : ''}
+                  <button type="submit" class="morph-btn neu-btn px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold shadow-sm">Simpan &amp; Sync Sekarang</button>
                 </div>
               </div>
             </form>
@@ -4148,18 +4272,30 @@ Deno.serve(async () => {
           showToast('Auto-Sync Google Sheets dimatikan.', 'info');
         });
       }
+      const pullBtn = document.getElementById('gsheet-pull-btn');
+      if (pullBtn) {
+        pullBtn.addEventListener('click', async () => {
+          startMorphLoading(pullBtn);
+          const ok = await pullFromGoogleSheets(true);
+          if (ok) finishMorphSuccess(pullBtn, closeModal, 360);
+          else resetMorphButton(pullBtn);
+        });
+      }
       document.getElementById('gsheet-config-form').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const submitBtn = e.target.querySelector('button[type="submit"]');
         const url = new FormData(e.target).get('gsheetUrl').trim();
         if (!url.startsWith('https://script.google.com/')) {
           showToast('URL harus diawali https://script.google.com/macros/s/...', 'error');
           return;
         }
+        startMorphLoading(submitBtn);
         gsheetWebhookUrl = url;
         try { localStorage.setItem(GSHEET_CONFIG_KEY, url); } catch (err) { /* ignore */ }
         updateGSheetBadge();
+        await pullFromGoogleSheets(false);
         await pushAllToGoogleSheets(true);
-        closeModal();
+        finishMorphSuccess(submitBtn, closeModal, 360);
       });
 
       document.getElementById('modal-dl-xlsx-btn').addEventListener('click', exportSpreadsheetDatabase);
@@ -4172,7 +4308,8 @@ Deno.serve(async () => {
             const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
             let importedCount = 0;
             if (wb.Sheets['Daftar_Karyawan']) {
-              const rows = XLSX.utils.sheet_to_json(wb.Sheets['Daftar_Karyawan']);
+              const rawRows = XLSX.utils.sheet_to_json(wb.Sheets['Daftar_Karyawan']);
+              const rows = rawRows.map((r, i) => normalizeSheetEmployee(r, i)).filter(Boolean);
               if (rows.length) { state.employees = rows; importedCount += rows.length; sbSyncOp(sb => sb.from('employees').upsert(rows, { onConflict: 'id' })); }
             }
             if (wb.Sheets['Health_Records']) {
@@ -4444,16 +4581,31 @@ Deno.serve(async () => {
       updateSupabaseStatusUI();
       // Session check handles Supabase fetch after login
 
-      // Reset Demo Data
-      document.getElementById('reset-demo-btn').addEventListener('click', () => {
-        state = getDefaultState();
-        selectedDiagnosisSlice = null;
-        selectedStatusSlice = null;
-        selectedReportDeptSlice = null;
-        saveState();
-        renderAll();
-        showToast('Data demo berhasil dikembalikan ke kondisi awal.', 'info');
+      // Sinkronisasi Ulang Data Live dari Supabase & Google Sheets
+      const syncLiveBtn = document.getElementById('sync-live-btn');
+      syncLiveBtn.classList.add('morph-btn');
+      syncLiveBtn.addEventListener('click', async () => {
+        startMorphLoading(syncLiveBtn);
+        await connectAndFetchSupabase(false);
+        if (gsheetWebhookUrl && gsheetWebhookUrl.startsWith('https://script.google.com/')) {
+          await pullFromGoogleSheets(true);
+        }
+        finishMorphSuccess(syncLiveBtn, null, 380);
       });
+
+      // Global Morphing Loading Button effect untuk semua Submit Formulir & Simpan Data
+      document.addEventListener('submit', (e) => {
+        const form = e.target;
+        if (!form || form.id === 'supabase-auth-form' || form.id === 'gsheet-config-form') return;
+        const btn = form.querySelector('button[type="submit"]');
+        if (!btn || btn.dataset.morphActive === '1') return;
+        startMorphLoading(btn);
+        setTimeout(() => {
+          if (document.body.contains(btn)) {
+            finishMorphSuccess(btn, null, 280);
+          }
+        }, 300);
+      }, true);
 
       // Mandatory Supabase Auth Gate & Logout
       const loginOverlay = document.getElementById('login-overlay');
@@ -4461,14 +4613,17 @@ Deno.serve(async () => {
       const loginErrBox = document.getElementById('login-error-box');
       const loginSubmitBtn = document.getElementById('login-submit-btn');
 
-      function enterAuthenticatedApp(user) {
+      async function enterAuthenticatedApp(user) {
         const meta = user?.user_metadata || {};
         const role = meta.role || 'karyawan';
         const fullName = meta.full_name || (user?.email ? user.email.split('@')[0] : 'Pengguna');
         loginOverlay.classList.add('hidden');
         appShell.classList.remove('hidden');
         applyRoleAccess(role, fullName, user?.email || "");
-        connectAndFetchSupabase(true);
+        await connectAndFetchSupabase(true);
+        if (gsheetWebhookUrl && gsheetWebhookUrl.startsWith('https://script.google.com/')) {
+          await pullFromGoogleSheets(false);
+        }
       }
 
       function showLoginGate() {
@@ -4477,14 +4632,22 @@ Deno.serve(async () => {
         if (window.lucide) lucide.createIcons();
       }
 
-      document.getElementById('logout-btn').addEventListener('click', async () => {
+      const logoutBtnEl = document.getElementById('logout-btn');
+      logoutBtnEl.classList.add('morph-btn');
+      logoutBtnEl.addEventListener('click', async () => {
+        startMorphLoading(logoutBtnEl);
         if (supabaseClient) {
           try { await supabaseClient.auth.signOut(); } catch (e) { /* ignore */ }
         }
-        showLoginGate();
-        showToast('Anda telah keluar dari G-Health Care.', 'info');
+        setTimeout(() => {
+          finishMorphSuccess(logoutBtnEl, () => {
+            showLoginGate();
+            showToast('Anda telah keluar dari G-Health Care.', 'info');
+          }, 340);
+        }, 320);
       });
 
+      loginSubmitBtn.classList.add('morph-btn');
       document.getElementById('supabase-auth-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         loginErrBox.classList.add('hidden');
@@ -4500,25 +4663,24 @@ Deno.serve(async () => {
           loginErrBox.classList.remove('hidden');
           return;
         }
-        loginSubmitBtn.disabled = true;
-        loginSubmitBtn.innerHTML = '<span>Memeriksa akun...</span>';
+        startMorphLoading(loginSubmitBtn);
         try {
           const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
           if (error || !data?.user) {
+            resetMorphButton(loginSubmitBtn);
             loginErrBox.textContent = 'Login gagal: ' + (error?.message || 'Email atau password salah.');
             loginErrBox.classList.remove('hidden');
           } else {
             e.target.reset();
-            enterAuthenticatedApp(data.user);
-            showToast(`Selamat datang, ${data.user.user_metadata?.full_name || email}!`);
+            finishMorphSuccess(loginSubmitBtn, () => {
+              enterAuthenticatedApp(data.user);
+              showToast(`Selamat datang, ${data.user.user_metadata?.full_name || email}!`);
+            }, 380);
           }
         } catch (err) {
+          resetMorphButton(loginSubmitBtn);
           loginErrBox.textContent = 'Tidak dapat terhubung ke server login Supabase.';
           loginErrBox.classList.remove('hidden');
-        } finally {
-          loginSubmitBtn.disabled = false;
-          loginSubmitBtn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i><span>Masuk ke G-Health Care</span>';
-          if (window.lucide) lucide.createIcons();
         }
       });
 
@@ -4548,7 +4710,7 @@ Deno.serve(async () => {
         });
         saveState();
         renderAll();
-        showToast(`Auto H-1 selesai: ${targets.length} pengingat kontrol dijadwalkan/dikirim (${waGwConfig.mode === 'gateway' ? waGwConfig.provider.toUpperCase() : 'Simulasi Mode Demo'}).`);
+        showToast(`Auto H-1 selesai: ${targets.length} pengingat kontrol diproses (${waGwConfig.mode === 'gateway' ? waGwConfig.provider.toUpperCase() : 'Mode Manual WA'}).`);
       });
 
       // Employee Portal Booking form
@@ -4565,7 +4727,7 @@ Deno.serve(async () => {
           type: fd.get('type').trim(),
           date: fd.get('date'),
           time: fd.get('time'),
-          doctor: 'dr. Rina Wijaya',
+          doctor: 'dr. Annisa',
           room: 'Poli Umum 1',
           status: 'Terjadwal'
         };
