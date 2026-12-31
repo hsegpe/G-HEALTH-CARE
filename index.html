@@ -1371,86 +1371,187 @@
     } catch (e) { /* ignore storage errors in sandbox */ }
 
     const GSHEET_CONFIG_KEY = 'ghealthcare_gsheet_url_v1';
+    const GSHEET_SPREADSHEET_ID = '1dLDsoTJG7SdsyrypXXW7JQTeCwHKpmIteq_bmb2CxzM';
+    const GSHEET_SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1dLDsoTJG7SdsyrypXXW7JQTeCwHKpmIteq_bmb2CxzM/edit?gid=1747550128#gid=1747550128';
     let gsheetWebhookUrl = '';
     let gsheetSyncTimer = null;
+    let gsheetPollInterval = null;
+    let isPushingToGSheet = false;
+    let lastGSheetFingerprint = '';
     try { gsheetWebhookUrl = localStorage.getItem(GSHEET_CONFIG_KEY) || ''; } catch (e) { /* ignore */ }
 
-    const GOOGLE_APPS_SCRIPT_CODE = `// Paste di Google Sheets > Extensions > Apps Script > Deploy > Web App (Who has access: Anyone)
+    const GOOGLE_APPS_SCRIPT_CODE = `// =========================================================================
+// G-HEALTH CARE PT. GRAHA PRIMA ENERGY — AUTO-SYNC 2 ARAH (WEBSITE <-> SHEETS)
+// Spreadsheet Database: G-HEALTH CARE
+// Cara Pasang (1x saja):
+// 1. Buka Spreadsheet > Extensions (Ekstensi) > Apps Script
+// 2. Hapus kode lama, paste seluruh kode ini, lalu klik Save (ikon disket)
+// 3. Klik Deploy > New deployment > Type: Web app
+//    - Execute as: Me
+//    - Who has access: Anyone (Siapa saja)
+// 4. Klik Deploy > Authorize access > salin Web App URL (/exec) ke Website
+// =========================================================================
+
+var SPREADSHEET_ID = '1dLDsoTJG7SdsyrypXXW7JQTeCwHKpmIteq_bmb2CxzM';
+
+var SHEET_SCHEMAS = [
+  {
+    name: 'Daftar_Karyawan',
+    key: 'employees',
+    headers: ['Nik', 'Nama', 'Dept', 'Position', 'Phone', 'Mess / Non Mess', 'Status'],
+    fields:  ['nik', 'name', 'dept', 'position', 'phone', 'mess_status', 'status']
+  },
+  {
+    name: 'Health_Records',
+    key: 'records',
+    headers: ['NIK', 'Nama', 'Phone', 'Dept', 'Date', 'BP', 'Spo2', 'Keluhan', 'Diagnosis', 'Treatment', 'Treatment_detail', 'Medicine', 'Status', 'Doctor', 'Notes'],
+    fields:  ['nik', 'name', 'phone', 'dept', 'date', 'bp', 'spo2', 'keluhan', 'diagnosis', 'treatment', 'treatment_detail', 'medicine', 'status', 'doctor', 'notes']
+  },
+  {
+    name: 'Control_Schedule',
+    key: 'schedules',
+    headers: ['Nama', 'Phone', 'Dept', 'Type', 'Date', 'Time', 'Doctor', 'Room', 'Status'],
+    fields:  ['name', 'phone', 'dept', 'type', 'date', 'time', 'doctor', 'room', 'status']
+  },
+  {
+    name: 'Health_Monitoring',
+    key: 'monitoring',
+    headers: ['Name', 'Phone', 'Dept', 'Condition', 'Sys', 'Dia', 'Glucose', 'HR', 'Updated', 'Risk', 'Note'],
+    fields:  ['name', 'phone', 'dept', 'condition', 'sys', 'dia', 'glucose', 'hr', 'updated', 'risk', 'note']
+  },
+  {
+    name: 'Reminders_WA',
+    key: 'reminders',
+    headers: ['Title', 'Patient_name', 'WA_number', 'Category', 'Due', 'Priority', 'Done', 'Notified'],
+    fields:  ['title', 'patient_name', 'wa_number', 'category', 'due', 'priority', 'done', 'notified']
+  },
+  {
+    name: 'Stok_Obat_Alkes',
+    key: 'pharmacy',
+    headers: ['Name', 'Category', 'Stock', 'Unit', 'Min_stock', 'Expiry_date'],
+    fields:  ['name', 'category', 'stock', 'unit', 'min_stock', 'expiry_date']
+  }
+];
+
+function getTargetSpreadsheet_() {
+  try {
+    return SpreadsheetApp.openById(SPREADSHEET_ID);
+  } catch (e) {
+    return SpreadsheetApp.getActiveSpreadsheet();
+  }
+}
+
+function formatCellValue_(val, header) {
+  if (val instanceof Date) {
+    var h = String(header || '').toLowerCase();
+    if (h === 'time') return Utilities.formatDate(val, 'Asia/Jakarta', 'HH:mm');
+    return Utilities.formatDate(val, 'Asia/Jakarta', 'yyyy-MM-dd');
+  }
+  return val;
+}
+
+// 1. WEBSITE -> GOOGLE SHEETS (Otomatis saat ada perubahan di Website)
 function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000);
   try {
     var payload = JSON.parse(e.postData.contents);
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheetMap = [
-      { name: 'Daftar_Karyawan', data: payload.employees || [] },
-      { name: 'Health_Records', data: payload.records || [] },
-      { name: 'Control_Schedule', data: payload.schedules || [] },
-      { name: 'Health_Monitoring', data: payload.monitoring || [] },
-      { name: 'Reminders_WA', data: payload.reminders || [] },
-      { name: 'Stok_Obat_Alkes', data: payload.pharmacy || [] }
-    ];
-    sheetMap.forEach(function(item) {
-      var sheet = ss.getSheetByName(item.name) || ss.insertSheet(item.name);
-      sheet.clearContents();
-      if (!item.data.length) return;
-      var headers = Object.keys(item.data[0]);
-      var rows = [headers];
-      item.data.forEach(function(obj) {
-        rows.push(headers.map(function(h) { return obj[h] !== undefined && obj[h] !== null ? obj[h] : ''; }));
+    var ss = getTargetSpreadsheet_();
+
+    SHEET_SCHEMAS.forEach(function(schema) {
+      var list = payload[schema.key];
+      if (!Array.isArray(list)) return;
+
+      var sheet = ss.getSheetByName(schema.name) || ss.insertSheet(schema.name);
+      var rows = [schema.headers];
+      list.forEach(function(obj) {
+        rows.push(schema.fields.map(function(field) {
+          var v = obj[field];
+          if (field === 'mess_status' && (v === undefined || v === null || v === '')) {
+            v = obj['Mess / Non Mess'] || obj['blood_type'] || '';
+          }
+          if (v === undefined || v === null) return '';
+          return v;
+        }));
       });
-      sheet.getRange(1, 1, rows.length, headers.length).setValues(rows);
-      sheet.getRange(1, 1, 1, headers.length)
+
+      sheet.clearContents();
+      sheet.getRange(1, 1, rows.length, schema.headers.length).setValues(rows);
+      sheet.getRange(1, 1, 1, schema.headers.length)
         .setBackground('#0D9488')
         .setFontColor('#FFFFFF')
         .setFontWeight('bold');
       sheet.setFrozenRows(1);
     });
-    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
+
+    PropertiesService.getScriptProperties().setProperty('LAST_UPDATED', String(Date.now()));
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok', updatedAt: Date.now() }))
+      .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() })).setMimeType(ContentService.MimeType.JSON);
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
   }
 }
 
-// Tarik data 2-arah (Google Sheets -> Website G-Health Care)
+// 2. GOOGLE SHEETS -> WEBSITE (Otomatis ditarik oleh Website secara berkala & saat dibuka)
 function doGet(e) {
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    function readSheet(name) {
-      var sh = ss.getSheetByName(name);
-      if (!sh || sh.getLastRow() < 2) return [];
+    var ss = getTargetSpreadsheet_();
+    var result = {
+      status: 'ok',
+      spreadsheetId: SPREADSHEET_ID,
+      updatedAt: Number(PropertiesService.getScriptProperties().getProperty('LAST_UPDATED') || Date.now())
+    };
+
+    SHEET_SCHEMAS.forEach(function(schema) {
+      var sh = ss.getSheetByName(schema.name);
+      if (!sh || sh.getLastRow() < 2) {
+        result[schema.key] = [];
+        return;
+      }
       var values = sh.getDataRange().getValues();
       var headers = values[0].map(function(h) { return String(h).trim(); });
       var out = [];
       for (var i = 1; i < values.length; i++) {
         var row = values[i];
-        if (row.every(function(c) { return c === '' || c === null || c === undefined; })) continue;
+        var isEmpty = row.every(function(c) { return c === '' || c === null || c === undefined; });
+        if (isEmpty) continue;
         var obj = {};
         for (var j = 0; j < headers.length; j++) {
-          if (headers[j]) obj[headers[j]] = row[j];
+          if (headers[j]) {
+            obj[headers[j]] = formatCellValue_(row[j], headers[j]);
+          }
         }
         out.push(obj);
       }
-      return out;
-    }
-    var payload = {
-      status: 'ok',
-      employees: readSheet('Daftar_Karyawan'),
-      records: readSheet('Health_Records'),
-      schedules: readSheet('Control_Schedule'),
-      monitoring: readSheet('Health_Monitoring'),
-      reminders: readSheet('Reminders_WA'),
-      pharmacy: readSheet('Stok_Obat_Alkes')
-    };
-    return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);
+      result[schema.key] = out;
+    });
+
+    return ContentService
+      .createTextOutput(JSON.stringify(result))
+      .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() })).setMimeType(ContentService.MimeType.JSON);
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
   }
-}`;
+}
+
+// Trigger otomatis saat sel diedit manual di Spreadsheet
+function onEdit(e) {
+  PropertiesService.getScriptProperties().setProperty('LAST_UPDATED', String(Date.now()));
+}
+`;
 
     function updateGSheetBadge() {
       const b = document.getElementById('gsheet-badge');
       if (!b) return;
       if (gsheetWebhookUrl && gsheetWebhookUrl.startsWith('https://script.google.com/')) {
-        b.textContent = 'SYNC ON';
+        b.textContent = '2-ARAH ON';
         b.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white';
       } else {
         b.textContent = 'Sheets';
@@ -1458,124 +1559,283 @@ function doGet(e) {
       }
     }
 
-    async function pushAllToGoogleSheets(showFeedback = false) {
-      if (!gsheetWebhookUrl || !gsheetWebhookUrl.startsWith('https://script.google.com/')) return false;
-      try {
-        await fetch(gsheetWebhookUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            employees: state.employees || [],
-            records: state.records || [],
-            schedules: state.schedules || [],
-            monitoring: state.monitoring || [],
-            reminders: state.reminders || [],
-            pharmacy: state.pharmacy || []
-          })
-        });
-        if (showFeedback) showToast('Auto-Sync terkirim ke Google Sheets (6 sheet diperbarui)!');
-        return true;
-      } catch (err) {
-        if (showFeedback) showToast('Gagal mengirim ke Google Sheets. Cek URL Web App.', 'error');
-        return false;
-      }
+    function parseSheetBool(v) {
+      if (typeof v === 'boolean') return v;
+      const s = String(v || '').trim().toLowerCase();
+      return s === 'true' || s === 'ya' || s === 'yes' || s === '1' || s === 'selesai';
     }
 
     function normalizeSheetEmployee(raw, idx) {
-      const nik = String(raw.nik || raw.NIK || raw.id || ('EMP-' + (1001 + idx))).trim();
+      const nik = String(raw.nik || raw.Nik || raw.NIK || raw.id || ('EMP-' + (1001 + idx))).trim();
       const name = String(raw.name || raw.Nama || raw['Nama Karyawan'] || raw.nama || '').trim();
       if (!name) return null;
+      const mess = String(raw.mess_status || raw['Mess / Non Mess'] || raw.blood_type || raw['Gol. Darah'] || '-').trim();
       return {
         id: String(raw.id || nik),
         nik,
         name,
-        dept: String(raw.dept || raw.Departemen || raw.departemen || 'Departemen Produksi').trim(),
-        position: String(raw.position || raw.Jabatan || raw.jabatan || '-').trim(),
-        phone: String(raw.phone || raw.No_WA || raw['Nomor WA'] || raw['No WA'] || raw.wa || '').trim(),
-        blood_type: String(raw.blood_type || raw.Gol_Darah || raw['Gol. Darah'] || '-').trim(),
+        dept: String(raw.dept || raw.Dept || raw.Departemen || 'Management').trim(),
+        position: String(raw.position || raw.Position || raw.Jabatan || '-').trim(),
+        phone: String(raw.phone || raw.Phone || raw['No. WA'] || raw.WA || '').trim(),
+        mess_status: mess,
+        blood_type: mess,
         status: String(raw.status || raw.Status || 'Normal').trim()
       };
     }
 
-    async function pullFromGoogleSheets(showFeedback = false) {
-      if (!gsheetWebhookUrl || !gsheetWebhookUrl.startsWith('https://script.google.com/')) return false;
+    function normalizeSheetRecord(raw, idx) {
+      const name = String(raw.name || raw.Nama || '').trim();
+      if (!name) return null;
+      const nik = String(raw.nik || raw.NIK || raw.Nik || ('GPE-' + (1001 + idx))).trim();
+      const date = String(raw.date || raw.Date || todayStr()).trim().slice(0, 10);
+      return {
+        id: String(raw.id || ('rec-' + nik + '-' + date + '-' + idx)),
+        nik,
+        name,
+        phone: String(raw.phone || raw.Phone || '').trim(),
+        dept: String(raw.dept || raw.Dept || 'Management').trim(),
+        date,
+        bp: String(raw.bp || raw.BP || '120/80').trim(),
+        spo2: String(raw.spo2 || raw.Spo2 || raw.SpO2 || '').trim(),
+        keluhan: String(raw.keluhan || raw.Keluhan || '').trim(),
+        diagnosis: String(raw.diagnosis || raw.Diagnosis || '').trim(),
+        treatment: String(raw.treatment || raw.Treatment || '').trim(),
+        treatment_detail: String(raw.treatment_detail || raw.Treatment_detail || '').trim(),
+        medicine: String(raw.medicine || raw.Medicine || '-').trim(),
+        status: String(raw.status || raw.Status || 'Fit to Work').trim(),
+        doctor: String(raw.doctor || raw.Doctor || 'dr. Annisa').trim(),
+        notes: String(raw.notes || raw.Notes || '').trim()
+      };
+    }
+
+    function normalizeSheetSchedule(raw, idx) {
+      const name = String(raw.name || raw.Nama || '').trim();
+      if (!name) return null;
+      const date = String(raw.date || raw.Date || todayStr()).trim().slice(0, 10);
+      return {
+        id: String(raw.id || ('sch-' + idx + '-' + date)),
+        name,
+        phone: String(raw.phone || raw.Phone || '').trim(),
+        dept: String(raw.dept || raw.Dept || 'Management').trim(),
+        type: String(raw.type || raw.Type || 'Kontrol Kesehatan').trim(),
+        date,
+        time: String(raw.time || raw.Time || '09:00').trim(),
+        doctor: String(raw.doctor || raw.Doctor || 'dr. Annisa').trim(),
+        room: String(raw.room || raw.Room || 'Poli Umum 1').trim(),
+        status: String(raw.status || raw.Status || 'Terjadwal').trim()
+      };
+    }
+
+    function normalizeSheetMonitoring(raw, idx) {
+      const name = String(raw.name || raw.Name || raw.Nama || '').trim();
+      if (!name) return null;
+      return {
+        id: String(raw.id || ('mon-' + idx + '-' + name.toLowerCase().replace(/[^a-z0-9]/g, ''))),
+        name,
+        phone: String(raw.phone || raw.Phone || '').trim(),
+        dept: String(raw.dept || raw.Dept || 'Management').trim(),
+        condition: String(raw.condition || raw.Condition || '-').trim(),
+        sys: Number(raw.sys ?? raw.Sys ?? 120) || 120,
+        dia: Number(raw.dia ?? raw.Dia ?? 80) || 80,
+        glucose: Number(raw.glucose ?? raw.Glucose ?? 100) || 100,
+        hr: Number(raw.hr ?? raw.HR ?? 75) || 75,
+        updated: String(raw.updated || raw.Updated || todayStr()).trim().slice(0, 10),
+        risk: String(raw.risk || raw.Risk || 'Stabil').trim(),
+        note: String(raw.note || raw.Note || '').trim()
+      };
+    }
+
+    function normalizeSheetReminder(raw, idx) {
+      const title = String(raw.title || raw.Title || '').trim();
+      const pname = String(raw.patient_name || raw.Patient_name || '').trim();
+      if (!title && !pname) return null;
+      return {
+        id: String(raw.id || ('rem-' + idx + '-' + (pname || title).toLowerCase().replace(/[^a-z0-9]/g, ''))),
+        title: title || ('Kontrol ' + pname),
+        patient_name: pname,
+        wa_number: String(raw.wa_number || raw.WA_number || '').trim(),
+        category: String(raw.category || raw.Category || 'Kontrol').trim(),
+        due: String(raw.due || raw.Due || todayStr()).trim().slice(0, 10),
+        priority: String(raw.priority || raw.Priority || 'Sedang').trim(),
+        done: parseSheetBool(raw.done ?? raw.Done),
+        notified: parseSheetBool(raw.notified ?? raw.Notified)
+      };
+    }
+
+    function normalizeSheetPharmacy(raw, idx) {
+      const name = String(raw.name || raw.Name || '').trim();
+      if (!name) return null;
+      return {
+        id: String(raw.id || ('ph-' + idx + '-' + name.toLowerCase().replace(/[^a-z0-9]/g, ''))),
+        name,
+        category: String(raw.category || raw.Category || 'Obat').trim(),
+        stock: Number(raw.stock ?? raw.Stock ?? 0) || 0,
+        unit: String(raw.unit || raw.Unit || 'Tablet').trim(),
+        min_stock: Number(raw.min_stock ?? raw.Min_stock ?? 10) || 10,
+        expiry_date: String(raw.expiry_date || raw.Expiry_date || '').trim().slice(0, 10)
+      };
+    }
+
+    function computeStateFingerprint(obj) {
       try {
-        const res = await fetch(gsheetWebhookUrl, { method: 'GET' });
+        return JSON.stringify({
+          e: obj.employees || [],
+          r: obj.records || [],
+          s: obj.schedules || [],
+          m: obj.monitoring || [],
+          rm: obj.reminders || [],
+          p: obj.pharmacy || []
+        });
+      } catch (e) { return ''; }
+    }
+
+    async function pushAllToGoogleSheets(showFeedback = false) {
+      if (!gsheetWebhookUrl || !gsheetWebhookUrl.startsWith('https://script.google.com/')) return false;
+      isPushingToGSheet = true;
+      try {
+        const payload = {
+          employees: state.employees || [],
+          records: state.records || [],
+          schedules: state.schedules || [],
+          monitoring: state.monitoring || [],
+          reminders: state.reminders || [],
+          pharmacy: state.pharmacy || []
+        };
+        await fetch(gsheetWebhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        lastGSheetFingerprint = computeStateFingerprint(payload);
+        if (showFeedback) showToast('Auto-Sync terkirim ke Google Sheets G-HEALTH CARE (6 tab diperbarui)!');
+        return true;
+      } catch (err) {
+        if (showFeedback) showToast('Gagal mengirim ke Google Sheets. Cek URL Web App.', 'error');
+        return false;
+      } finally {
+        setTimeout(() => { isPushingToGSheet = false; }, 1500);
+      }
+    }
+
+    async function pullFromGoogleSheets(showFeedback = false, isAutoPoll = false) {
+      if (!gsheetWebhookUrl || !gsheetWebhookUrl.startsWith('https://script.google.com/')) return false;
+      if (isAutoPoll && isPushingToGSheet) return false;
+      try {
+        const sep = gsheetWebhookUrl.includes('?') ? '&' : '?';
+        const res = await fetch(gsheetWebhookUrl + sep + '_ts=' + Date.now(), { method: 'GET' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'Respon tidak valid');
-        let count = 0;
-        if (Array.isArray(data.employees) && data.employees.length) {
-          const mapped = data.employees.map((r, i) => normalizeSheetEmployee(r, i)).filter(Boolean);
-          if (mapped.length) {
-            state.employees = mapped;
-            count += mapped.length;
-            sbSyncOp(sb => sb.from('employees').upsert(mapped, { onConflict: 'id' }));
-          }
+
+        const nextData = {
+          employees: Array.isArray(data.employees) ? data.employees.map((r, i) => normalizeSheetEmployee(r, i)).filter(Boolean) : (state.employees || []),
+          records: Array.isArray(data.records) ? data.records.map((r, i) => normalizeSheetRecord(r, i)).filter(Boolean) : (state.records || []),
+          schedules: Array.isArray(data.schedules) ? data.schedules.map((r, i) => normalizeSheetSchedule(r, i)).filter(Boolean) : (state.schedules || []),
+          monitoring: Array.isArray(data.monitoring) ? data.monitoring.map((r, i) => normalizeSheetMonitoring(r, i)).filter(Boolean) : (state.monitoring || []),
+          reminders: Array.isArray(data.reminders) ? data.reminders.map((r, i) => normalizeSheetReminder(r, i)).filter(Boolean) : (state.reminders || []),
+          pharmacy: Array.isArray(data.pharmacy) ? data.pharmacy.map((r, i) => normalizeSheetPharmacy(r, i)).filter(Boolean) : (state.pharmacy || [])
+        };
+
+        const nextFp = computeStateFingerprint(nextData);
+        const totalRows = nextData.employees.length + nextData.records.length + nextData.schedules.length + nextData.monitoring.length + nextData.reminders.length + nextData.pharmacy.length;
+
+        // Jangan timpa data lokal yang sudah ada jika Spreadsheet masih kosong 0 baris saat auto-poll
+        const localTotal = (state.employees || []).length + (state.records || []).length + (state.schedules || []).length + (state.monitoring || []).length + (state.reminders || []).length + (state.pharmacy || []).length;
+        if (isAutoPoll && totalRows === 0 && localTotal > 0) return false;
+
+        if (nextFp === lastGSheetFingerprint && isAutoPoll) return true;
+
+        const changed = nextFp !== computeStateFingerprint(state);
+        lastGSheetFingerprint = nextFp;
+
+        if (changed || showFeedback) {
+          state.employees = nextData.employees;
+          state.records = nextData.records;
+          state.schedules = nextData.schedules;
+          state.monitoring = nextData.monitoring;
+          state.reminders = nextData.reminders;
+          state.pharmacy = nextData.pharmacy;
+
+          if (nextData.employees.length) sbSyncOp(sb => sb.from('employees').upsert(nextData.employees.map(e => ({ id: e.id, nik: e.nik, name: e.name, dept: e.dept, position: e.position, phone: e.phone, blood_type: e.mess_status || e.blood_type || '-', status: e.status })), { onConflict: 'id' }));
+          if (nextData.records.length) sbSyncOp(sb => sb.from('health_records').upsert(nextData.records, { onConflict: 'id' }));
+          if (nextData.schedules.length) sbSyncOp(sb => sb.from('control_schedules').upsert(nextData.schedules, { onConflict: 'id' }));
+          if (nextData.monitoring.length) sbSyncOp(sb => sb.from('health_monitoring').upsert(nextData.monitoring, { onConflict: 'id' }));
+          if (nextData.reminders.length) sbSyncOp(sb => sb.from('reminders').upsert(nextData.reminders, { onConflict: 'id' }));
+          if (nextData.pharmacy.length) sbSyncOp(sb => sb.from('pharmacy_items').upsert(nextData.pharmacy, { onConflict: 'id' }));
+
+          saveState(true); // skip echo push back to Google Sheets
+          renderAll();
+          if (showFeedback) showToast(`Sinkronisasi berhasil: ${totalRows} baris ditarik dari Google Sheets G-HEALTH CARE!`);
+          else if (isAutoPoll && changed) showToast('Data diperbarui otomatis dari Google Sheets G-HEALTH CARE!', 'info');
         }
-        if (Array.isArray(data.records) && data.records.length) { state.records = data.records; count += data.records.length; }
-        if (Array.isArray(data.schedules) && data.schedules.length) { state.schedules = data.schedules; count += data.schedules.length; }
-        if (Array.isArray(data.monitoring) && data.monitoring.length) { state.monitoring = data.monitoring; count += data.monitoring.length; }
-        if (Array.isArray(data.reminders) && data.reminders.length) { state.reminders = data.reminders; count += data.reminders.length; }
-        if (Array.isArray(data.pharmacy) && data.pharmacy.length) { state.pharmacy = data.pharmacy; count += data.pharmacy.length; }
-        saveState();
-        renderAll();
-        if (showFeedback) showToast(`Berhasil menarik ${count} baris data dari Google Sheets!`);
         return true;
       } catch (e) {
-        if (showFeedback) showToast('Gagal menarik data dari Google Sheets. Pastikan Web App sudah di-deploy dengan doGet & akses Anyone.', 'error');
+        if (showFeedback) showToast('Gagal menarik data dari Google Sheets. Pastikan Web App sudah di-deploy dengan akses Anyone.', 'error');
         return false;
       }
     }
 
-    // ==================== MORPHING LOADING BUTTON ENGINE ====================
-    function startMorphLoading(btn) {
-      if (!btn || btn.dataset.morphActive === '1') return;
-      btn.classList.add('morph-btn');
-      btn.dataset.morphActive = '1';
-      btn.dataset.morphOrigHtml = btn.innerHTML;
-      btn.dataset.morphOrigWidth = btn.style.width || '';
-      const rect = btn.getBoundingClientRect();
-      if (rect.width > 42) btn.style.width = rect.width + 'px';
-      btn.disabled = true;
-      requestAnimationFrame(() => {
-        btn.classList.add('is-morphing');
-        btn.innerHTML = '<span class="morph-spinner" aria-hidden="true"></span>';
-      });
+    function startGSheetAutoPolling() {
+      if (gsheetPollInterval) clearInterval(gsheetPollInterval);
+      if (!gsheetWebhookUrl || !gsheetWebhookUrl.startsWith('https://script.google.com/')) return;
+      gsheetPollInterval = setInterval(() => {
+        const modalOpen = !document.getElementById('modal-overlay')?.classList.contains('hidden');
+        if (document.visibilityState === 'visible' && !modalOpen && !isPushingToGSheet) {
+          pullFromGoogleSheets(false, true);
+        }
+      }, 20000);
     }
 
-    function finishMorphSuccess(btn, callback = null, delayMs = 380) {
-      if (!btn) { if (callback) callback(); return; }
-      btn.classList.add('morph-success');
-      btn.innerHTML = '<svg class="morph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-      setTimeout(() => {
-        resetMorphButton(btn);
-        if (callback) callback();
-      }, delayMs);
-    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && gsheetWebhookUrl && gsheetWebhookUrl.startsWith('https://script.google.com/') && !isPushingToGSheet) {
+        pullFromGoogleSheets(false, true);
+      }
+    });
 
-    function resetMorphButton(btn) {
-      if (!btn) return;
-      btn.classList.remove('is-morphing', 'morph-success');
-      btn.style.width = btn.dataset.morphOrigWidth || '';
-      if (btn.dataset.morphOrigHtml) btn.innerHTML = btn.dataset.morphOrigHtml;
-      btn.disabled = false;
-      delete btn.dataset.morphActive;
-      if (window.lucide) lucide.createIcons();
+    function exportSpreadsheetDatabase() {
+      if (!window.XLSX) {
+        showToast('Library Excel belum termuat. Cek koneksi internet.', 'error');
+        return;
+      }
+      const wb = XLSX.utils.book_new();
+      const addSheet = (name, rows, fallbackCols) => {
+        const ws = rows && rows.length ? XLSX.utils.json_to_sheet(rows) : XLSX.utils.aoa_to_sheet([fallbackCols]);
+        XLSX.utils.book_append_sheet(wb, ws, name);
+      };
+      addSheet('Daftar_Karyawan', (state.employees || []).map(e => ({
+        Nik: e.nik, Nama: e.name, Dept: e.dept, Position: e.position, Phone: e.phone, 'Mess / Non Mess': e.mess_status || e.blood_type || '-', Status: e.status
+      })), ['Nik','Nama','Dept','Position','Phone','Mess / Non Mess','Status']);
+      addSheet('Health_Records', (state.records || []).map(r => ({
+        NIK: r.nik, Nama: r.name, Phone: r.phone, Dept: r.dept, Date: r.date, BP: r.bp, Spo2: r.spo2 || '', Keluhan: r.keluhan || '', Diagnosis: r.diagnosis, Treatment: r.treatment || '', Treatment_detail: r.treatment_detail || '', Medicine: r.medicine, Status: r.status, Doctor: r.doctor, Notes: r.notes || ''
+      })), ['NIK','Nama','Phone','Dept','Date','BP','Spo2','Keluhan','Diagnosis','Treatment','Treatment_detail','Medicine','Status','Doctor','Notes']);
+      addSheet('Control_Schedule', (state.schedules || []).map(s => ({
+        Nama: s.name, Phone: s.phone, Dept: s.dept, Type: s.type, Date: s.date, Time: s.time, Doctor: s.doctor, Room: s.room, Status: s.status
+      })), ['Nama','Phone','Dept','Type','Date','Time','Doctor','Room','Status']);
+      addSheet('Health_Monitoring', (state.monitoring || []).map(m => ({
+        Name: m.name, Phone: m.phone || '', Dept: m.dept, Condition: m.condition, Sys: m.sys, Dia: m.dia, Glucose: m.glucose, HR: m.hr, Updated: m.updated, Risk: m.risk, Note: m.note || ''
+      })), ['Name','Phone','Dept','Condition','Sys','Dia','Glucose','HR','Updated','Risk','Note']);
+      addSheet('Reminders_WA', (state.reminders || []).map(r => ({
+        Title: r.title, Patient_name: r.patient_name, WA_number: r.wa_number, Category: r.category, Due: r.due, Priority: r.priority, Done: r.done, Notified: r.notified
+      })), ['Title','Patient_name','WA_number','Category','Due','Priority','Done','Notified']);
+      addSheet('Stok_Obat_Alkes', (state.pharmacy || []).map(p => ({
+        Name: p.name, Category: p.category, Stock: p.stock, Unit: p.unit, Min_stock: p.min_stock, Expiry_date: p.expiry_date
+      })), ['Name','Category','Stock','Unit','Min_stock','Expiry_date']);
+      XLSX.writeFile(wb, `G-Health_Care_Database_PT_GPE_${todayStr()}.xlsx`);
+      showToast('Database Spreadsheet (.xlsx) 6 sheet berhasil diunduh!');
     }
 
     function scheduleGSheetSync() {
       if (!gsheetWebhookUrl || !gsheetWebhookUrl.startsWith('https://script.google.com/')) return;
       clearTimeout(gsheetSyncTimer);
-      gsheetSyncTimer = setTimeout(() => { pushAllToGoogleSheets(false); }, 1000);
+      gsheetSyncTimer = setTimeout(() => { pushAllToGoogleSheets(false); }, 900);
     }
 
-    function saveState() {
+    function saveState(skipGSheetPush = false) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) { /* ignore */ }
-      scheduleGSheetSync();
+      if (!skipGSheetPush) scheduleGSheetSync();
     }
 
     // ==================== SUPABASE INTEGRATION ====================
@@ -4416,9 +4676,14 @@ Deno.serve(async () => {
           </div>
 
           <div id="ss-panel-gsheet" class="space-y-3.5">
-            <div class="p-3 rounded-xl ${isConnected ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'soft-sky text-sky-900'} text-xs flex items-center justify-between gap-2">
-              <span>${isConnected ? '<strong>Auto-Sync Aktif!</strong> Setiap input/edit langsung masuk ke 6 tab Google Sheets.' : 'Hubungkan URL Web App Google Apps Script agar seluruh data otomatis masuk ke Google Sheets.'}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${isConnected ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">${isConnected ? 'AKTIF' : 'OFF'}</span>
+            <div class="p-3 rounded-xl ${isConnected ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'soft-sky text-sky-900'} text-xs flex flex-wrap items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div>${isConnected ? '<strong>Auto-Sync 2-Arah Aktif!</strong> Website &harr; Spreadsheet <strong>G-HEALTH CARE</strong> sinkron otomatis (cek perubahan tiap 20 detik).' : 'Terhubung ke Spreadsheet <strong>G-HEALTH CARE</strong>. Pasang Apps Script di bawah 1x lalu paste Web App URL untuk mengaktifkan Sync 2-Arah otomatis.'}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="${GSHEET_SPREADSHEET_URL}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-teal-700 text-[11px] font-semibold shadow-sm">Buka Spreadsheet</a>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isConnected ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">${isConnected ? '2-ARAH ON' : 'OFF'}</span>
+              </div>
             </div>
 
             <form id="gsheet-config-form" class="space-y-2.5 text-xs">
@@ -4510,7 +4775,8 @@ Deno.serve(async () => {
         gsheetWebhookUrl = url;
         try { localStorage.setItem(GSHEET_CONFIG_KEY, url); } catch (err) { /* ignore */ }
         updateGSheetBadge();
-        await pullFromGoogleSheets(false);
+        startGSheetAutoPolling();
+        await pullFromGoogleSheets(false, false);
         await pushAllToGoogleSheets(true);
         finishMorphSuccess(submitBtn, closeModal, 360);
       });
@@ -5380,7 +5646,8 @@ Deno.serve(async (req) => {
         if (currentUser && user?.id) currentUser.authId = user.id;
         await connectAndFetchSupabase(true);
         if (gsheetWebhookUrl && gsheetWebhookUrl.startsWith('https://script.google.com/')) {
-          await pullFromGoogleSheets(false);
+          await pullFromGoogleSheets(false, false);
+          startGSheetAutoPolling();
         }
       }
 
