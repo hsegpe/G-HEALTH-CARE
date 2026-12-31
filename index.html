@@ -176,6 +176,18 @@
       0% { opacity: 0; transform: scale(0.4); }
       100% { opacity: 1; transform: scale(1); }
     }
+    /* Read-Only Viewer Mode Guards */
+    body.role-viewer .admin-only-control,
+    body.role-viewer #quick-add-record-btn,
+    body.role-viewer #cs-add-btn,
+    body.role-viewer #ph-add-btn,
+    body.role-viewer #emp-add-btn,
+    body.role-viewer #emp-import-btn,
+    body.role-viewer #hr-add-btn,
+    body.role-viewer #hm-add-btn,
+    body.role-viewer #rem-add-btn {
+      display: none !important;
+    }
   </style>
 </head>
 <body class="bg-[#edf2f7] text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
@@ -351,6 +363,13 @@
             <i data-lucide="pie-chart" class="w-4 h-4"></i>
             <span>Report</span>
           </span>
+        </button>
+        <button type="button" data-view="users-manage" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-100 transition">
+          <span class="flex items-center gap-3">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Manajemen Pengguna</span>
+          </span>
+          <span id="badge-users" class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold">0</span>
         </button>
         <button type="button" data-view="employee-portal" class="nav-item hidden w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-100 transition">
           <span class="flex items-center gap-3">
@@ -1122,6 +1141,92 @@
           </div>
         </section>
 
+        <!-- ==================== VIEW: MANAJEMEN PENGGUNA (ADMIN ONLY) ==================== -->
+        <section id="view-users-manage" class="view-section hidden space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="neu-card p-5 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-xs font-medium text-slate-500">Total Pengguna Terdaftar</p>
+                <p id="um-kpi-total" class="text-2xl font-bold text-slate-800 mt-1">0</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Akun G-Health Care PT. GPE</p>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="neu-card p-5 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-xs font-medium text-slate-500">Role Admin (Akses Penuh)</p>
+                <p id="um-kpi-admin" class="text-2xl font-bold text-teal-700 mt-1">0</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Kelola data medis, obat & pengguna</p>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="neu-card p-5 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-xs font-medium text-slate-500">Role Pelihat (Read-Only)</p>
+                <p id="um-kpi-viewer" class="text-2xl font-bold text-sky-700 mt-1">0</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Hanya melihat dashboard & laporan</p>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                <i data-lucide="eye" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="neu-card rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5 flex-1">
+                <div class="relative flex-1 min-w-[200px] max-w-sm">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                  <input id="um-search-input" type="text" placeholder="Cari nama atau email pengguna..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30">
+                </div>
+                <select id="um-role-filter" class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500/30">
+                  <option value="all">Semua Role</option>
+                  <option value="admin">Admin (Akses Penuh)</option>
+                  <option value="viewer">Pelihat (Read-Only)</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="um-edge-fn-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-medium transition">
+                  <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+                  <span>Setup Admin Full</span>
+                </button>
+                <button type="button" id="um-add-btn" class="morph-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition">
+                  <i data-lucide="user-plus" class="w-4 h-4"></i>
+                  <span>Tambah Pengguna Baru</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200/70 px-4 py-3 text-xs text-slate-600 flex items-start gap-2.5">
+              <i data-lucide="info" class="w-4 h-4 text-teal-600 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-semibold text-slate-700">Hak Akses Role:</span>
+                <strong>Admin</strong> dapat mengakses seluruh menu, input/edit data pemeriksaan, kelola stok obat, & mengatur pengguna.
+                <strong>Pelihat (Read-Only)</strong> dapat memantau Dashboard, Daftar Karyawan, Rekam Medis, Jadwal Kontrol, Monitoring, Stok Obat, dan Report tanpa tombol ubah/hapus.
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                    <th class="py-3 px-3 font-semibold">Pengguna</th>
+                    <th class="py-3 px-3 font-semibold">Email Login</th>
+                    <th class="py-3 px-3 font-semibold">Role Akses</th>
+                    <th class="py-3 px-3 font-semibold">Terdaftar</th>
+                    <th class="py-3 px-3 font-semibold text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="um-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
       </main>
     </div>
   </div>
@@ -1248,7 +1353,8 @@
         monitoring: [],
         reminders: [],
         pharmacy: [],
-        pharmacyLogs: []
+        pharmacyLogs: [],
+        users: []
       };
     }
 
@@ -1640,13 +1746,14 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
         if (!supabaseClient) {
           supabaseClient = window.supabase.createClient(sbConfig.url, sbConfig.anonKey);
         }
-        const [rRes, sRes, mRes, remRes, phRes, empRes] = await Promise.all([
+        const [rRes, sRes, mRes, remRes, phRes, empRes, usrRes] = await Promise.all([
           supabaseClient.from('health_records').select('*').order('created_at', { ascending: false }),
           supabaseClient.from('control_schedules').select('*').order('created_at', { ascending: false }),
           supabaseClient.from('health_monitoring').select('*').order('created_at', { ascending: false }),
           supabaseClient.from('reminders').select('*').order('created_at', { ascending: false }),
           supabaseClient.from('pharmacy_items').select('*').order('created_at', { ascending: false }),
-          supabaseClient.from('employees').select('*').order('created_at', { ascending: false })
+          supabaseClient.from('employees').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('user_profiles').select('*').order('created_at', { ascending: false })
         ]);
         const firstErr = rRes.error || sRes.error || mRes.error || remRes.error;
         if (firstErr) {
@@ -1664,7 +1771,8 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
           reminders: remRes.data || [],
           pharmacy: (phRes && !phRes.error && Array.isArray(phRes.data)) ? phRes.data : (state.pharmacy || []),
           employees: (empRes && !empRes.error && Array.isArray(empRes.data)) ? empRes.data : (state.employees || []),
-          pharmacyLogs: state.pharmacyLogs || []
+          pharmacyLogs: state.pharmacyLogs || [],
+          users: (usrRes && !usrRes.error && Array.isArray(usrRes.data)) ? usrRes.data : (state.users || [])
         };
         saveState();
         renderAll();
@@ -1972,30 +2080,50 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
       'reminder': { title: 'Reminder & WA Kontrol', subtitle: 'Pengingat kontrol pasien terhubung langsung ke WhatsApp (WA) & Auto Gateway H-1' },
       'pharmacy': { title: 'Stok Obat & Alkes', subtitle: 'Manajemen farmasi klinik, potong stok otomatis & peringatan kadaluarsa' },
       'report': { title: 'Report & Analitik', subtitle: 'Laporan distribusi departemen, tren kunjungan, dan ekspor data' },
+      'users-manage': { title: 'Manajemen Pengguna', subtitle: 'Tambah akun Admin atau Pelihat (Read-Only), ubah role, reset password & hapus pengguna' },
       'employee-portal': { title: 'Portal Karyawan', subtitle: 'Booking antrean kunjungan klinik & pantau jadwal kontrol pribadi' }
     };
 
     // ==================== ROLE & AUTH STATE ====================
     const ROLE_PROFILES = {
       dokter: {
-        role: 'dokter', name: 'dr. Annisa', initials: 'DA', subtitle: 'Role: Dokter / Tim Medik',
+        role: 'dokter', name: 'dr. Annisa', initials: 'DA', subtitle: 'Role: Admin (Dokter / Tim Medik)',
         avatarClass: 'bg-teal-100 text-teal-700',
-        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'pharmacy', 'report'],
-        defaultView: 'dashboard'
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'pharmacy', 'report', 'users-manage'],
+        defaultView: 'dashboard',
+        canEdit: true, isAdmin: true
       },
       hr: {
-        role: 'hr', name: 'SHE Department (PT. GPE)', initials: 'SH', subtitle: 'Role: SHE / HR Admin',
+        role: 'hr', name: 'SHE Department (PT. GPE)', initials: 'SH', subtitle: 'Role: Admin (SHE / HR)',
         avatarClass: 'bg-indigo-100 text-indigo-700',
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'pharmacy', 'report', 'users-manage'],
+        defaultView: 'dashboard',
+        canEdit: true, isAdmin: true
+      },
+      admin: {
+        role: 'admin', name: 'Admin Klinik PT. GPE', initials: 'AD', subtitle: 'Role: Admin (Akses Penuh)',
+        avatarClass: 'bg-teal-100 text-teal-700',
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'pharmacy', 'report', 'users-manage'],
+        defaultView: 'dashboard',
+        canEdit: true, isAdmin: true
+      },
+      viewer: {
+        role: 'viewer', name: 'Pelihat (Read-Only)', initials: 'PL', subtitle: 'Role: Pelihat (Read-Only)',
+        avatarClass: 'bg-sky-100 text-sky-700',
         views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'pharmacy', 'report'],
-        defaultView: 'dashboard'
+        defaultView: 'dashboard',
+        canEdit: false, isAdmin: false
       },
       karyawan: {
         role: 'karyawan', name: 'Karyawan PT. GPE', initials: 'KR', subtitle: 'Role: Karyawan PT. GPE',
         avatarClass: 'bg-sky-100 text-sky-700',
         views: ['employee-portal'],
-        defaultView: 'employee-portal'
+        defaultView: 'employee-portal',
+        canEdit: false, isAdmin: false
       }
     };
+    function isViewerRole() { return currentUser && currentUser.role === 'viewer'; }
+    function isAdminRole() { return currentUser && (currentUser.role === 'admin' || currentUser.role === 'dokter' || currentUser.role === 'hr'); }
     let currentUser = { ...ROLE_PROFILES.dokter };
 
     const DOCTOR_DAILY_QUOTES = [
@@ -2057,12 +2185,16 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
         btn.classList.toggle('hidden', !allowed);
       });
 
-      // Topbar quick add button for Dokter & SHE/HR
-      const isStaff = currentUser.role === 'dokter' || currentUser.role === 'hr';
+      // Toggle read-only mode on body for viewer role
+      document.body.classList.toggle('role-viewer', currentUser.role === 'viewer');
+
+      // Topbar quick add button for Admin / Dokter / SHE-HR
+      const isStaff = currentUser.role === 'dokter' || currentUser.role === 'hr' || currentUser.role === 'admin';
+      const canSeeDetail = isStaff || currentUser.role === 'viewer';
       document.getElementById('quick-add-record-btn').classList.toggle('hidden', !isStaff);
       document.getElementById('hr-privacy-banner').classList.add('hidden');
       const drillBox = document.getElementById('pie-drilldown-box');
-      if (drillBox) drillBox.classList.toggle('hidden', !isStaff);
+      if (drillBox) drillBox.classList.toggle('hidden', !canSeeDetail);
       const csAddBtn = document.getElementById('cs-add-btn');
       if (csAddBtn) csAddBtn.classList.toggle('hidden', !isStaff);
 
@@ -2454,6 +2586,8 @@ Deno.serve(async () => {
       const lowPh = (state.pharmacy || []).filter(i => i.stock <= i.min_stock).length;
       const badgePh = document.getElementById('badge-pharmacy');
       if (badgePh) badgePh.textContent = lowPh > 0 ? `${lowPh} Low` : (state.pharmacy || []).length;
+      const badgeUsr = document.getElementById('badge-users');
+      if (badgeUsr) badgeUsr.textContent = (state.users || []).length;
 
       document.getElementById('kpi-total-records').textContent = state.records.length;
       document.getElementById('kpi-active-schedules').textContent = activeSchedules;
@@ -3417,6 +3551,10 @@ Deno.serve(async () => {
         r.name.toLowerCase() === emp.name.toLowerCase()
       );
       const todayIso = new Date().toISOString().slice(0, 10);
+      const next3Date = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+      const activeSchedules = (state.schedules || []).filter(sc =>
+        sc.name && sc.name.trim().toLowerCase() === emp.name.trim().toLowerCase() && sc.status !== 'Selesai'
+      );
       const phOpts = (state.pharmacy || []).map(p => `<option value="${p.id}">${escapeHtml(p.name)} (Stok: ${p.stock} ${escapeHtml(p.unit)})</option>`).join('');
       const waUrl = emp.phone ? buildWaDirectUrl(emp.phone, buildControlWaMessage(emp.name, 'Tindak Lanjut Pemeriksaan Klinik G-Health Care', 'Hari ini')) : '';
 
@@ -3548,12 +3686,42 @@ Deno.serve(async () => {
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs font-semibold text-amber-900 cursor-pointer">
-                <input type="checkbox" name="add_to_monitoring" ${isMon ? 'checked' : ''} class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500" />
-                <span>Tandai / Masukkan ke Health Monitoring</span>
-              </label>
-              <input name="notes" placeholder="Catatan tambahan dokter / tim medik (opsional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            ${activeSchedules.length ? `
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50/80 border border-emerald-300 text-xs font-semibold text-emerald-900 cursor-pointer">
+              <input type="checkbox" name="auto_complete_schedule" checked class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 shrink-0" />
+              <span>Otomatis tandai Control Schedule aktif (<strong>${escapeHtml(activeSchedules[0].type)} • ${escapeHtml(activeSchedules[0].date)} ${escapeHtml(activeSchedules[0].time)} WIB</strong>${activeSchedules.length > 1 ? ` + ${activeSchedules.length - 1} jadwal lain` : ''}) menjadi <strong>Selesai</strong></span>
+            </label>` : ''}
+
+            <div class="space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs font-semibold text-amber-900 cursor-pointer">
+                  <input type="checkbox" name="add_to_monitoring" id="emp-add-mon-cb" ${isMon ? 'checked' : ''} class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500" />
+                  <span>Tandai / Masukkan ke Health Monitoring</span>
+                </label>
+                <input name="notes" placeholder="Catatan tambahan dokter / tim medik (opsional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+
+              <!-- Auto-Control Schedule box when Health Monitoring is checked -->
+              <div id="mon-control-sched-box" class="${isMon ? '' : 'hidden'} p-3 rounded-xl bg-sky-50/80 border border-sky-200 space-y-2">
+                <div class="flex items-center gap-1.5 text-xs font-bold text-sky-900">
+                  <i data-lucide="calendar-plus" class="w-4 h-4 text-sky-600"></i>
+                  <span>Jadwal Kontrol Otomatis (Masuk ke Control Schedule)</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tanggal Kontrol *</label>
+                    <input type="date" name="mon_control_date" value="${next3Date}" ${isMon ? 'required' : ''} class="w-full px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Jam Kontrol</label>
+                    <input type="time" name="mon_control_time" value="09:00" class="w-full px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Agenda Kontrol</label>
+                    <input type="text" name="mon_control_type" placeholder="Otomatis dari Diagnosa" class="w-full px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -3621,6 +3789,15 @@ Deno.serve(async () => {
         if (checked) document.getElementById('emp-exam-status').value = 'Unfit / SKS';
       });
       bindToggle('tr_rujukan', 'tr-ruj-box');
+      const addMonCb = document.getElementById('emp-add-mon-cb');
+      const monCtrlBox = document.getElementById('mon-control-sched-box');
+      const monCtrlDateInp = formEl.querySelector('input[name="mon_control_date"]');
+      if (addMonCb && monCtrlBox) {
+        addMonCb.addEventListener('change', () => {
+          monCtrlBox.classList.toggle('hidden', !addMonCb.checked);
+          if (monCtrlDateInp) monCtrlDateInp.required = addMonCb.checked;
+        });
+      }
 
       histEl.querySelectorAll('[data-hist-rec]').forEach(btn => {
         btn.addEventListener('click', () => showRecordDetailModal(btn.dataset.histRec));
@@ -3706,7 +3883,18 @@ Deno.serve(async () => {
           medicine: newRec.medicine, bp: newRec.bp, notes: newRec.notes
         }));
 
-        // Optional: Sync Health Monitoring status if checked
+        // 1. Auto-complete existing active Control Schedules if checked
+        let completedCount = 0;
+        if (fd.get('auto_complete_schedule') && activeSchedules.length) {
+          activeSchedules.forEach(sc => {
+            sc.status = 'Selesai';
+            completedCount += 1;
+            sbSyncOp(sb => sb.from('control_schedules').update({ status: 'Selesai' }).eq('id', sc.id));
+          });
+        }
+
+        // 2. Sync Health Monitoring + Auto-create next Control Schedule if checked
+        let createdNextSched = false;
         if (fd.get('add_to_monitoring')) {
           emp.status = 'Monitoring';
           const parts = bpVal.split('/');
@@ -3726,7 +3914,7 @@ Deno.serve(async () => {
               name: emp.name,
               phone: emp.phone || '',
               dept: emp.dept,
-              condition: `${diagVal} — ${complaintVal.slice(0, 45)}`,
+              condition: diagVal !== 'Belum diisi' ? diagVal : complaintVal.slice(0, 45),
               sys, dia, glucose: 100, hr: 80,
               updated: todayIso,
               risk,
@@ -3736,12 +3924,41 @@ Deno.serve(async () => {
             sbSyncOp(sb => sb.from('health_monitoring').insert(newMon));
           }
           sbSyncOp(sb => sb.from('employees').update({ status: 'Monitoring' }).eq('id', emp.id));
+
+          const ctrlDate = (fd.get('mon_control_date') || '').trim();
+          const ctrlTime = (fd.get('mon_control_time') || '09:00').trim();
+          const ctrlType = (fd.get('mon_control_type') || '').trim() || (diagVal !== 'Belum diisi' ? `Kontrol ${diagVal}` : 'Kontrol Health Monitoring');
+          if (ctrlDate) {
+            const newCtrlSched = {
+              id: 'CS-' + (201 + state.schedules.length + Math.floor(Math.random() * 90)),
+              name: emp.name,
+              phone: emp.phone || '',
+              dept: emp.dept,
+              type: ctrlType,
+              date: ctrlDate,
+              time: ctrlTime,
+              doctor: currentUser.name || 'dr. Annisa',
+              room: 'Poli Umum 1',
+              status: 'Terjadwal'
+            };
+            state.schedules.unshift(newCtrlSched);
+            sbSyncOp(sb => sb.from('control_schedules').insert(newCtrlSched));
+            createdNextSched = true;
+          }
         }
 
         saveState();
         renderAll();
-        showToast(`Pemeriksaan ${emp.name} tersimpan ke Health Record & Riwayat!`);
-        openEmployeeClinicModal(emp.id, 'history');
+        const extraMsgs = [];
+        if (completedCount) extraMsgs.push('Jadwal kontrol lama otomatis Selesai');
+        if (createdNextSched) extraMsgs.push('Jadwal kontrol baru masuk Control Schedule');
+        const toastMsg = extraMsgs.length
+          ? `Pemeriksaan ${emp.name} tersimpan • ${extraMsgs.join(' & ')}!`
+          : `Pemeriksaan ${emp.name} tersimpan ke Health Record & Riwayat!`;
+        setTimeout(() => {
+          showToast(toastMsg);
+          openEmployeeClinicModal(emp.id, 'history');
+        }, 560);
       });
     }
 
@@ -4452,6 +4669,536 @@ Deno.serve(async () => {
     }
 
     // ==================== MASTER RENDER ====================
+    // ==================== MANAJEMEN PENGGUNA (ADMIN / PELIHAT) ====================
+    const MANAGE_USERS_EDGE_FN_SNIPPET = `// supabase/functions/manage-users/index.ts
+// Deploy: supabase functions deploy manage-users
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+  try {
+    const sbUrl = Deno.env.get('SUPABASE_URL')!
+    const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+    const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!
+
+    const authHeader = req.headers.get('Authorization') || ''
+    const callerClient = createClient(sbUrl, anonKey, { global: { headers: { Authorization: authHeader } } })
+    const { data: { user: caller } } = await callerClient.auth.getUser()
+    if (!caller) return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: corsHeaders })
+
+    const adminClient = createClient(sbUrl, serviceKey)
+    const callerRole = caller.user_metadata?.role || ''
+    const { data: callerProf } = await adminClient.from('user_profiles').select('role').eq('email', caller.email).maybeSingle()
+    const effectiveRole = callerProf?.role || callerRole
+    if (!['admin', 'dokter', 'hr'].includes(effectiveRole)) {
+      return new Response(JSON.stringify({ error: 'Hanya Admin yang diizinkan.' }), { status: 403, headers: corsHeaders })
+    }
+
+    const body = await req.json()
+    if (body.action === 'create') {
+      const { email, password, full_name, role } = body
+      const { data, error } = await adminClient.auth.admin.createUser({
+        email, password, email_confirm: true,
+        user_metadata: { full_name, role }
+      })
+      if (error) throw error
+      await adminClient.from('user_profiles').upsert({
+        id: data.user.id, email, full_name, role
+      }, { onConflict: 'email' })
+      return new Response(JSON.stringify({ ok: true, user: data.user }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    }
+    if (body.action === 'reset_password') {
+      const { user_id, new_password } = body
+      const { error } = await adminClient.auth.admin.updateUserById(user_id, { password: new_password })
+      if (error) throw error
+      return new Response(JSON.stringify({ ok: true }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    }
+    if (body.action === 'update_role') {
+      const { user_id, email, full_name, role } = body
+      if (user_id && !String(user_id).startsWith('usr-')) {
+        await adminClient.auth.admin.updateUserById(user_id, { user_metadata: { full_name, role } })
+      }
+      await adminClient.from('user_profiles').upsert({ id: user_id, email, full_name, role }, { onConflict: 'email' })
+      return new Response(JSON.stringify({ ok: true }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    }
+    if (body.action === 'delete') {
+      const { user_id, email } = body
+      if (user_id && !String(user_id).startsWith('usr-')) {
+        await adminClient.auth.admin.deleteUser(user_id)
+      }
+      await adminClient.from('user_profiles').delete().eq('email', email)
+      return new Response(JSON.stringify({ ok: true }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    }
+    return new Response(JSON.stringify({ error: 'Action tidak dikenal' }), { status: 400, headers: corsHeaders })
+  } catch (err) {
+    return new Response(JSON.stringify({ error: String(err.message || err) }), { status: 400, headers: corsHeaders })
+  }
+})`;
+
+    function normalizeUserRoleGroup(role) {
+      if (role === 'viewer') return 'viewer';
+      if (role === 'admin' || role === 'dokter' || role === 'hr') return 'admin';
+      return 'viewer';
+    }
+
+    function formatUserRoleBadge(role) {
+      const grp = normalizeUserRoleGroup(role);
+      if (grp === 'admin') {
+        const sub = role === 'dokter' ? 'Admin (Dokter)' : role === 'hr' ? 'Admin (SHE/HR)' : 'Admin';
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200/70"><i data-lucide="shield-check" class="w-3 h-3"></i>${escapeHtml(sub)}</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200/70"><i data-lucide="eye" class="w-3 h-3"></i>Pelihat (Read-Only)</span>`;
+    }
+
+    async function invokeManageUsersEdgeFn(payload) {
+      if (!supabaseClient || !sbConfig.url) return { ok: false, fallback: true };
+      try {
+        const { data: sessData } = await supabaseClient.auth.getSession();
+        const token = sessData?.session?.access_token;
+        if (!token) return { ok: false, fallback: true };
+        const res = await fetch(`${sbConfig.url.replace(/\/$/, '')}/functions/v1/manage-users`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+            'apikey': sbConfig.anonKey
+          },
+          body: JSON.stringify(payload)
+        });
+        if (res.status === 404) return { ok: false, fallback: true };
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) return { ok: false, fallback: false, error: json.error || `HTTP ${res.status}` };
+        return { ok: true, data: json };
+      } catch (err) {
+        return { ok: false, fallback: true };
+      }
+    }
+
+    function ensureCurrentUserInList() {
+      if (!state.users) state.users = [];
+      if (currentUser && currentUser.email) {
+        const exists = state.users.some(u => (u.email || '').toLowerCase() === currentUser.email.toLowerCase());
+        if (!exists) {
+          state.users.unshift({
+            id: currentUser.authId || ('usr-' + Date.now()),
+            email: currentUser.email,
+            full_name: currentUser.name,
+            role: currentUser.role,
+            created_at: new Date().toISOString()
+          });
+        }
+      }
+    }
+
+    function renderUsersManagement() {
+      ensureCurrentUserInList();
+      const users = state.users || [];
+      const q = (document.getElementById('um-search-input')?.value || '').trim().toLowerCase();
+      const rf = document.getElementById('um-role-filter')?.value || 'all';
+
+      const adminCount = users.filter(u => normalizeUserRoleGroup(u.role) === 'admin').length;
+      const viewerCount = users.filter(u => normalizeUserRoleGroup(u.role) === 'viewer').length;
+
+      const elTotal = document.getElementById('um-kpi-total');
+      const elAdm = document.getElementById('um-kpi-admin');
+      const elView = document.getElementById('um-kpi-viewer');
+      if (elTotal) elTotal.textContent = users.length;
+      if (elAdm) elAdm.textContent = adminCount;
+      if (elView) elView.textContent = viewerCount;
+
+      const filtered = users.filter(u => {
+        const matchQ = !q || (u.full_name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q);
+        const grp = normalizeUserRoleGroup(u.role);
+        const matchR = rf === 'all' || grp === rf;
+        return matchQ && matchR;
+      });
+
+      const tbody = document.getElementById('um-table-body');
+      if (!tbody) return;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400">Belum ada pengguna yang cocok dengan filter. Klik <strong>Tambah Pengguna Baru</strong> untuk mendaftarkan akun.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(u => {
+        const isSelf = currentUser && currentUser.email && (u.email || '').toLowerCase() === currentUser.email.toLowerCase();
+        const initials = (u.full_name || u.email || 'U').replace(/dr\.\s*/i, '').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'U';
+        const dt = u.created_at ? String(u.created_at).slice(0, 10) : '-';
+        const uidAttr = escapeHtml(u.id || u.email);
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full ${normalizeUserRoleGroup(u.role) === 'admin' ? 'bg-teal-100 text-teal-700' : 'bg-sky-100 text-sky-700'} font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(initials)}</div>
+                <div>
+                  <div class="font-semibold text-slate-800 flex items-center gap-1.5">
+                    <span>${escapeHtml(u.full_name || u.email)}</span>
+                    ${isSelf ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-medium">Anda</span>' : ''}
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-3 font-mono text-[11px] text-slate-600">${escapeHtml(u.email || '-')}</td>
+            <td class="py-3 px-3">${formatUserRoleBadge(u.role)}</td>
+            <td class="py-3 px-3 text-slate-500">${escapeHtml(dt)}</td>
+            <td class="py-3 px-3 text-right">
+              <div class="inline-flex items-center gap-1.5 justify-end">
+                <button type="button" onclick="openChangeUserRoleModal('${uidAttr}')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-medium transition" title="Ubah Role">
+                  Ubah Role
+                </button>
+                <button type="button" onclick="openResetPasswordModal('${uidAttr}')" class="px-2.5 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-medium transition" title="Reset Password">
+                  Reset Password
+                </button>
+                ${isSelf ? '' : `<button type="button" onclick="openDeleteUserModal('${uidAttr}')" class="p-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 transition" title="Hapus Pengguna"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>`}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function generateStrongPassword() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#';
+      let pw = 'Gpe';
+      for (let i = 0; i < 7; i++) pw += chars[Math.floor(Math.random() * chars.length)];
+      return pw + '9!';
+    }
+
+    function openAddUserModal() {
+      if (!isAdminRole()) { showToast('Hanya Admin yang dapat menambahkan pengguna.', 'error'); return; }
+      openModal('Tambah Pengguna Baru', `
+        <form id="form-add-user" class="space-y-4">
+          <div class="grid grid-cols-1 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap *</label>
+              <input name="full_name" required placeholder="Contoh: Tim SHE / dr. Klinik" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500/30">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Email Login *</label>
+              <input name="email" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500/30">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Password Login * (minimal 6 karakter)</label>
+              <div class="flex gap-2">
+                <input id="um-new-password" name="password" type="text" required minlength="6" placeholder="Buat password login" class="flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 font-mono focus:outline-none focus:ring-2 focus:ring-teal-500/30">
+                <button type="button" id="um-gen-pw-btn" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 shrink-0">Acak</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pilih Role Akses *</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="cursor-pointer border border-slate-200 rounded-xl p-3 flex items-start gap-2.5 hover:border-teal-400 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50/50 transition">
+                  <input type="radio" name="role" value="admin" checked class="mt-0.5 accent-teal-600">
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Admin (Akses Penuh)</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Input/edit data medis, obat, laporan & kelola pengguna.</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer border border-slate-200 rounded-xl p-3 flex items-start gap-2.5 hover:border-sky-400 has-[:checked]:border-sky-600 has-[:checked]:bg-sky-50/50 transition">
+                  <input type="radio" name="role" value="viewer" class="mt-0.5 accent-sky-600">
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Pelihat (Read-Only)</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Hanya melihat dashboard, data & laporan tanpa edit/hapus.</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+            <button type="submit" id="um-submit-add-btn" class="morph-btn px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm">Simpan & Buat Akun</button>
+          </div>
+        </form>
+      `);
+
+      document.getElementById('um-gen-pw-btn').addEventListener('click', () => {
+        document.getElementById('um-new-password').value = generateStrongPassword();
+      });
+
+      document.getElementById('form-add-user').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('um-submit-add-btn');
+        const fd = new FormData(e.target);
+        const full_name = fd.get('full_name').trim();
+        const email = fd.get('email').trim().toLowerCase();
+        const password = fd.get('password').trim();
+        const role = fd.get('role');
+
+        if ((state.users || []).some(u => (u.email || '').toLowerCase() === email)) {
+          showToast('Email tersebut sudah terdaftar di daftar pengguna.', 'error');
+          return;
+        }
+        startMorphLoading(btn);
+        try {
+          let createdId = 'usr-' + Date.now();
+          let extraNote = '';
+
+          const efRes = await invokeManageUsersEdgeFn({ action: 'create', email, password, full_name, role });
+          if (efRes.ok && efRes.data?.user?.id) {
+            createdId = efRes.data.user.id;
+            extraNote = 'Akun aktif langsung (Edge Function).';
+          } else if (!efRes.fallback) {
+            resetMorphButton(btn);
+            showToast('Gagal membuat akun: ' + (efRes.error || 'Error server'), 'error');
+            return;
+          } else if (window.supabase && sbConfig.url && sbConfig.anonKey) {
+            // Fallback tanpa mengeluarkan sesi Admin yang sedang login
+            const tempClient = window.supabase.createClient(sbConfig.url, sbConfig.anonKey, {
+              auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+            });
+            const { data: suData, error: suErr } = await tempClient.auth.signUp({
+              email,
+              password,
+              options: { data: { full_name, role } }
+            });
+            if (suErr) {
+              resetMorphButton(btn);
+              showToast('Gagal mendaftarkan ke Supabase Auth: ' + suErr.message, 'error');
+              return;
+            }
+            if (suData?.user?.id) createdId = suData.user.id;
+            if (supabaseClient) {
+              await supabaseClient.from('user_profiles').upsert({
+                id: createdId, email, full_name, role
+              }, { onConflict: 'email' });
+            }
+            extraNote = suData?.session ? 'Pengguna langsung bisa login.' : 'Jika Email Confirmation aktif di Supabase, minta pengguna cek email atau nonaktifkan Confirm Email di Supabase Auth.';
+          }
+
+          if (!state.users) state.users = [];
+          state.users.unshift({
+            id: createdId, email, full_name, role, created_at: new Date().toISOString()
+          });
+          saveState();
+          finishMorphSuccess(btn, () => {
+            closeModal();
+            renderAll();
+            showToast(`Akun ${full_name} (${role === 'admin' ? 'Admin' : 'Pelihat'}) berhasil dibuat! ${extraNote}`);
+          }, 380);
+        } catch (err) {
+          resetMorphButton(btn);
+          showToast('Terjadi kesalahan: ' + (err.message || err), 'error');
+        }
+      });
+    }
+
+    function openChangeUserRoleModal(uid) {
+      if (!isAdminRole()) return;
+      const u = (state.users || []).find(x => (x.id || x.email) === uid);
+      if (!u) return;
+      const currentGrp = normalizeUserRoleGroup(u.role);
+      openModal('Ubah Role Pengguna', `
+        <form id="form-change-role" class="space-y-4">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div class="font-bold text-slate-800">${escapeHtml(u.full_name || u.email)}</div>
+            <div class="text-slate-500 font-mono mt-0.5">${escapeHtml(u.email)}</div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Role Baru</label>
+            <select name="role" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white">
+              <option value="admin" ${currentGrp === 'admin' ? 'selected' : ''}>Admin (Akses Penuh)</option>
+              <option value="viewer" ${currentGrp === 'viewer' ? 'selected' : ''}>Pelihat (Read-Only)</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+            <button type="submit" id="um-save-role-btn" class="morph-btn px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan Role</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('form-change-role').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('um-save-role-btn');
+        const newRole = new FormData(e.target).get('role');
+        startMorphLoading(btn);
+        const efRes = await invokeManageUsersEdgeFn({ action: 'update_role', user_id: u.id, email: u.email, full_name: u.full_name, role: newRole });
+        if (!efRes.ok && supabaseClient) {
+          await supabaseClient.from('user_profiles').upsert({
+            id: u.id, email: u.email, full_name: u.full_name, role: newRole
+          }, { onConflict: 'email' });
+        }
+        u.role = newRole;
+        saveState();
+        finishMorphSuccess(btn, () => {
+          closeModal();
+          renderAll();
+          showToast(`Role ${u.full_name || u.email} diubah menjadi ${newRole === 'admin' ? 'Admin' : 'Pelihat (Read-Only)'}.`);
+        }, 350);
+      });
+    }
+
+    function openResetPasswordModal(uid) {
+      if (!isAdminRole()) return;
+      const u = (state.users || []).find(x => (x.id || x.email) === uid);
+      if (!u) return;
+      openModal('Reset Password Pengguna', `
+        <div class="space-y-4">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div class="font-bold text-slate-800">${escapeHtml(u.full_name || u.email)}</div>
+            <div class="text-slate-500 font-mono mt-0.5">${escapeHtml(u.email)}</div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/40 space-y-2.5">
+            <div class="text-xs font-bold text-teal-800">Opsi 1: Kirim Link Reset Password via Email (Otomatis)</div>
+            <p class="text-[11px] text-slate-600">Supabase akan mengirim tautan reset password ke email pengguna. Saat diklik, pengguna langsung diminta membuat password baru di website ini.</p>
+            <button type="button" id="um-send-reset-email-btn" class="morph-btn px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Kirim Email Reset Password</button>
+          </div>
+
+          <form id="form-direct-reset-pw" class="p-4 rounded-xl border border-amber-200 bg-amber-50/40 space-y-2.5">
+            <div class="text-xs font-bold text-amber-900">Opsi 2: Set Password Baru Langsung oleh Admin</div>
+            <p class="text-[11px] text-slate-600">Memerlukan Edge Function <code class="px-1 py-0.5 rounded bg-white border">manage-users</code> aktif di Supabase.</p>
+            <div class="flex gap-2">
+              <input id="um-direct-pw" name="new_password" type="text" required minlength="6" placeholder="Password baru (min. 6 karakter)" class="flex-1 px-3 py-2 text-xs font-mono rounded-xl border border-slate-200 bg-white">
+              <button type="button" id="um-gen-direct-pw" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">Acak</button>
+            </div>
+            <button type="submit" id="um-direct-reset-btn" class="morph-btn px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold">Terapkan Password Baru</button>
+          </form>
+
+          <div class="flex justify-end pt-1">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Tutup</button>
+          </div>
+        </div>
+      `);
+
+      document.getElementById('um-gen-direct-pw').addEventListener('click', () => {
+        document.getElementById('um-direct-pw').value = generateStrongPassword();
+      });
+
+      document.getElementById('um-send-reset-email-btn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        if (!supabaseClient) { showToast('Supabase belum terhubung.', 'error'); return; }
+        startMorphLoading(btn);
+        const redirectTo = (window.location.origin && window.location.origin !== 'null')
+          ? (window.location.origin + window.location.pathname)
+          : 'https://g-health-care.vercel.app';
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(u.email, { redirectTo });
+        if (error) {
+          resetMorphButton(btn);
+          showToast('Gagal kirim email reset: ' + error.message, 'error');
+        } else {
+          finishMorphSuccess(btn, () => {
+            closeModal();
+            showToast(`Link reset password telah dikirim ke ${u.email}!`);
+          }, 360);
+        }
+      });
+
+      document.getElementById('form-direct-reset-pw').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('um-direct-reset-btn');
+        const new_password = document.getElementById('um-direct-pw').value.trim();
+        startMorphLoading(btn);
+        const efRes = await invokeManageUsersEdgeFn({ action: 'reset_password', user_id: u.id, new_password });
+        if (efRes.ok) {
+          finishMorphSuccess(btn, () => {
+            closeModal();
+            showToast(`Password untuk ${u.email} berhasil diubah langsung!`);
+          }, 360);
+        } else {
+          resetMorphButton(btn);
+          showToast(efRes.fallback
+            ? 'Edge Function manage-users belum di-deploy di Supabase. Gunakan Opsi 1 (Kirim Email Reset) atau klik Setup Admin Full.'
+            : ('Gagal reset langsung: ' + efRes.error), 'error');
+        }
+      });
+    }
+
+    function openDeleteUserModal(uid) {
+      if (!isAdminRole()) return;
+      const u = (state.users || []).find(x => (x.id || x.email) === uid);
+      if (!u) return;
+      openModal('Hapus Pengguna', `
+        <div class="space-y-4">
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Apakah Anda yakin ingin menghapus akses pengguna <strong class="text-slate-800">${escapeHtml(u.full_name || u.email)}</strong> (<span class="font-mono">${escapeHtml(u.email)}</span>)?
+          </p>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+            <button type="button" id="um-confirm-delete-btn" class="morph-btn px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Ya, Hapus Pengguna</button>
+          </div>
+        </div>
+      `);
+      document.getElementById('um-confirm-delete-btn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        startMorphLoading(btn);
+        const efRes = await invokeManageUsersEdgeFn({ action: 'delete', user_id: u.id, email: u.email });
+        if (!efRes.ok && supabaseClient) {
+          await supabaseClient.from('user_profiles').delete().eq('email', u.email);
+        }
+        state.users = (state.users || []).filter(x => (x.id || x.email) !== uid);
+        saveState();
+        finishMorphSuccess(btn, () => {
+          closeModal();
+          renderAll();
+          showToast(efRes.ok
+            ? `Pengguna ${u.email} dihapus permanen dari Supabase Auth & daftar.`
+            : `Pengguna ${u.email} dihapus dari daftar akses klinik.`);
+        }, 350);
+      });
+    }
+
+    function openPasswordRecoveryModal() {
+      openModal('Buat Password Baru', `
+        <form id="form-recovery-pw" class="space-y-4">
+          <p class="text-xs text-slate-600">Masukkan password baru untuk akun G-Health Care Anda.</p>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Password Baru (min. 6 karakter)</label>
+            <input name="password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200">
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+            <button type="submit" id="um-recovery-submit-btn" class="morph-btn px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan Password Baru</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('form-recovery-pw').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('um-recovery-submit-btn');
+        const pw = new FormData(e.target).get('password').trim();
+        startMorphLoading(btn);
+        const { error } = await supabaseClient.auth.updateUser({ password: pw });
+        if (error) {
+          resetMorphButton(btn);
+          showToast('Gagal update password: ' + error.message, 'error');
+        } else {
+          finishMorphSuccess(btn, () => {
+            closeModal();
+            showToast('Password baru berhasil disimpan!');
+          }, 350);
+        }
+      });
+    }
+
+    function openManageUsersEdgeFnModal() {
+      openModal('Panduan Setup Admin Full (Opsional)', `
+        <div class="space-y-3 text-xs text-slate-600">
+          <p>Tanpa setup tambahan, Admin sudah bisa <strong>Tambah Pengguna</strong>, <strong>Ubah Role</strong>, <strong>Reset Password via Email</strong>, dan <strong>Hapus dari Daftar</strong>. Untuk mengaktifkan <strong>Set Password Langsung</strong> & <strong>Hapus Akun Auth Permanen</strong>, deploy Edge Function berikut (sudah tersedia juga di dalam ZIP di <code class="px-1 bg-slate-100 rounded">supabase/functions/manage-users/index.ts</code>):</p>
+          <pre id="um-edge-code" class="p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] overflow-x-auto max-h-60">${escapeHtml(MANAGE_USERS_EDGE_FN_SNIPPET)}</pre>
+          <div class="flex justify-end gap-2">
+            <button type="button" id="um-copy-edge-btn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Salin Kode Edge Function</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Tutup</button>
+          </div>
+        </div>
+      `);
+      document.getElementById('um-copy-edge-btn').addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(MANAGE_USERS_EDGE_FN_SNIPPET).then(() => showToast('Kode Edge Function disalin!'));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = MANAGE_USERS_EDGE_FN_SNIPPET;
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+          showToast('Kode Edge Function disalin!');
+        }
+      });
+    }
+
     function renderAll() {
       updateCounters();
       if (activeView === 'dashboard') renderDashboard();
@@ -4462,6 +5209,7 @@ Deno.serve(async () => {
       if (activeView === 'reminder') { renderReminders(); updateWaGatewayUI(); }
       if (activeView === 'pharmacy') renderPharmacy();
       if (activeView === 'report') renderReport();
+      if (activeView === 'users-manage') renderUsersManagement();
       if (activeView === 'employee-portal') renderEmployeePortal();
       if (window.lucide) lucide.createIcons();
     }
@@ -4615,11 +5363,21 @@ Deno.serve(async () => {
 
       async function enterAuthenticatedApp(user) {
         const meta = user?.user_metadata || {};
-        const role = meta.role || 'karyawan';
-        const fullName = meta.full_name || (user?.email ? user.email.split('@')[0] : 'Pengguna');
+        let role = meta.role || 'viewer';
+        let fullName = meta.full_name || (user?.email ? user.email.split('@')[0] : 'Pengguna');
+        if (supabaseClient && user?.email) {
+          try {
+            const { data: prof } = await supabaseClient.from('user_profiles').select('*').eq('email', user.email).maybeSingle();
+            if (prof) {
+              if (prof.role) role = prof.role;
+              if (prof.full_name) fullName = prof.full_name;
+            }
+          } catch (e) { /* ignore if table policy restricts */ }
+        }
         loginOverlay.classList.add('hidden');
         appShell.classList.remove('hidden');
         applyRoleAccess(role, fullName, user?.email || "");
+        if (currentUser && user?.id) currentUser.authId = user.id;
         await connectAndFetchSupabase(true);
         if (gsheetWebhookUrl && gsheetWebhookUrl.startsWith('https://script.google.com/')) {
           await pullFromGoogleSheets(false);
@@ -4690,6 +5448,14 @@ Deno.serve(async () => {
       document.getElementById('ph-add-btn').addEventListener('click', openAddPharmacyModal);
       document.getElementById('emp-search-input').addEventListener('input', renderEmployees);
       document.getElementById('emp-dept-filter').addEventListener('change', renderEmployees);
+      const umSearch = document.getElementById('um-search-input');
+      if (umSearch) umSearch.addEventListener('input', renderUsersManagement);
+      const umRoleFilter = document.getElementById('um-role-filter');
+      if (umRoleFilter) umRoleFilter.addEventListener('change', renderUsersManagement);
+      const umAddBtn = document.getElementById('um-add-btn');
+      if (umAddBtn) umAddBtn.addEventListener('click', openAddUserModal);
+      const umEdgeBtn = document.getElementById('um-edge-fn-btn');
+      if (umEdgeBtn) umEdgeBtn.addEventListener('click', openManageUsersEdgeFnModal);
       document.getElementById('emp-add-btn').addEventListener('click', openAddEmployeeModal);
       document.getElementById('next-doctor-quote-btn').addEventListener('click', () => {
         doctorQuoteOffset += 1;
@@ -4755,6 +5521,11 @@ Deno.serve(async () => {
       updateWaGatewayUI();
       if (window.supabase && sbConfig.url && sbConfig.anonKey) {
         supabaseClient = window.supabase.createClient(sbConfig.url, sbConfig.anonKey);
+        supabaseClient.auth.onAuthStateChange((event) => {
+          if (event === 'PASSWORD_RECOVERY') {
+            openPasswordRecoveryModal();
+          }
+        });
         supabaseClient.auth.getSession().then(({ data }) => {
           if (data && data.session && data.session.user) {
             enterAuthenticatedApp(data.session.user);
