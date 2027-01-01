@@ -19,6 +19,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <style>
     html, body {
       width: 100%;
@@ -408,7 +409,7 @@
 
       <!-- Footer Version & PT. GPE Identity -->
       <div class="mt-4 text-center space-y-1.5 px-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v3.2 PWA</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v3.4 PWA</span>
         <p class="text-[10.5px] font-medium text-slate-500 leading-relaxed">
           PT. Graha Prima Energy | SHE Departement | Industrial Hygiene &amp; Occupational Health
         </p>
@@ -574,6 +575,13 @@
             <span>Reminder</span>
           </span>
           <span id="badge-reminder" class="text-[11px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-semibold">0</span>
+        </button>
+        <button type="button" data-view="mess-alert" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-100 transition">
+          <span class="flex items-center gap-3">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Tanggap Mess</span>
+          </span>
+          <span id="badge-mess" class="text-[11px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-semibold">0</span>
         </button>
         <button type="button" data-view="pharmacy" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-100 transition">
           <span class="flex items-center gap-3">
@@ -1311,6 +1319,165 @@
         </div></section>
 
 
+        <!-- ==================== VIEW 5B: TANGGAP SAKIT MESS GPE ==================== -->
+        <section id="view-mess-alert" class="hidden space-y-5">
+          <!-- Pengaturan Notifikasi Klinik & Akses Cepat -->
+          <div class="neu-surface rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-200/70">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start sm:items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 text-teal-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="qr-code" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Tanggap Sakit Mess GPE — Scan QR &amp; Respon Cepat</h3>
+                    <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Tanpa Login untuk Pekerja</span>
+                  </div>
+                  <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Pekerja di Mess cukup scan QR Code &amp; isi keluhan. Notifikasi masuk ke Website &amp; Email Klinik, lalu Tim Medik kirim arahan langsung ke WA pekerja.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button id="mess-open-public-sim-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition">
+                  <i data-lucide="smartphone" class="w-4 h-4"></i>
+                  <span>Uji Coba Form Scan</span>
+                </button>
+                <button id="mess-copy-link-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold transition">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Salin Link Form</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+              <div>
+                <label for="mess-cfg-email" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Email Notifikasi Klinik (Otomatis)</label>
+                <input id="mess-cfg-email" type="email" placeholder="klinik.gpe@grahaprimaenergy.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+              <div>
+                <label for="mess-cfg-wa" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">No. WA Jaga Klinik (Opsional)</label>
+                <input id="mess-cfg-wa" type="text" placeholder="62812xxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+              <div>
+                <label for="mess-cfg-domain" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Domain Website Klinik</label>
+                <div class="flex gap-2">
+                  <input id="mess-cfg-domain" type="url" value="https://ghealth.gsmartjobsitegamjo.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                  <button id="mess-cfg-save-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0 transition">Simpan</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+            <!-- Kolom Kiri: Generator Poster QR Code Mess Siap Cetak -->
+            <div class="xl:col-span-5 neu-surface rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Poster QR Code Mess Siap Cetak</h3>
+                  <p class="text-[11px] text-slate-500">Pilih atau ketik lokasi Mess, QR otomatis mengarah ke form lokasi tersebut.</p>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label for="mess-qr-location" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider">Nama Lokasi / Blok Mess</label>
+                <input id="mess-qr-location" type="text" value="Mess GAM • Blok B" placeholder="Contoh: Mess GAM • Blok B" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <button type="button" class="mess-loc-preset px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-[11px] font-semibold text-slate-600 transition" data-loc="Mess GAM • Blok A">Mess GAM • Blok A</button>
+                  <button type="button" class="mess-loc-preset px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-[11px] font-semibold text-slate-600 transition" data-loc="Mess GAM • Blok B">Mess GAM • Blok B</button>
+                  <button type="button" class="mess-loc-preset px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-[11px] font-semibold text-slate-600 transition" data-loc="Mess JO-IC • Blok A">Mess JO-IC • Blok A</button>
+                  <button type="button" class="mess-loc-preset px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-[11px] font-semibold text-slate-600 transition" data-loc="Mess JO-IC • Blok B">Mess JO-IC • Blok B</button>
+                </div>
+              </div>
+
+              <!-- Preview Poster QR Siap Cetak -->
+              <div id="mess-poster-card" class="bg-white rounded-2xl border-2 border-teal-600 overflow-hidden shadow-sm">
+                <div class="bg-gradient-to-r from-teal-700 to-teal-600 px-4 py-3 text-white flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="bg-white rounded-lg p-1 shrink-0">
+                      <img id="mess-poster-logo" src="" alt="PT. GPE" class="h-6 w-auto object-contain" />
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-[10px] font-bold tracking-wider uppercase text-teal-100">PT. GRAHA PRIMA ENERGY</p>
+                      <p class="text-xs font-extrabold leading-tight truncate">G-HEALTH CARE • KLINIK PERUSAHAAN</p>
+                    </div>
+                  </div>
+                  <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 text-white shrink-0">24/7 Tanggap</span>
+                </div>
+
+                <div class="p-4 sm:p-5 text-center space-y-3">
+                  <div>
+                    <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">Layanan Sakit di Mess</span>
+                    <h4 class="text-base sm:text-lg font-black text-slate-900 mt-1.5">SEDANG SAKIT DI MESS?</h4>
+                    <p class="text-xs text-slate-600">Scan QR Code di bawah untuk lapor cepat ke Tim Medik Klinik</p>
+                  </div>
+
+                  <div class="inline-flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div id="mess-qr-render" class="w-44 h-44 flex items-center justify-center bg-white rounded-xl p-2 border border-slate-100"></div>
+                    <p id="mess-poster-loc-label" class="text-xs font-extrabold text-teal-800 mt-2">Mess GAM • Blok B</p>
+                    <p id="mess-poster-url-label" class="text-[9px] text-slate-400 break-all max-w-[230px] mt-0.5"></p>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-1.5 text-left pt-1">
+                    <div class="bg-teal-50/70 rounded-xl p-2 border border-teal-100">
+                      <p class="text-[10px] font-black text-teal-700">1. SCAN QR</p>
+                      <p class="text-[10px] text-slate-600 leading-snug">Buka kamera HP &amp; arahkan ke QR</p>
+                    </div>
+                    <div class="bg-teal-50/70 rounded-xl p-2 border border-teal-100">
+                      <p class="text-[10px] font-black text-teal-700">2. ISI DATA</p>
+                      <p class="text-[10px] text-slate-600 leading-snug">Nama, Dept, WA, Kamar &amp; Keluhan</p>
+                    </div>
+                    <div class="bg-teal-50/70 rounded-xl p-2 border border-teal-100">
+                      <p class="text-[10px] font-black text-teal-700">3. ARAHAN WA</p>
+                      <p class="text-[10px] text-slate-600 leading-snug">Tim Medik arahkan ke Klinik / datang</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-slate-50 border-t border-slate-200 px-3 py-2 text-center">
+                  <p class="text-[9px] font-semibold text-slate-500">PT. Graha Prima Energy | SHE Departement | Industrial Hygiene &amp; Occupational Health</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button id="mess-qr-png-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition">
+                  <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                  <span>PNG</span>
+                </button>
+                <button id="mess-qr-pdf-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                  <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                  <span>PDF</span>
+                </button>
+                <button id="mess-qr-print-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                  <span>Cetak</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan: Daftar Notifikasi & Respon Tim Medik -->
+            <div class="xl:col-span-7 neu-surface rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Laporan Sakit Mess Masuk</h3>
+                  <p class="text-[11px] text-slate-500">Pilih petugas paramedis lalu kirim arahan WA langsung ke pekerja (Datang ke Klinik atau Tim Medik Menuju Mess).</p>
+                </div>
+                <button id="mess-refresh-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 shrink-0 transition">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                  <span>Muat Terbaru</span>
+                </button>
+              </div>
+
+              <div id="mess-filter-tabs" class="flex flex-wrap gap-1.5">
+                <button type="button" data-mess-filter="Menunggu Respon" class="mess-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600 text-white transition">Menunggu Respon <span id="mess-cnt-pending" class="ml-1 opacity-90">(0)</span></button>
+                <button type="button" data-mess-filter="Dalam Penanganan" class="mess-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Dalam Penanganan <span id="mess-cnt-active" class="ml-1">(0)</span></button>
+                <button type="button" data-mess-filter="Selesai" class="mess-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Selesai <span id="mess-cnt-done" class="ml-1">(0)</span></button>
+                <button type="button" data-mess-filter="Semua" class="mess-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Semua <span id="mess-cnt-all" class="ml-1">(0)</span></button>
+              </div>
+
+              <div id="mess-reports-list" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
         <!-- ==================== VIEW 7: STOK OBAT & ALKES (FARMASI) ==================== -->
         <section id="view-pharmacy" class="hidden space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1653,6 +1820,113 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none no-print"></div>
 
+  <!-- ==================== PUBLIC OVERLAY: FORM LAPOR SAKIT MESS (TANPA LOGIN) ==================== -->
+  <div id="mess-public-overlay" class="fixed inset-0 z-[95] hidden bg-slate-100/95 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6">
+      <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-teal-700 to-teal-600 px-5 py-4 text-white flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="bg-white rounded-xl p-1.5 shrink-0">
+              <img id="mess-pub-logo" src="" alt="PT. GPE" class="h-6 w-auto object-contain" />
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-teal-100">PT. Graha Prima Energy</p>
+              <h2 class="text-sm sm:text-base font-extrabold leading-tight truncate">Lapor Sakit Mess GPE</h2>
+            </div>
+          </div>
+          <button id="mess-pub-close-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition shrink-0">
+            Tutup
+          </button>
+        </div>
+
+        <!-- Form State -->
+        <form id="mess-public-form" class="p-5 space-y-3.5">
+          <div class="p-3 rounded-2xl bg-teal-50 border border-teal-100 text-xs text-teal-800 flex items-start gap-2.5">
+            <i data-lucide="shield-plus" class="w-4 h-4 text-teal-600 shrink-0 mt-0.5"></i>
+            <span>Isi data di bawah tanpa perlu login. Tim Medik / Dokter Klinik akan langsung menerima laporan dan menghubungi Anda via WhatsApp.</span>
+          </div>
+
+          <div>
+            <label for="mess-pub-location" class="block text-xs font-bold text-slate-700 mb-1">Lokasi Mess &amp; No. Kamar *</label>
+            <input id="mess-pub-location" name="mess_location" type="text" required placeholder="Contoh: Mess GAM • Blok B Kamar 12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+
+          <div>
+            <label for="mess-pub-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Karyawan *</label>
+            <input id="mess-pub-name" name="name" type="text" required placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+
+          <div>
+            <label for="mess-pub-dept" class="block text-xs font-bold text-slate-700 mb-1">Departemen *</label>
+            <select id="mess-pub-dept" name="dept" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+            <input id="mess-pub-vendor-name" type="text" placeholder="Tulis nama perusahaan Vendor..." class="hidden mt-2 w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+
+          <div>
+            <label for="mess-pub-phone" class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Aktif *</label>
+            <input id="mess-pub-phone" name="phone" type="tel" required placeholder="Contoh: 0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+
+          <div>
+            <label for="mess-pub-complaint" class="block text-xs font-bold text-slate-700 mb-1">Keluhan Sakit yang Dirasakan *</label>
+            <textarea id="mess-pub-complaint" name="complaint" rows="3" required placeholder="Contoh: Demam tinggi sejak semalam, pusing, mual..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+          </div>
+
+          <div>
+            <span class="block text-xs font-bold text-slate-700 mb-1.5">Tingkat Urgensi</span>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="urgency" value="Biasa" checked class="peer sr-only" />
+                <div class="px-3 py-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-teal-600 peer-checked:bg-teal-50 text-center transition">
+                  <p class="text-xs font-bold text-slate-800">Biasa</p>
+                  <p class="text-[10px] text-slate-500">Masih bisa beraktivitas ringan</p>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="urgency" value="Butuh Cepat" class="peer sr-only" />
+                <div class="px-3 py-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-rose-600 peer-checked:bg-rose-50 text-center transition">
+                  <p class="text-xs font-bold text-rose-700">Butuh Cepat</p>
+                  <p class="text-[10px] text-slate-500">Lemas / nyeri berat / darurat</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button id="mess-pub-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold shadow-md shadow-teal-600/20 flex items-center justify-center gap-2 transition">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Kirim Laporan Sakit</span>
+          </button>
+        </form>
+
+        <!-- Success Confirmation State -->
+        <div id="mess-pub-success" class="hidden p-6 text-center space-y-4">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Laporan Sakit Diterima!</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Data Anda telah masuk ke Sistem Klinik G-Health Care. Mohon tunggu arahan Tim Medik / Dokter melalui WhatsApp Anda.</p>
+          </div>
+          <div id="mess-pub-success-summary" class="text-left bg-slate-50 rounded-2xl p-3.5 border border-slate-200 text-xs space-y-1 text-slate-700"></div>
+          <div class="space-y-2 pt-1">
+            <button id="mess-pub-wa-clinic-btn" type="button" class="hidden w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Kirim Juga ke WA Jaga Klinik</span>
+            </button>
+            <button id="mess-pub-new-btn" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+              Kirim Laporan Lainnya
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border-t border-slate-100 px-4 py-2.5 text-center">
+          <p class="text-[10px] text-slate-400 font-medium">PT. Graha Prima Energy | SHE Departement | Industrial Hygiene &amp; Occupational Health</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ==================== INITIAL DATA & STATE ====================
     const STORAGE_KEY = 'ghealthcare_prod_live_v5';
@@ -1815,6 +2089,7 @@
         reminders: [],
         pharmacy: [],
         pharmacyLogs: [],
+        messReports: [],
         users: []
       };
     }
@@ -1826,7 +2101,7 @@
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.records)) {
           const def = getDefaultState();
-          state = { ...def, ...parsed, employees: parsed.employees || def.employees, highRisk: parsed.highRisk || def.highRisk, pharmacy: parsed.pharmacy || def.pharmacy, pharmacyLogs: parsed.pharmacyLogs || def.pharmacyLogs };
+          state = { ...def, ...parsed, employees: parsed.employees || def.employees, highRisk: parsed.highRisk || def.highRisk, pharmacy: parsed.pharmacy || def.pharmacy, pharmacyLogs: parsed.pharmacyLogs || def.pharmacyLogs, messReports: parsed.messReports || def.messReports };
         }
       }
     } catch (e) { /* ignore storage errors in sandbox */ }
@@ -1901,6 +2176,12 @@ var SHEET_SCHEMAS = [
     key: 'highRisk',
     headers: ['NIK', 'Nama', 'Jobsite', 'Dept', 'Phone', 'Kategori_Penyakit', 'Detail_Penyakit', 'Penanganan', 'Frekuensi_Kontrol', 'Jadwal_Kontrol', 'Status_Kontrol', 'Dokter', 'Catatan'],
     fields:  ['nik', 'name', 'jobsite', 'dept', 'phone', 'category', 'disease_detail', 'treatment', 'frequency', 'next_control', 'status', 'doctor', 'notes']
+  },
+  {
+    name: 'Laporan_Mess',
+    key: 'messReports',
+    headers: ['ID', 'Tanggal', 'Jam', 'Nama', 'Departemen', 'No_WA', 'Lokasi_Mess', 'Keluhan', 'Urgensi', 'Status', 'Paramedis', 'Arahan', 'Catatan_Respon'],
+    fields:  ['id', 'date', 'time', 'name', 'dept', 'phone', 'mess_location', 'complaint', 'urgency', 'status', 'paramedic', 'action_type', 'response_note']
   }
 ];
 
@@ -1928,6 +2209,42 @@ function doPost(e) {
   try {
     var payload = JSON.parse(e.postData.contents);
     var ss = getTargetSpreadsheet_();
+
+    // Mode khusus: Laporan Sakit Mess dari pekerja (Scan QR tanpa login) + Email Notifikasi Klinik
+    if (payload.action === 'mess_report' && payload.report) {
+      var r = payload.report;
+      var messSchema = SHEET_SCHEMAS.filter(function(sc) { return sc.name === 'Laporan_Mess'; })[0];
+      var mSheet = ss.getSheetByName('Laporan_Mess') || ss.insertSheet('Laporan_Mess');
+      if (mSheet.getLastRow() === 0) {
+        mSheet.getRange(1, 1, 1, messSchema.headers.length).setValues([messSchema.headers])
+          .setBackground('#0D9488').setFontColor('#FFFFFF').setFontWeight('bold');
+        mSheet.setFrozenRows(1);
+      }
+      var newRow = messSchema.fields.map(function(f) { return r[f] === undefined || r[f] === null ? '' : r[f]; });
+      mSheet.appendRow(newRow);
+      PropertiesService.getScriptProperties().setProperty('LAST_UPDATED', String(Date.now()));
+      if (payload.notify_email && String(payload.notify_email).indexOf('@') > 0) {
+        try {
+          MailApp.sendEmail({
+            to: String(payload.notify_email).trim(),
+            subject: '[G-Health Care] Laporan Sakit Mess (' + (r.urgency || 'Biasa') + ') — ' + (r.name || 'Karyawan'),
+            body: 'NOTIFIKASI LAPORAN SAKIT MESS GPE\n' +
+                  '======================================\n' +
+                  'Waktu      : ' + (r.date || '') + ' ' + (r.time || '') + '\n' +
+                  'Nama       : ' + (r.name || '-') + '\n' +
+                  'Departemen : ' + (r.dept || '-') + '\n' +
+                  'No. WA     : ' + (r.phone || '-') + '\n' +
+                  'Lokasi Mess: ' + (r.mess_location || '-') + '\n' +
+                  'Urgensi    : ' + (r.urgency || 'Biasa') + '\n' +
+                  'Keluhan    : ' + (r.complaint || '-') + '\n\n' +
+                  'Silakan buka menu Tanggap Mess di Website G-Health Care untuk mengirim arahan tindakan (Datang ke Klinik / Tim Medik ke Lokasi Mess).'
+          });
+        } catch (mailErr) { /* ignore mail quota/permission errors */ }
+      }
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'ok', mode: 'mess_report', updatedAt: Date.now() }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
 
     SHEET_SCHEMAS.forEach(function(schema) {
       var list = payload[schema.key];
@@ -2233,6 +2550,26 @@ function onEdit(e) {
       };
     }
 
+    function normalizeSheetMessReport(raw, idx) {
+      const name = String(raw.name || raw.Nama || '').trim();
+      if (!name) return null;
+      return {
+        id: String(raw.id || raw.ID || ('mess-' + Date.now() + '-' + idx)).trim(),
+        date: String(raw.date || raw.Tanggal || todayStr()).trim().slice(0, 10),
+        time: String(raw.time || raw.Jam || '08:00').trim().slice(0, 5),
+        name,
+        dept: String(raw.dept || raw.Departemen || 'Departemen Produksi').trim(),
+        phone: String(raw.phone || raw.No_WA || '').trim(),
+        mess_location: String(raw.mess_location || raw.Lokasi_Mess || '-').trim(),
+        complaint: String(raw.complaint || raw.Keluhan || '-').trim(),
+        urgency: String(raw.urgency || raw.Urgensi || 'Biasa').trim(),
+        status: String(raw.status || raw.Status || 'Menunggu Respon').trim(),
+        paramedic: String(raw.paramedic || raw.Paramedis || '').trim(),
+        action_type: String(raw.action_type || raw.Arahan || '').trim(),
+        response_note: String(raw.response_note || raw.Catatan_Respon || '').trim()
+      };
+    }
+
     function computeStateFingerprint(obj) {
       try {
         return JSON.stringify({
@@ -2242,7 +2579,8 @@ function onEdit(e) {
           m: obj.monitoring || [],
           hr: obj.highRisk || [],
           rm: obj.reminders || [],
-          p: obj.pharmacy || []
+          p: obj.pharmacy || [],
+          mr: obj.messReports || []
         });
       } catch (e) { return ''; }
     }
@@ -2258,7 +2596,8 @@ function onEdit(e) {
           monitoring: state.monitoring || [],
           highRisk: state.highRisk || [],
           reminders: state.reminders || [],
-          pharmacy: state.pharmacy || []
+          pharmacy: state.pharmacy || [],
+          messReports: state.messReports || []
         };
         await fetch(gsheetWebhookUrl, {
           method: 'POST',
@@ -2267,7 +2606,7 @@ function onEdit(e) {
           body: JSON.stringify(payload)
         });
         lastGSheetFingerprint = computeStateFingerprint(payload);
-        if (showFeedback) showToast('Auto-Sync terkirim ke Google Sheets G-HEALTH CARE (6 tab diperbarui)!');
+        if (showFeedback) showToast('Auto-Sync terkirim ke Google Sheets G-HEALTH CARE (8 tab diperbarui)!');
         return true;
       } catch (err) {
         if (showFeedback) showToast('Gagal mengirim ke Google Sheets. Cek URL Web App.', 'error');
@@ -2296,7 +2635,8 @@ function onEdit(e) {
           monitoring: Array.isArray(data.monitoring) ? data.monitoring.map((r, i) => normalizeSheetMonitoring(r, i)).filter(Boolean) : (state.monitoring || []),
           highRisk: (Array.isArray(data.highRisk) && (data.highRisk.length > 0 || !(state.highRisk || []).length)) ? data.highRisk.map((r, i) => normalizeSheetHighRisk(r, i)).filter(Boolean) : (state.highRisk || []),
           reminders: Array.isArray(data.reminders) ? data.reminders.map((r, i) => normalizeSheetReminder(r, i)).filter(Boolean) : (state.reminders || []),
-          pharmacy: Array.isArray(data.pharmacy) ? data.pharmacy.map((r, i) => normalizeSheetPharmacy(r, i)).filter(Boolean) : (state.pharmacy || [])
+          pharmacy: Array.isArray(data.pharmacy) ? data.pharmacy.map((r, i) => normalizeSheetPharmacy(r, i)).filter(Boolean) : (state.pharmacy || []),
+          messReports: (Array.isArray(data.messReports) && (data.messReports.length > 0 || !(state.messReports || []).length)) ? data.messReports.map((r, i) => normalizeSheetMessReport(r, i)).filter(Boolean) : (state.messReports || [])
         };
 
         const nextFp = computeStateFingerprint(nextData);
@@ -2319,6 +2659,7 @@ function onEdit(e) {
           state.highRisk = nextData.highRisk;
           state.reminders = nextData.reminders;
           state.pharmacy = nextData.pharmacy;
+          state.messReports = nextData.messReports;
 
           if (nextData.employees.length) sbUpsertEmployees(nextData.employees);
           if (nextData.records.length) sbUpsertRecords(nextData.records);
@@ -2387,8 +2728,11 @@ function onEdit(e) {
       addSheet('Pengawasan_Risiko_Tinggi', (state.highRisk || []).map(h => ({
         NIK: h.nik, Nama: h.name, Jobsite: normalizeJobsite(h.jobsite), Dept: h.dept, Phone: h.phone || '', Kategori_Penyakit: h.category, Detail_Penyakit: h.disease_detail || '', Penanganan: h.treatment || '', Frekuensi_Kontrol: h.frequency || 'Bulanan', Jadwal_Kontrol: h.next_control || '', Status_Kontrol: h.status || 'Dalam Pengawasan', Dokter: h.doctor || 'dr. Annisa', Catatan: h.notes || ''
       })), ['NIK','Nama','Jobsite','Dept','Phone','Kategori_Penyakit','Detail_Penyakit','Penanganan','Frekuensi_Kontrol','Jadwal_Kontrol','Status_Kontrol','Dokter','Catatan']);
+      addSheet('Laporan_Mess', (state.messReports || []).map(mr => ({
+        ID: mr.id, Tanggal: mr.date, Jam: mr.time, Nama: mr.name, Departemen: mr.dept, No_WA: mr.phone || '', Lokasi_Mess: mr.mess_location || '', Keluhan: mr.complaint || '', Urgensi: mr.urgency || 'Biasa', Status: mr.status || 'Menunggu Respon', Paramedis: mr.paramedic || '', Arahan: mr.action_type || '', Catatan_Respon: mr.response_note || ''
+      })), ['ID','Tanggal','Jam','Nama','Departemen','No_WA','Lokasi_Mess','Keluhan','Urgensi','Status','Paramedis','Arahan','Catatan_Respon']);
       XLSX.writeFile(wb, `G-Health_Care_Database_PT_GPE_${todayStr()}.xlsx`);
-      showToast('Database Spreadsheet (.xlsx) 7 sheet berhasil diunduh!');
+      showToast('Database Spreadsheet (.xlsx) 8 sheet berhasil diunduh!');
     }
 
     function scheduleGSheetSync() {
@@ -2961,11 +3305,11 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
         btnEl.innerHTML = '<span>Menyiapkan PDF...</span>';
       }
       try {
-        const canvasOut = await html2canvas(sheetEl, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-        const imgData = canvasOut.toDataURL('image/png');
+        const canvasOut = await html2canvas(sheetEl, { scale: 1.8, useCORS: true, backgroundColor: '#ffffff' });
+        const imgData = canvasOut.toDataURL('image/jpeg', 0.85);
         const { jsPDF } = window.jspdf;
         const orient = landscape ? (canvasOut.width >= canvasOut.height ? 'landscape' : 'portrait') : 'portrait';
-        const pdf = new jsPDF({ orientation: orient, unit: 'mm', format: 'a4' });
+        const pdf = new jsPDF({ orientation: orient, unit: 'mm', format: 'a4', compress: true });
         const pageW = pdf.internal.pageSize.getWidth();
         const pageH = pdf.internal.pageSize.getHeight();
         const margin = landscape ? 8 : 12;
@@ -2978,29 +3322,12 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
           renderW = (canvasOut.width * renderH) / canvasOut.height;
         }
         const offsetX = (pageW - renderW) / 2;
-        pdf.addImage(imgData, 'PNG', offsetX, margin, renderW, renderH);
+        pdf.addImage(imgData, 'JPEG', offsetX, margin, renderW, renderH, undefined, 'FAST');
 
-        const pdfBlob = pdf.output('blob');
-        const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
-
-        if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-          try {
-            await navigator.share({
-              files: [pdfFile],
-              title: fileName,
-              text: message
-            });
-            showToast('PDF siap dikirim ke WhatsApp!');
-            return;
-          } catch (shareErr) {
-            if (shareErr && shareErr.name === 'AbortError') return;
-          }
-        }
-
-        // Desktop / fallback: auto-download PDF + buka chat WhatsApp pasien
+        // 1 Klik: auto-download PDF ringan (<500KB) + langsung buka chat WA nomor karyawan
         pdf.save(fileName);
         openWhatsApp(phone, message);
-        showToast('File PDF otomatis terunduh & WhatsApp dibuka — tinggal lampirkan file PDF-nya!');
+        showToast('PDF ringan terunduh & chat WA karyawan dibuka — tinggal lampirkan file PDF-nya!');
       } catch (err) {
         showToast('Gagal menyiapkan PDF, membuka chat WhatsApp...', 'info');
         openWhatsApp(phone, message);
@@ -3079,6 +3406,7 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
       'pharmacy': { title: 'Stok Obat & Alkes', subtitle: 'Manajemen farmasi klinik, potong stok otomatis & peringatan kadaluarsa' },
       'report': { title: 'Report & Analitik', subtitle: 'Laporan distribusi departemen, tren kunjungan, dan ekspor data' },
       'users-manage': { title: 'Manajemen Pengguna', subtitle: 'Tambah akun Admin atau Pelihat (Read-Only), ubah role, reset password & hapus pengguna' },
+      'mess-alert': { title: 'Tanggap Sakit Mess GPE', subtitle: 'Scan QR laporan sakit pekerja di Mess, notifikasi klinik & arahan tindakan cepat' },
       'employee-portal': { title: 'Portal Karyawan', subtitle: 'Booking antrean kunjungan klinik & pantau jadwal kontrol pribadi' }
     };
 
@@ -3087,28 +3415,28 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
       dokter: {
         role: 'dokter', name: 'dr. Annisa', initials: 'DA', subtitle: 'Role: Admin (Dokter / Tim Medik)',
         avatarClass: 'bg-teal-100 text-teal-700',
-        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'pharmacy', 'report', 'users-manage'],
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'mess-alert', 'pharmacy', 'report', 'users-manage'],
         defaultView: 'dashboard',
         canEdit: true, isAdmin: true
       },
       hr: {
         role: 'hr', name: 'SHE Department (PT. GPE)', initials: 'SH', subtitle: 'Role: Admin (SHE / HR)',
         avatarClass: 'bg-indigo-100 text-indigo-700',
-        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'pharmacy', 'report', 'users-manage'],
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'mess-alert', 'pharmacy', 'report', 'users-manage'],
         defaultView: 'dashboard',
         canEdit: true, isAdmin: true
       },
       admin: {
         role: 'admin', name: 'Admin Klinik PT. GPE', initials: 'AD', subtitle: 'Role: Admin (Akses Penuh)',
         avatarClass: 'bg-teal-100 text-teal-700',
-        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'pharmacy', 'report', 'users-manage'],
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'mess-alert', 'pharmacy', 'report', 'users-manage'],
         defaultView: 'dashboard',
         canEdit: true, isAdmin: true
       },
       viewer: {
         role: 'viewer', name: 'Pelihat (Read-Only)', initials: 'PL', subtitle: 'Role: Pelihat (Read-Only)',
         avatarClass: 'bg-sky-100 text-sky-700',
-        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'pharmacy', 'report'],
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'mess-alert', 'pharmacy', 'report'],
         defaultView: 'dashboard',
         canEdit: false, isAdmin: false
       },
@@ -3581,6 +3909,14 @@ Deno.serve(async () => {
       document.getElementById('badge-schedule').textContent = activeSchedules;
       document.getElementById('badge-monitoring').textContent = state.monitoring.length;
       document.getElementById('badge-reminder').textContent = pendingRem;
+      const pendingMess = (state.messReports || []).filter(mr => mr.status === 'Menunggu Respon').length;
+      const badgeMess = document.getElementById('badge-mess');
+      if (badgeMess) {
+        badgeMess.textContent = pendingMess;
+        badgeMess.className = pendingMess > 0
+          ? 'text-[11px] px-2 py-0.5 rounded-full bg-rose-600 text-white font-bold animate-pulse'
+          : 'text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-semibold';
+      }
       const lowPh = (state.pharmacy || []).filter(i => i.stock <= i.min_stock).length;
       const badgePh = document.getElementById('badge-pharmacy');
       if (badgePh) badgePh.textContent = lowPh > 0 ? `${lowPh} Low` : (state.pharmacy || []).length;
@@ -4765,15 +5101,15 @@ Deno.serve(async () => {
         btn.textContent = 'Membuat PDF...';
         try {
           const sheet = document.getElementById('sks-preview-sheet');
-          const canvasOut = await html2canvas(sheet, { scale: 2.2, useCORS: true, backgroundColor: '#ffffff' });
-          const imgData = canvasOut.toDataURL('image/png');
+          const canvasOut = await html2canvas(sheet, { scale: 1.8, useCORS: true, backgroundColor: '#ffffff' });
+          const imgData = canvasOut.toDataURL('image/jpeg', 0.85);
           const { jsPDF } = window.jspdf;
-          const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+          const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
           const pageW = pdf.internal.pageSize.getWidth();
           const margin = 12;
           const renderW = pageW - margin * 2;
           const renderH = (canvasOut.height * renderW) / canvasOut.width;
-          pdf.addImage(imgData, 'PNG', margin, margin, renderW, renderH);
+          pdf.addImage(imgData, 'JPEG', margin, margin, renderW, renderH, undefined, 'FAST');
           const safeNik = String(r.nik || 'Karyawan').replace(/[^a-zA-Z0-9_-]/g, '_');
           pdf.save(`SKS_${safeNik}_${r.sks_start || todayStr()}.pdf`);
           showToast(`PDF Surat Keterangan Sakit (${r.sks_no}) berhasil diunduh!`);
@@ -5179,11 +5515,11 @@ Deno.serve(async () => {
         btn.textContent = 'Membuat PDF...';
         try {
           const sheet = document.getElementById('control-book-sheet');
-          const canvasOut = await html2canvas(sheet, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-          const imgData = canvasOut.toDataURL('image/png');
+          const canvasOut = await html2canvas(sheet, { scale: 1.8, useCORS: true, backgroundColor: '#ffffff' });
+          const imgData = canvasOut.toDataURL('image/jpeg', 0.85);
           const { jsPDF } = window.jspdf;
           const isWide = canvasOut.width >= canvasOut.height;
-          const pdf = new jsPDF({ orientation: isWide ? 'landscape' : 'portrait', unit: 'mm', format: 'a4' });
+          const pdf = new jsPDF({ orientation: isWide ? 'landscape' : 'portrait', unit: 'mm', format: 'a4', compress: true });
           const pageW = pdf.internal.pageSize.getWidth();
           const pageH = pdf.internal.pageSize.getHeight();
           const margin = 8;
@@ -5196,7 +5532,7 @@ Deno.serve(async () => {
             renderW = (canvasOut.width * renderH) / canvasOut.height;
           }
           const offsetX = (pageW - renderW) / 2;
-          pdf.addImage(imgData, 'PNG', offsetX, margin, renderW, renderH);
+          pdf.addImage(imgData, 'JPEG', offsetX, margin, renderW, renderH, undefined, 'FAST');
           const safeNik = String(emp.nik || emp.name || 'Karyawan').replace(/[^a-zA-Z0-9_-]/g, '_');
           pdf.save(`Buku_Kontrol_${safeNik}_${todayStr()}.pdf`);
           showToast(`PDF Buku Catatan Kontrol (${emp.name}) berhasil diunduh!`);
@@ -8585,11 +8921,469 @@ Deno.serve(async (req) => {
       if (activeView === 'control-schedule') renderControlSchedules();
       if (activeView === 'health-monitoring') renderHealthMonitoring();
       if (activeView === 'reminder') { renderReminders(); updateWaGatewayUI(); }
+      if (activeView === 'mess-alert') renderMessAlert();
       if (activeView === 'pharmacy') renderPharmacy();
       if (activeView === 'report') renderReport();
       if (activeView === 'users-manage') renderUsersManagement();
       if (activeView === 'employee-portal') renderEmployeePortal();
       if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== TANGGAP SAKIT MESS GPE ENGINE (v3.4 PWA) ====================
+    const MESS_CFG_KEY = 'ghealthcare_mess_cfg_v1';
+    let activeMessFilter = 'Menunggu Respon';
+
+    function getMessConfig() {
+      const def = { email: '', wa: '', domain: 'https://ghealth.gsmartjobsitegamjo.com' };
+      try {
+        const raw = localStorage.getItem(MESS_CFG_KEY);
+        if (raw) return { ...def, ...JSON.parse(raw) };
+      } catch (e) {}
+      return def;
+    }
+
+    function saveMessConfig(cfg) {
+      try { localStorage.setItem(MESS_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+
+    function buildMessFormUrl(locationName) {
+      const cfg = getMessConfig();
+      const base = (cfg.domain || 'https://ghealth.gsmartjobsitegamjo.com').replace(/\/+$/, '');
+      const loc = String(locationName || '').trim();
+      return loc ? `${base}/#lapor-mess?lokasi=${encodeURIComponent(loc)}` : `${base}/#lapor-mess`;
+    }
+
+    function renderMessQrPoster() {
+      const locInput = document.getElementById('mess-qr-location');
+      const locVal = (locInput && locInput.value.trim()) || 'Mess GAM • Blok B';
+      const qrTarget = document.getElementById('mess-qr-render');
+      const locLabel = document.getElementById('mess-poster-loc-label');
+      const urlLabel = document.getElementById('mess-poster-url-label');
+      const logoImg = document.getElementById('mess-poster-logo');
+      if (logoImg && !logoImg.getAttribute('src')) logoImg.src = GPE_LOGO_SKS_URI;
+
+      const formUrl = buildMessFormUrl(locVal);
+      if (locLabel) locLabel.textContent = locVal;
+      if (urlLabel) urlLabel.textContent = formUrl;
+
+      if (qrTarget) {
+        if (typeof window.qrcode === 'function') {
+          try {
+            const qr = window.qrcode(0, 'M');
+            qr.addData(formUrl);
+            qr.make();
+            const svgTag = qr.createSvgTag({ scalable: true, margin: 2 });
+            qrTarget.innerHTML = svgTag;
+            const svgEl = qrTarget.querySelector('svg');
+            if (svgEl) {
+              svgEl.style.width = '100%';
+              svgEl.style.height = '100%';
+            }
+          } catch (e) {
+            qrTarget.innerHTML = '<p class="text-[11px] text-rose-500">Gagal membuat QR</p>';
+          }
+        } else {
+          qrTarget.innerHTML = '<p class="text-[11px] text-slate-400">Memuat QR...</p>';
+        }
+      }
+    }
+
+    function renderMessAlert() {
+      const cfg = getMessConfig();
+      const emailEl = document.getElementById('mess-cfg-email');
+      const waEl = document.getElementById('mess-cfg-wa');
+      const domEl = document.getElementById('mess-cfg-domain');
+      if (emailEl && document.activeElement !== emailEl) emailEl.value = cfg.email || '';
+      if (waEl && document.activeElement !== waEl) waEl.value = cfg.wa || '';
+      if (domEl && document.activeElement !== domEl) domEl.value = cfg.domain || 'https://ghealth.gsmartjobsitegamjo.com';
+
+      renderMessQrPoster();
+
+      const all = state.messReports || [];
+      const pending = all.filter(r => r.status === 'Menunggu Respon');
+      const active = all.filter(r => r.status === 'Diminta ke Klinik' || r.status === 'Tim Menuju Mess');
+      const done = all.filter(r => r.status === 'Selesai');
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = `(${v})`; };
+      setTxt('mess-cnt-pending', pending.length);
+      setTxt('mess-cnt-active', active.length);
+      setTxt('mess-cnt-done', done.length);
+      setTxt('mess-cnt-all', all.length);
+
+      document.querySelectorAll('.mess-filter-btn').forEach(btn => {
+        const isAct = btn.dataset.messFilter === activeMessFilter;
+        btn.className = isAct
+          ? 'mess-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600 text-white transition'
+          : 'mess-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      });
+
+      const listEl = document.getElementById('mess-reports-list');
+      if (!listEl) return;
+
+      let filtered = all;
+      if (activeMessFilter === 'Menunggu Respon') filtered = pending;
+      else if (activeMessFilter === 'Dalam Penanganan') filtered = active;
+      else if (activeMessFilter === 'Selesai') filtered = done;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-8 text-center">
+            <i data-lucide="inbox" class="w-8 h-8 text-slate-300 mx-auto mb-2"></i>
+            <p class="text-sm font-bold text-slate-600">Belum ada laporan sakit di kategori "${escapeHtml(activeMessFilter)}"</p>
+            <p class="text-xs text-slate-400 mt-1">Klik "Uji Coba Form Scan" di atas untuk simulasi pekerja scan QR dari Mess.</p>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      const readonly = isViewerRole();
+      listEl.innerHTML = filtered.map(r => {
+        const isUrgent = r.urgency === 'Butuh Cepat';
+        const statusBadge =
+          r.status === 'Menunggu Respon' ? 'bg-amber-50 text-amber-700 border-amber-200' :
+          r.status === 'Diminta ke Klinik' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
+          r.status === 'Tim Menuju Mess' ? 'bg-teal-50 text-teal-700 border-teal-200' :
+          'bg-emerald-50 text-emerald-700 border-emerald-200';
+        return `
+          <div class="rounded-2xl border ${isUrgent && r.status === 'Menunggu Respon' ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200 bg-white'} p-4 space-y-3 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-sm font-extrabold text-slate-900">${escapeHtml(r.name)}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isUrgent ? 'bg-rose-600 text-white' : 'bg-sky-50 text-sky-700 border border-sky-200'}">${escapeHtml(r.urgency || 'Biasa')}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusBadge}">${escapeHtml(r.status)}</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(r.dept)} • WA: <span class="font-semibold text-slate-700">${escapeHtml(r.phone || '-')}</span> • ${escapeHtml(r.date)} ${escapeHtml(r.time)}</p>
+              </div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 shrink-0">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                ${escapeHtml(r.mess_location)}
+              </span>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-100 p-3 text-xs text-slate-700">
+              <span class="font-bold text-slate-500 uppercase text-[10px] block mb-0.5">Keluhan Sakit:</span>
+              <p class="leading-relaxed">${escapeHtml(r.complaint)}</p>
+              ${r.paramedic || r.response_note ? `<p class="mt-2 pt-2 border-t border-slate-200 text-[11px] text-teal-700 font-medium">Petugas: <b>${escapeHtml(r.paramedic || 'Tim Medik')}</b>${r.response_note ? ' • Catatan: ' + escapeHtml(r.response_note) : ''}</p>` : ''}
+            </div>
+
+            ${readonly ? '' : `
+              <div class="space-y-2.5 pt-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <select data-mess-paramedic="${escapeHtml(r.id)}" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    ${renderParamedicOptionsHtml(r.paramedic || '')}
+                  </select>
+                  <input type="text" data-mess-note="${escapeHtml(r.id)}" value="${escapeHtml(r.response_note || '')}" placeholder="Catatan arahan singkat (opsional)..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="respondMessReport('${escapeHtml(r.id)}', 'clinic')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                    <i data-lucide="hospital" class="w-3.5 h-3.5"></i>
+                    <span>Arahkan ke Klinik (WA)</span>
+                  </button>
+                  <button type="button" onclick="respondMessReport('${escapeHtml(r.id)}', 'visit')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition">
+                    <i data-lucide="ambulance" class="w-3.5 h-3.5"></i>
+                    <span>Tim Medik ke Lokasi Mess (WA)</span>
+                  </button>
+                  ${r.status !== 'Selesai' ? `
+                    <button type="button" onclick="markMessReportDone('${escapeHtml(r.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition">
+                      <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                      <span>Selesai</span>
+                    </button>` : ''}
+                  <button type="button" onclick="deleteMessReport('${escapeHtml(r.id)}')" class="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 text-xs font-semibold transition">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            `}
+          </div>`;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function respondMessReport(reportId, mode) {
+      const idx = (state.messReports || []).findIndex(r => r.id === reportId);
+      if (idx === -1) return;
+      const r = state.messReports[idx];
+      const paramSel = document.querySelector(`[data-mess-paramedic="${reportId}"]`);
+      const noteInp = document.querySelector(`[data-mess-note="${reportId}"]`);
+      const paramedic = (paramSel && paramSel.value) || r.paramedic || 'Tim Medik Klinik G-Health Care';
+      const note = (noteInp && noteInp.value.trim()) || '';
+
+      r.paramedic = paramedic;
+      r.response_note = note;
+      if (mode === 'clinic') {
+        r.status = 'Diminta ke Klinik';
+        r.action_type = 'Datang ke Klinik';
+      } else {
+        r.status = 'Tim Menuju Mess';
+        r.action_type = 'Tim Menuju Lokasi';
+      }
+
+      saveState();
+      renderAll();
+
+      const header = '*FAR GPE KM 32*\n*Klinik Perusahaan G-Health Care — PT. Graha Prima Energy*';
+      const msg = mode === 'clinic'
+        ? `${header}\n\nHalo Bapak/Ibu *${r.name}* (${r.dept}),\nLaporan sakit Anda dari *${r.mess_location}* terkait keluhan: _"${r.complaint}"_ sudah kami terima.\n\n*Arahan Tim Medik:*\nMohon segera datang ke *Klinik G-Health Care (FAR GPE KM 32)* untuk pemeriksaan lebih lanjut oleh petugas *${paramedic}* / dr. Annisa Hidayati.${note ? '\nCatatan: ' + note : ''}\n\nTerima kasih, semoga lekas membaik.`
+        : `${header}\n\nHalo Bapak/Ibu *${r.name}* (${r.dept}),\nLaporan sakit Anda dari *${r.mess_location}* terkait keluhan: _"${r.complaint}"_ sudah kami terima.\n\n*Arahan Tim Medik:*\nMohon tetap beristirahat di kamar Mess Anda. *Tim Medik (${paramedic})* sedang bersiap menuju ke lokasi *${r.mess_location}* untuk melakukan pemeriksaan langsung.${note ? '\nCatatan: ' + note : ''}\n\nTerima kasih, mohon standby di kamar.`;
+
+      if (r.phone) {
+        openWhatsApp(r.phone, msg);
+        showToast(mode === 'clinic' ? 'Status diperbarui & WA arahan ke Klinik dibuka!' : 'Status diperbarui & WA Tim menuju Mess dibuka!');
+      } else {
+        showToast('Status diperbarui, namun nomor WA karyawan kosong.', 'error');
+      }
+    }
+
+    function markMessReportDone(reportId) {
+      const r = (state.messReports || []).find(item => item.id === reportId);
+      if (!r) return;
+      r.status = 'Selesai';
+      saveState();
+      renderAll();
+      showToast(`Laporan ${r.name} ditandai Selesai.`);
+    }
+
+    function deleteMessReport(reportId) {
+      state.messReports = (state.messReports || []).filter(item => item.id !== reportId);
+      saveState();
+      renderAll();
+      showToast('Laporan Mess dihapus.');
+    }
+
+    function openPublicMessOverlay(prefillLocation = '', isSimulation = false) {
+      const overlay = document.getElementById('mess-public-overlay');
+      if (!overlay) return;
+      const logo = document.getElementById('mess-pub-logo');
+      if (logo && !logo.getAttribute('src')) logo.src = GPE_LOGO_SKS_URI;
+
+      const deptSel = document.getElementById('mess-pub-dept');
+      if (deptSel && !deptSel.options.length) {
+        deptSel.innerHTML = GPE_DEPARTMENTS.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d === 'Vendor' ? 'Vendor (Input Manual)' : d)}</option>`).join('');
+      }
+      const locInput = document.getElementById('mess-pub-location');
+      if (locInput && prefillLocation) locInput.value = prefillLocation;
+
+      const form = document.getElementById('mess-public-form');
+      const success = document.getElementById('mess-pub-success');
+      if (form) form.classList.remove('hidden');
+      if (success) success.classList.add('hidden');
+
+      const closeBtn = document.getElementById('mess-pub-close-btn');
+      if (closeBtn) closeBtn.textContent = isSimulation ? 'Kembali ke Klinik' : 'Masuk Dashboard';
+
+      overlay.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closePublicMessOverlay() {
+      const overlay = document.getElementById('mess-public-overlay');
+      if (overlay) overlay.classList.add('hidden');
+      if (window.location.hash && window.location.hash.startsWith('#lapor-mess')) {
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { window.location.hash = ''; }
+      }
+    }
+
+    function checkMessPublicHashRoute() {
+      const h = window.location.hash || '';
+      if (h.startsWith('#lapor-mess')) {
+        let loc = '';
+        const qIdx = h.indexOf('?');
+        if (qIdx !== -1) {
+          const params = new URLSearchParams(h.slice(qIdx + 1));
+          loc = params.get('lokasi') || '';
+        }
+        openPublicMessOverlay(loc, false);
+        return true;
+      }
+      return false;
+    }
+
+    async function exportMessPoster(format = 'png') {
+      const card = document.getElementById('mess-poster-card');
+      if (!card) return;
+      const locSlug = ((document.getElementById('mess-qr-location')?.value || 'Mess_GPE').trim()).replace(/[^a-zA-Z0-9]+/g, '_');
+      if (format === 'print') {
+        const w = window.open('', '_blank', 'width=600,height=800');
+        if (!w) { showToast('Izinkan pop-up browser untuk mencetak poster.', 'error'); return; }
+        w.document.write(`<!DOCTYPE html><html><head><title>Poster QR ${escapeHtml(locSlug)}</title><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head><body class="p-6 flex items-center justify-center bg-white"><div class="max-w-md w-full">${card.outerHTML}</div><script>setTimeout(()=>{window.print();},600);<\/script></body></html>`);
+        w.document.close();
+        return;
+      }
+      if (!window.html2canvas) { showToast('Library export gambar belum siap.', 'error'); return; }
+      try {
+        showToast('Membuat poster QR siap cetak...', 'info');
+        const canvas = await window.html2canvas(card, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+        if (format === 'png') {
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = `Poster_QR_Sakit_${locSlug}.png`;
+          a.click();
+          showToast('Poster QR PNG berhasil diunduh!');
+        } else if (format === 'pdf' && window.jspdf && window.jspdf.jsPDF) {
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+          const imgData = canvas.toDataURL('image/jpeg', 0.92);
+          const pageW = pdf.internal.pageSize.getWidth();
+          const imgW = 140;
+          const imgH = (canvas.height * imgW) / canvas.width;
+          pdf.addImage(imgData, 'JPEG', (pageW - imgW) / 2, 20, imgW, imgH);
+          pdf.save(`Poster_QR_Sakit_${locSlug}.pdf`);
+          showToast('Poster QR PDF (A4) berhasil diunduh!');
+        }
+      } catch (e) {
+        showToast('Gagal mengekspor poster QR.', 'error');
+      }
+    }
+
+    function initMessAlertListeners() {
+      document.getElementById('mess-qr-location')?.addEventListener('input', renderMessQrPoster);
+      document.querySelectorAll('.mess-loc-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('mess-qr-location');
+          if (inp) { inp.value = btn.dataset.loc || ''; renderMessQrPoster(); }
+        });
+      });
+
+      document.getElementById('mess-cfg-save-btn')?.addEventListener('click', () => {
+        const cfg = {
+          email: (document.getElementById('mess-cfg-email')?.value || '').trim(),
+          wa: (document.getElementById('mess-cfg-wa')?.value || '').trim(),
+          domain: (document.getElementById('mess-cfg-domain')?.value || 'https://ghealth.gsmartjobsitegamjo.com').trim()
+        };
+        saveMessConfig(cfg);
+        renderMessQrPoster();
+        showToast('Pengaturan Notifikasi & Domain Tanggap Mess disimpan!');
+      });
+
+      document.getElementById('mess-open-public-sim-btn')?.addEventListener('click', () => {
+        const loc = (document.getElementById('mess-qr-location')?.value || 'Mess GAM • Blok B').trim();
+        openPublicMessOverlay(loc, true);
+      });
+
+      document.getElementById('mess-copy-link-btn')?.addEventListener('click', () => {
+        const loc = (document.getElementById('mess-qr-location')?.value || 'Mess GAM • Blok B').trim();
+        const url = buildMessFormUrl(loc);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Link Form Lapor Mess disalin!')).catch(() => {
+            const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+            showToast('Link Form Lapor Mess disalin!');
+          });
+        } else {
+          const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+          showToast('Link Form Lapor Mess disalin!');
+        }
+      });
+
+      document.getElementById('mess-qr-png-btn')?.addEventListener('click', () => exportMessPoster('png'));
+      document.getElementById('mess-qr-pdf-btn')?.addEventListener('click', () => exportMessPoster('pdf'));
+      document.getElementById('mess-qr-print-btn')?.addEventListener('click', () => exportMessPoster('print'));
+
+      document.getElementById('mess-refresh-btn')?.addEventListener('click', async () => {
+        if (gsheetWebhookUrl) {
+          await pullFromGoogleSheets(true, false);
+        } else {
+          renderMessAlert();
+          showToast('Daftar laporan Mess diperbarui.');
+        }
+      });
+
+      document.querySelectorAll('.mess-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeMessFilter = btn.dataset.messFilter || 'Menunggu Respon';
+          renderMessAlert();
+        });
+      });
+
+      document.getElementById('mess-pub-close-btn')?.addEventListener('click', closePublicMessOverlay);
+
+      document.getElementById('mess-pub-dept')?.addEventListener('change', (e) => {
+        const vInp = document.getElementById('mess-pub-vendor-name');
+        if (vInp) vInp.classList.toggle('hidden', e.target.value !== 'Vendor');
+      });
+
+      document.getElementById('mess-pub-new-btn')?.addEventListener('click', () => {
+        const form = document.getElementById('mess-public-form');
+        const success = document.getElementById('mess-pub-success');
+        if (form) { form.reset(); form.classList.remove('hidden'); }
+        if (success) success.classList.add('hidden');
+      });
+
+      document.getElementById('mess-public-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const rawDept = document.getElementById('mess-pub-dept')?.value || 'Departemen Produksi';
+        const vendorTxt = (document.getElementById('mess-pub-vendor-name')?.value || '').trim();
+        const dept = rawDept === 'Vendor' && vendorTxt ? `Vendor - ${vendorTxt}` : rawDept;
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        const report = {
+          id: `MESS-${todayStr().replace(/-/g, '')}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`,
+          date: todayStr(),
+          time: timeStr,
+          name: (document.getElementById('mess-pub-name')?.value || '').trim(),
+          dept,
+          phone: (document.getElementById('mess-pub-phone')?.value || '').trim(),
+          mess_location: (document.getElementById('mess-pub-location')?.value || '').trim(),
+          complaint: (document.getElementById('mess-pub-complaint')?.value || '').trim(),
+          urgency: (f.querySelector('input[name="urgency"]:checked')?.value) || 'Biasa',
+          status: 'Menunggu Respon',
+          paramedic: '',
+          action_type: '',
+          response_note: ''
+        };
+
+        state.messReports = [report, ...(state.messReports || [])];
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+        updateCounters();
+        if (activeView === 'mess-alert') renderMessAlert();
+
+        const cfg = getMessConfig();
+        if (gsheetWebhookUrl && gsheetWebhookUrl.startsWith('https://script.google.com/')) {
+          try {
+            await fetch(gsheetWebhookUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'mess_report',
+                report,
+                notify_email: cfg.email || ''
+              })
+            });
+          } catch (err) { /* ignore network errors */ }
+        }
+
+        const sumEl = document.getElementById('mess-pub-success-summary');
+        if (sumEl) {
+          sumEl.innerHTML = `
+            <p><b>Nama:</b> ${escapeHtml(report.name)} (${escapeHtml(report.dept)})</p>
+            <p><b>Lokasi Mess:</b> ${escapeHtml(report.mess_location)}</p>
+            <p><b>Urgensi:</b> ${escapeHtml(report.urgency)} • <b>Waktu:</b> ${escapeHtml(report.date)} ${escapeHtml(report.time)}</p>
+            <p><b>Keluhan:</b> ${escapeHtml(report.complaint)}</p>`;
+        }
+
+        const waBtn = document.getElementById('mess-pub-wa-clinic-btn');
+        if (waBtn) {
+          if (cfg.wa) {
+            waBtn.classList.remove('hidden');
+            waBtn.onclick = () => {
+              const txt = `*LAPORAN SAKIT MESS GPE (${report.urgency})*\nNama: ${report.name}\nDept: ${report.dept}\nLokasi: ${report.mess_location}\nNo. WA: ${report.phone}\nKeluhan: ${report.complaint}`;
+              openWhatsApp(cfg.wa, txt);
+            };
+          } else {
+            waBtn.classList.add('hidden');
+          }
+        }
+
+        f.classList.add('hidden');
+        document.getElementById('mess-pub-success')?.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        showToast('Laporan sakit dari Mess terkirim ke Klinik!');
+      });
+
+      window.addEventListener('hashchange', checkMessPublicHashRoute);
     }
 
     // ==================== EVENT LISTENERS ====================
@@ -9275,6 +10069,8 @@ Deno.serve(async (req) => {
       } catch (e) {}
 
       updateWaGatewayUI();
+      initMessAlertListeners();
+      checkMessPublicHashRoute();
       if (window.supabase && sbConfig.url && sbConfig.anonKey) {
         supabaseClient = window.supabase.createClient(sbConfig.url, sbConfig.anonKey);
         supabaseClient.auth.onAuthStateChange((event) => {
