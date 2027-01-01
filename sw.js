@@ -1,11 +1,11 @@
 // G-Health Care PT. Graha Prima Energy — PWA Service Worker (Network-First)
-const CACHE_NAME = 'g-health-care-pwa-v2.2';
+const CACHE_NAME = 'g-health-care-pwa-v2.3';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  '/icon-192.png',
+  '/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -31,7 +31,6 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Always bypass cache for Supabase & Google Apps Script live API requests
   if (url.hostname.includes('supabase.co') || url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) {
     return;
   }
