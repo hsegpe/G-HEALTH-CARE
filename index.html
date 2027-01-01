@@ -409,7 +409,7 @@
 
       <!-- Footer Version & PT. GPE Identity -->
       <div class="mt-4 text-center space-y-1.5 px-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v3.4 PWA</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v3.5 PWA</span>
         <p class="text-[10.5px] font-medium text-slate-500 leading-relaxed">
           PT. Graha Prima Energy | SHE Departement | Industrial Hygiene &amp; Occupational Health
         </p>
@@ -689,6 +689,31 @@
 
       <!-- Views Container -->
       <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+        <!-- Global Realtime Alert Banner: Laporan Sakit Mess Masuk -->
+        <div id="mess-live-alert-banner" class="hidden rounded-2xl bg-gradient-to-r from-rose-600 via-rose-500 to-amber-600 text-white p-3.5 sm:p-4 shadow-lg shadow-rose-600/20 border border-rose-400/50">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0 animate-pulse">
+                <i data-lucide="bell-ring" class="w-5 h-5 text-white"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white text-rose-700">Laporan Sakit Mess Masuk</span>
+                  <span id="mess-banner-count" class="text-xs font-bold text-rose-100"></span>
+                </div>
+                <p id="mess-banner-text" class="text-xs sm:text-sm font-bold text-white mt-0.5 truncate"></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="mess-banner-open-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 text-xs font-extrabold shadow-sm transition">
+                Buka Tanggap Mess
+              </button>
+              <button id="mess-banner-dismiss-btn" type="button" class="px-2.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
         <!-- Skeleton Screen Loader -->
         <div id="skeleton-loader" class="hidden space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -1344,6 +1369,10 @@
                 <button id="mess-copy-link-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold transition">
                   <i data-lucide="copy" class="w-4 h-4"></i>
                   <span>Salin Link Form</span>
+                </button>
+                <button id="mess-sound-toggle-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition" title="Aktifkan/Matikan Bunyi Alert">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  <span id="mess-sound-label">Suara: Aktif</span>
                 </button>
               </div>
             </div>
@@ -2196,7 +2225,7 @@ function getTargetSpreadsheet_() {
 function formatCellValue_(val, header) {
   if (val instanceof Date) {
     var h = String(header || '').toLowerCase();
-    if (h === 'time') return Utilities.formatDate(val, 'Asia/Jakarta', 'HH:mm');
+    if (h === 'time' || h === 'jam') return Utilities.formatDate(val, 'Asia/Jakarta', 'HH:mm');
     return Utilities.formatDate(val, 'Asia/Jakarta', 'yyyy-MM-dd');
   }
   return val;
@@ -2210,9 +2239,21 @@ function doPost(e) {
     var payload = JSON.parse(e.postData.contents);
     var ss = getTargetSpreadsheet_();
 
+    // Mode khusus: Simpan Pengaturan Email & WA Klinik secara permanen di server Apps Script
+    if (payload.action === 'save_mess_config') {
+      var props = PropertiesService.getScriptProperties();
+      props.setProperty('MESS_NOTIFY_EMAIL', String(payload.email || '').trim());
+      props.setProperty('MESS_CLINIC_WA', String(payload.wa || '').trim());
+      props.setProperty('LAST_UPDATED', String(Date.now()));
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'ok', mode: 'save_mess_config', updatedAt: Date.now() }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     // Mode khusus: Laporan Sakit Mess dari pekerja (Scan QR tanpa login) + Email Notifikasi Klinik
     if (payload.action === 'mess_report' && payload.report) {
       var r = payload.report;
+      var props = PropertiesService.getScriptProperties();
       var messSchema = SHEET_SCHEMAS.filter(function(sc) { return sc.name === 'Laporan_Mess'; })[0];
       var mSheet = ss.getSheetByName('Laporan_Mess') || ss.insertSheet('Laporan_Mess');
       if (mSheet.getLastRow() === 0) {
@@ -2222,11 +2263,12 @@ function doPost(e) {
       }
       var newRow = messSchema.fields.map(function(f) { return r[f] === undefined || r[f] === null ? '' : r[f]; });
       mSheet.appendRow(newRow);
-      PropertiesService.getScriptProperties().setProperty('LAST_UPDATED', String(Date.now()));
-      if (payload.notify_email && String(payload.notify_email).indexOf('@') > 0) {
+      props.setProperty('LAST_UPDATED', String(Date.now()));
+      var targetEmail = String(payload.notify_email || props.getProperty('MESS_NOTIFY_EMAIL') || '').trim();
+      if (targetEmail && targetEmail.indexOf('@') > 0) {
         try {
           MailApp.sendEmail({
-            to: String(payload.notify_email).trim(),
+            to: targetEmail,
             subject: '[G-Health Care] Laporan Sakit Mess (' + (r.urgency || 'Biasa') + ') — ' + (r.name || 'Karyawan'),
             body: 'NOTIFIKASI LAPORAN SAKIT MESS GPE\n' +
                   '======================================\n' +
@@ -2292,10 +2334,15 @@ function doPost(e) {
 function doGet(e) {
   try {
     var ss = getTargetSpreadsheet_();
+    var props = PropertiesService.getScriptProperties();
     var result = {
       status: 'ok',
       spreadsheetId: SPREADSHEET_ID,
-      updatedAt: Number(PropertiesService.getScriptProperties().getProperty('LAST_UPDATED') || Date.now())
+      updatedAt: Number(props.getProperty('LAST_UPDATED') || Date.now()),
+      messConfig: {
+        email: props.getProperty('MESS_NOTIFY_EMAIL') || '',
+        wa: props.getProperty('MESS_CLINIC_WA') || ''
+      }
     };
 
     SHEET_SCHEMAS.forEach(function(schema) {
@@ -2640,10 +2687,10 @@ function onEdit(e) {
         };
 
         const nextFp = computeStateFingerprint(nextData);
-        const totalRows = nextData.employees.length + nextData.records.length + nextData.schedules.length + nextData.monitoring.length + nextData.reminders.length + nextData.pharmacy.length;
+        const totalRows = nextData.employees.length + nextData.records.length + nextData.schedules.length + nextData.monitoring.length + nextData.reminders.length + nextData.pharmacy.length + nextData.messReports.length;
 
         // Jangan timpa data lokal yang sudah ada jika Spreadsheet masih kosong 0 baris saat auto-poll
-        const localTotal = (state.employees || []).length + (state.records || []).length + (state.schedules || []).length + (state.monitoring || []).length + (state.reminders || []).length + (state.pharmacy || []).length;
+        const localTotal = (state.employees || []).length + (state.records || []).length + (state.schedules || []).length + (state.monitoring || []).length + (state.reminders || []).length + (state.pharmacy || []).length + (state.messReports || []).length;
         if (isAutoPoll && totalRows === 0 && localTotal > 0) return false;
 
         if (nextFp === lastGSheetFingerprint && isAutoPoll) return true;
@@ -2659,7 +2706,20 @@ function onEdit(e) {
           state.highRisk = nextData.highRisk;
           state.reminders = nextData.reminders;
           state.pharmacy = nextData.pharmacy;
+          const prevPendingMessIds = new Set((state.messReports || []).filter(m => m.status === 'Menunggu Respon').map(m => m.id));
           state.messReports = nextData.messReports;
+          if (data.messConfig && (data.messConfig.email || data.messConfig.wa)) {
+            const curCfg = getMessConfig();
+            saveMessConfig({
+              ...curCfg,
+              email: data.messConfig.email || curCfg.email || '',
+              wa: data.messConfig.wa || curCfg.wa || ''
+            });
+          }
+          const newlyArrivedMess = (state.messReports || []).filter(m => m.status === 'Menunggu Respon' && !prevPendingMessIds.has(m.id));
+          if (newlyArrivedMess.length > 0 && typeof triggerNewMessAlert === 'function') {
+            triggerNewMessAlert(newlyArrivedMess[0]);
+          }
 
           if (nextData.employees.length) sbUpsertEmployees(nextData.employees);
           if (nextData.records.length) sbUpsertRecords(nextData.records);
@@ -3911,6 +3971,7 @@ Deno.serve(async () => {
       document.getElementById('badge-reminder').textContent = pendingRem;
       const pendingMess = (state.messReports || []).filter(mr => mr.status === 'Menunggu Respon').length;
       const badgeMess = document.getElementById('badge-mess');
+      updateMessLiveBanner();
       if (badgeMess) {
         badgeMess.textContent = pendingMess;
         badgeMess.className = pendingMess > 0
@@ -8931,7 +8992,78 @@ Deno.serve(async (req) => {
 
     // ==================== TANGGAP SAKIT MESS GPE ENGINE (v3.4 PWA) ====================
     const MESS_CFG_KEY = 'ghealthcare_mess_cfg_v1';
+    const MESS_MUTE_KEY = 'ghealthcare_mess_mute_v1';
     let activeMessFilter = 'Menunggu Respon';
+    let messBannerDismissed = false;
+    let lastAlertedMessId = '';
+
+    function isMessSoundMuted() {
+      try { return localStorage.getItem(MESS_MUTE_KEY) === '1'; } catch (e) { return false; }
+    }
+    function setMessSoundMuted(muted) {
+      try { localStorage.setItem(MESS_MUTE_KEY, muted ? '1' : '0'); } catch (e) {}
+    }
+    function updateMessSoundToggleUI() {
+      const lbl = document.getElementById('mess-sound-label');
+      const btn = document.getElementById('mess-sound-toggle-btn');
+      const muted = isMessSoundMuted();
+      if (lbl) lbl.textContent = muted ? 'Suara: Senyap' : 'Suara: Aktif';
+      if (btn) {
+        btn.className = muted
+          ? 'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-xs font-semibold transition'
+          : 'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition';
+      }
+    }
+    function playMessAlertChime() {
+      if (isMessSoundMuted()) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const playTone = (freq, start, dur) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + dur);
+        };
+        playTone(880, now, 0.22);
+        playTone(1174.66, now + 0.24, 0.32);
+      } catch (e) { /* audio blocked before gesture */ }
+    }
+    function updateMessLiveBanner() {
+      const banner = document.getElementById('mess-live-alert-banner');
+      if (!banner) return;
+      if (currentUser && currentUser.role === 'karyawan') {
+        banner.classList.add('hidden');
+        return;
+      }
+      const pending = (state.messReports || []).filter(r => r.status === 'Menunggu Respon');
+      if (!pending.length || messBannerDismissed) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const latest = pending[0];
+      const cntEl = document.getElementById('mess-banner-count');
+      const txtEl = document.getElementById('mess-banner-text');
+      if (cntEl) cntEl.textContent = `${pending.length} laporan menunggu respon`;
+      if (txtEl) txtEl.textContent = `${latest.name} (${latest.mess_location}) — ${latest.complaint}`;
+      banner.classList.remove('hidden');
+    }
+    function triggerNewMessAlert(report) {
+      if (!report || report.id === lastAlertedMessId) return;
+      lastAlertedMessId = report.id;
+      messBannerDismissed = false;
+      updateMessLiveBanner();
+      playMessAlertChime();
+    }
 
     function getMessConfig() {
       const def = { email: '', wa: '', domain: 'https://ghealth.gsmartjobsitegamjo.com' };
@@ -8997,6 +9129,7 @@ Deno.serve(async (req) => {
       if (waEl && document.activeElement !== waEl) waEl.value = cfg.wa || '';
       if (domEl && document.activeElement !== domEl) domEl.value = cfg.domain || 'https://ghealth.gsmartjobsitegamjo.com';
 
+      updateMessSoundToggleUI();
       renderMessQrPoster();
 
       const all = state.messReports || [];
@@ -9174,6 +9307,15 @@ Deno.serve(async (req) => {
 
       overlay.classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
+      if (gsheetWebhookUrl && gsheetWebhookUrl.startsWith('https://script.google.com/')) {
+        const sep = gsheetWebhookUrl.includes('?') ? '&' : '?';
+        fetch(gsheetWebhookUrl + sep + '_ts=' + Date.now()).then(r => r.json()).then(d => {
+          if (d && d.messConfig && (d.messConfig.email || d.messConfig.wa)) {
+            const cur = getMessConfig();
+            saveMessConfig({ ...cur, email: d.messConfig.email || cur.email || '', wa: d.messConfig.wa || cur.wa || '' });
+          }
+        }).catch(() => {});
+      }
     }
 
     function closePublicMessOverlay() {
@@ -9245,7 +9387,7 @@ Deno.serve(async (req) => {
         });
       });
 
-      document.getElementById('mess-cfg-save-btn')?.addEventListener('click', () => {
+      document.getElementById('mess-cfg-save-btn')?.addEventListener('click', async () => {
         const cfg = {
           email: (document.getElementById('mess-cfg-email')?.value || '').trim(),
           wa: (document.getElementById('mess-cfg-wa')?.value || '').trim(),
@@ -9253,7 +9395,40 @@ Deno.serve(async (req) => {
         };
         saveMessConfig(cfg);
         renderMessQrPoster();
-        showToast('Pengaturan Notifikasi & Domain Tanggap Mess disimpan!');
+        if (gsheetWebhookUrl && gsheetWebhookUrl.startsWith('https://script.google.com/')) {
+          try {
+            await fetch(gsheetWebhookUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'save_mess_config', email: cfg.email, wa: cfg.wa })
+            });
+            showToast('Pengaturan Email & WA Klinik tersimpan ke server Google Sheets!');
+          } catch (e) {
+            showToast('Pengaturan disimpan lokal (gagal sinkron ke server).', 'error');
+          }
+        } else {
+          showToast('Pengaturan Notifikasi & Domain Tanggap Mess disimpan!');
+        }
+      });
+
+      document.getElementById('mess-sound-toggle-btn')?.addEventListener('click', () => {
+        const muted = isMessSoundMuted();
+        setMessSoundMuted(!muted);
+        updateMessSoundToggleUI();
+        if (muted) playMessAlertChime();
+        showToast(!muted ? 'Suara notifikasi Tanggap Mess dimatikan.' : 'Suara notifikasi Tanggap Mess diaktifkan!');
+      });
+
+      document.getElementById('mess-banner-open-btn')?.addEventListener('click', () => {
+        messBannerDismissed = true;
+        document.getElementById('mess-live-alert-banner')?.classList.add('hidden');
+        switchView('mess-alert');
+      });
+
+      document.getElementById('mess-banner-dismiss-btn')?.addEventListener('click', () => {
+        messBannerDismissed = true;
+        document.getElementById('mess-live-alert-banner')?.classList.add('hidden');
       });
 
       document.getElementById('mess-open-public-sim-btn')?.addEventListener('click', () => {
@@ -9336,6 +9511,7 @@ Deno.serve(async (req) => {
 
         state.messReports = [report, ...(state.messReports || [])];
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+        triggerNewMessAlert(report);
         updateCounters();
         if (activeView === 'mess-alert') renderMessAlert();
 
