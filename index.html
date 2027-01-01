@@ -409,7 +409,7 @@
 
       <!-- Footer Version & PT. GPE Identity -->
       <div class="mt-4 text-center space-y-1.5 px-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v2.8 PWA</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v2.9 PWA</span>
         <p class="text-[10.5px] font-medium text-slate-500 leading-relaxed">
           PT. Graha Prima Energy | SHE Departement | Industrial Hygiene &amp; Occupational Health
         </p>
@@ -1634,6 +1634,14 @@
   <script>
     // ==================== INITIAL DATA & STATE ====================
     const STORAGE_KEY = 'ghealthcare_prod_live_v5';
+
+    function todayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     const DIAGNOSIS_COLORS = {
       'ISPA': '#0d9488',
