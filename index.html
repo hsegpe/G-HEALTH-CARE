@@ -409,7 +409,7 @@
 
       <!-- Footer Version & PT. GPE Identity -->
       <div class="mt-4 text-center space-y-1.5 px-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v3.5 PWA</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v3.6 PWA</span>
         <p class="text-[10.5px] font-medium text-slate-500 leading-relaxed">
           PT. Graha Prima Energy | SHE Departement | Industrial Hygiene &amp; Occupational Health
         </p>
@@ -1406,14 +1406,24 @@
                 </div>
               </div>
 
-              <div class="space-y-2">
-                <label for="mess-qr-location" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider">Nama Lokasi / Blok Mess</label>
-                <input id="mess-qr-location" type="text" value="Mess GAM • Blok B" placeholder="Contoh: Mess GAM • Blok B" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-500" />
-                <div class="flex flex-wrap gap-1.5 pt-0.5">
-                  <button type="button" class="mess-loc-preset px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-[11px] font-semibold text-slate-600 transition" data-loc="Mess GAM • Blok A">Mess GAM • Blok A</button>
-                  <button type="button" class="mess-loc-preset px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-[11px] font-semibold text-slate-600 transition" data-loc="Mess GAM • Blok B">Mess GAM • Blok B</button>
-                  <button type="button" class="mess-loc-preset px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-[11px] font-semibold text-slate-600 transition" data-loc="Mess JO-IC • Blok A">Mess JO-IC • Blok A</button>
-                  <button type="button" class="mess-loc-preset px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-[11px] font-semibold text-slate-600 transition" data-loc="Mess JO-IC • Blok B">Mess JO-IC • Blok B</button>
+              <div class="space-y-2.5">
+                <div>
+                  <label for="mess-qr-location" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Lokasi Mess</label>
+                  <input id="mess-qr-location" type="text" value="Site GAM" placeholder="Contoh: Site GAM / Site JO-IC" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                  <div class="flex flex-wrap gap-1.5 pt-1.5">
+                    <button type="button" class="mess-loc-preset px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-[11px] font-semibold text-slate-600 transition" data-loc="Site GAM">Site GAM</button>
+                    <button type="button" class="mess-loc-preset px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-[11px] font-semibold text-slate-600 transition" data-loc="Site JO-IC">Site JO-IC</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="mess-qr-name" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Nama Mess</label>
+                    <input id="mess-qr-name" type="text" value="Mess Blok B" placeholder="Contoh: Mess Blok B / Mess Staff" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                  </div>
+                  <div>
+                    <label for="mess-qr-room" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">No. Kamar (Opsional)</label>
+                    <input id="mess-qr-room" type="text" value="" placeholder="Kosongkan / isi mis. 12" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                  </div>
                 </div>
               </div>
 
@@ -1441,8 +1451,11 @@
 
                   <div class="inline-flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-50 border border-slate-200">
                     <div id="mess-qr-render" class="w-44 h-44 flex items-center justify-center bg-white rounded-xl p-2 border border-slate-100"></div>
-                    <p id="mess-poster-loc-label" class="text-xs font-extrabold text-teal-800 mt-2">Mess GAM • Blok B</p>
-                    <p id="mess-poster-url-label" class="text-[9px] text-slate-400 break-all max-w-[230px] mt-0.5"></p>
+                    <div class="mt-2.5 w-full space-y-0.5 text-center">
+                      <p id="mess-poster-loc-label" class="text-xs font-black text-teal-800">Site GAM • Mess Blok B</p>
+                      <p id="mess-poster-room-label" class="hidden text-[11px] font-bold text-slate-700"></p>
+                    </div>
+                    <p id="mess-poster-url-label" class="text-[9px] text-slate-400 break-all max-w-[230px] mt-1"></p>
                   </div>
 
                   <div class="grid grid-cols-3 gap-1.5 text-left pt-1">
@@ -1877,8 +1890,19 @@
           </div>
 
           <div>
-            <label for="mess-pub-location" class="block text-xs font-bold text-slate-700 mb-1">Lokasi Mess &amp; No. Kamar *</label>
-            <input id="mess-pub-location" name="mess_location" type="text" required placeholder="Contoh: Mess GAM • Blok B Kamar 12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <label for="mess-pub-location" class="block text-xs font-bold text-slate-700 mb-1">Lokasi Mess *</label>
+            <input id="mess-pub-location" name="mess_location" type="text" required placeholder="Contoh: Site GAM / Site JO-IC" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="mess-pub-mess-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Mess *</label>
+              <input id="mess-pub-mess-name" name="mess_name" type="text" required placeholder="Contoh: Mess Blok B" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div>
+              <label for="mess-pub-room" class="block text-xs font-bold text-slate-700 mb-1">No. Kamar *</label>
+              <input id="mess-pub-room" name="mess_room" type="text" required placeholder="Contoh: 12 / B-04" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
           </div>
 
           <div>
@@ -2138,7 +2162,7 @@
     const GSHEET_CONFIG_KEY = 'ghealthcare_gsheet_url_v1';
     const GSHEET_SPREADSHEET_ID = '1dLDsoTJG7SdsyrypXXW7JQTeCwHKpmIteq_bmb2CxzM';
     const GSHEET_SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1dLDsoTJG7SdsyrypXXW7JQTeCwHKpmIteq_bmb2CxzM/edit?gid=1747550128#gid=1747550128';
-    const DEFAULT_GSHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyStg7tSWSwE3IqnEauDOnfSticiXn4UfFYT24NfhFxnMjEgznPqW-wm3JsE_9MYp6zAg/exec';
+    const DEFAULT_GSHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbysEm74moWeZbERCTf80ptl-QPpyKcXeD48-pAgSj-DuG6TbAWrtDddiP4FGUsylMGb-A/exec';
     let gsheetWebhookUrl = DEFAULT_GSHEET_WEBHOOK_URL;
     let gsheetSyncTimer = null;
     let gsheetPollInterval = null;
@@ -2146,7 +2170,14 @@
     let lastGSheetFingerprint = '';
     try {
       const savedSheetUrl = localStorage.getItem(GSHEET_CONFIG_KEY);
-      if (savedSheetUrl !== null && savedSheetUrl.trim()) gsheetWebhookUrl = savedSheetUrl.trim();
+      if (savedSheetUrl !== null && savedSheetUrl.trim()) {
+        if (savedSheetUrl.includes('AKfycbyStg7tSWSwE3IqnEauDOnfSticiXn4UfFYT24NfhFxnMjEgznPqW-wm3JsE_9MYp6zAg')) {
+          gsheetWebhookUrl = DEFAULT_GSHEET_WEBHOOK_URL;
+          localStorage.setItem(GSHEET_CONFIG_KEY, DEFAULT_GSHEET_WEBHOOK_URL);
+        } else {
+          gsheetWebhookUrl = savedSheetUrl.trim();
+        }
+      }
     } catch (e) { /* ignore */ }
 
     const GOOGLE_APPS_SCRIPT_CODE = `// =========================================================================
@@ -9078,24 +9109,38 @@ Deno.serve(async (req) => {
       try { localStorage.setItem(MESS_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
     }
 
-    function buildMessFormUrl(locationName) {
+    function buildMessFormUrl(locationName, messName = '', roomNo = '') {
       const cfg = getMessConfig();
       const base = (cfg.domain || 'https://ghealth.gsmartjobsitegamjo.com').replace(/\/+$/, '');
-      const loc = String(locationName || '').trim();
-      return loc ? `${base}/#lapor-mess?lokasi=${encodeURIComponent(loc)}` : `${base}/#lapor-mess`;
+      const params = new URLSearchParams();
+      if (String(locationName || '').trim()) params.set('lokasi', String(locationName).trim());
+      if (String(messName || '').trim()) params.set('mess', String(messName).trim());
+      if (String(roomNo || '').trim()) params.set('kamar', String(roomNo).trim());
+      const qs = params.toString();
+      return qs ? `${base}/#lapor-mess?${qs}` : `${base}/#lapor-mess`;
     }
 
     function renderMessQrPoster() {
-      const locInput = document.getElementById('mess-qr-location');
-      const locVal = (locInput && locInput.value.trim()) || 'Mess GAM • Blok B';
+      const locVal = (document.getElementById('mess-qr-location')?.value || '').trim() || 'Site GAM';
+      const messVal = (document.getElementById('mess-qr-name')?.value || '').trim() || 'Mess Blok B';
+      const roomVal = (document.getElementById('mess-qr-room')?.value || '').trim();
       const qrTarget = document.getElementById('mess-qr-render');
       const locLabel = document.getElementById('mess-poster-loc-label');
+      const roomLabel = document.getElementById('mess-poster-room-label');
       const urlLabel = document.getElementById('mess-poster-url-label');
       const logoImg = document.getElementById('mess-poster-logo');
       if (logoImg && !logoImg.getAttribute('src')) logoImg.src = GPE_LOGO_SKS_URI;
 
-      const formUrl = buildMessFormUrl(locVal);
-      if (locLabel) locLabel.textContent = locVal;
+      const formUrl = buildMessFormUrl(locVal, messVal, roomVal);
+      if (locLabel) locLabel.textContent = `${locVal} • ${messVal}`;
+      if (roomLabel) {
+        if (roomVal) {
+          roomLabel.textContent = `No. Kamar: ${roomVal}`;
+          roomLabel.classList.remove('hidden');
+        } else {
+          roomLabel.classList.add('hidden');
+        }
+      }
       if (urlLabel) urlLabel.textContent = formUrl;
 
       if (qrTarget) {
@@ -9284,7 +9329,7 @@ Deno.serve(async (req) => {
       showToast('Laporan Mess dihapus.');
     }
 
-    function openPublicMessOverlay(prefillLocation = '', isSimulation = false) {
+    function openPublicMessOverlay(prefillLocation = '', isSimulation = false, prefillMess = '', prefillRoom = '') {
       const overlay = document.getElementById('mess-public-overlay');
       if (!overlay) return;
       const logo = document.getElementById('mess-pub-logo');
@@ -9295,7 +9340,11 @@ Deno.serve(async (req) => {
         deptSel.innerHTML = GPE_DEPARTMENTS.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d === 'Vendor' ? 'Vendor (Input Manual)' : d)}</option>`).join('');
       }
       const locInput = document.getElementById('mess-pub-location');
+      const messInput = document.getElementById('mess-pub-mess-name');
+      const roomInput = document.getElementById('mess-pub-room');
       if (locInput && prefillLocation) locInput.value = prefillLocation;
+      if (messInput && prefillMess) messInput.value = prefillMess;
+      if (roomInput) roomInput.value = prefillRoom || '';
 
       const form = document.getElementById('mess-public-form');
       const success = document.getElementById('mess-pub-success');
@@ -9329,13 +9378,15 @@ Deno.serve(async (req) => {
     function checkMessPublicHashRoute() {
       const h = window.location.hash || '';
       if (h.startsWith('#lapor-mess')) {
-        let loc = '';
+        let loc = '', mess = '', room = '';
         const qIdx = h.indexOf('?');
         if (qIdx !== -1) {
           const params = new URLSearchParams(h.slice(qIdx + 1));
           loc = params.get('lokasi') || '';
+          mess = params.get('mess') || '';
+          room = params.get('kamar') || '';
         }
-        openPublicMessOverlay(loc, false);
+        openPublicMessOverlay(loc, false, mess, room);
         return true;
       }
       return false;
@@ -9380,6 +9431,8 @@ Deno.serve(async (req) => {
 
     function initMessAlertListeners() {
       document.getElementById('mess-qr-location')?.addEventListener('input', renderMessQrPoster);
+      document.getElementById('mess-qr-name')?.addEventListener('input', renderMessQrPoster);
+      document.getElementById('mess-qr-room')?.addEventListener('input', renderMessQrPoster);
       document.querySelectorAll('.mess-loc-preset').forEach(btn => {
         btn.addEventListener('click', () => {
           const inp = document.getElementById('mess-qr-location');
@@ -9432,13 +9485,17 @@ Deno.serve(async (req) => {
       });
 
       document.getElementById('mess-open-public-sim-btn')?.addEventListener('click', () => {
-        const loc = (document.getElementById('mess-qr-location')?.value || 'Mess GAM • Blok B').trim();
-        openPublicMessOverlay(loc, true);
+        const loc = (document.getElementById('mess-qr-location')?.value || 'Site GAM').trim();
+        const mess = (document.getElementById('mess-qr-name')?.value || 'Mess Blok B').trim();
+        const room = (document.getElementById('mess-qr-room')?.value || '').trim();
+        openPublicMessOverlay(loc, true, mess, room);
       });
 
       document.getElementById('mess-copy-link-btn')?.addEventListener('click', () => {
-        const loc = (document.getElementById('mess-qr-location')?.value || 'Mess GAM • Blok B').trim();
-        const url = buildMessFormUrl(loc);
+        const loc = (document.getElementById('mess-qr-location')?.value || 'Site GAM').trim();
+        const mess = (document.getElementById('mess-qr-name')?.value || 'Mess Blok B').trim();
+        const room = (document.getElementById('mess-qr-room')?.value || '').trim();
+        const url = buildMessFormUrl(loc, mess, room);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(() => showToast('Link Form Lapor Mess disalin!')).catch(() => {
             const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
@@ -9455,8 +9512,22 @@ Deno.serve(async (req) => {
       document.getElementById('mess-qr-print-btn')?.addEventListener('click', () => exportMessPoster('print'));
 
       document.getElementById('mess-refresh-btn')?.addEventListener('click', async () => {
-        if (gsheetWebhookUrl) {
-          await pullFromGoogleSheets(true, false);
+        if (gsheetWebhookUrl && gsheetWebhookUrl.startsWith('https://script.google.com/')) {
+          showToast('Memeriksa data terbaru di Google Sheets...', 'info');
+          try {
+            const sep = gsheetWebhookUrl.includes('?') ? '&' : '?';
+            const res = await fetch(gsheetWebhookUrl + sep + '_ts=' + Date.now());
+            const d = await res.json();
+            if (!Array.isArray(d.messReports)) {
+              showToast('Tab Laporan_Mess belum aktif di Apps Script! Pastikan Deploy → Edit → Versi baru.', 'error');
+              return;
+            }
+            await pullFromGoogleSheets(false, false);
+            renderMessAlert();
+            showToast(`Tersinkron! Ditemukan ${d.messReports.length} laporan di tab Laporan_Mess.`);
+          } catch (e) {
+            showToast('Gagal terhubung ke Google Sheets Apps Script.', 'error');
+          }
         } else {
           renderMessAlert();
           showToast('Daftar laporan Mess diperbarui.');
@@ -9500,7 +9571,11 @@ Deno.serve(async (req) => {
           name: (document.getElementById('mess-pub-name')?.value || '').trim(),
           dept,
           phone: (document.getElementById('mess-pub-phone')?.value || '').trim(),
-          mess_location: (document.getElementById('mess-pub-location')?.value || '').trim(),
+          mess_location: [
+            (document.getElementById('mess-pub-location')?.value || '').trim(),
+            (document.getElementById('mess-pub-mess-name')?.value || '').trim(),
+            (document.getElementById('mess-pub-room')?.value || '').trim() ? 'Kamar ' + (document.getElementById('mess-pub-room')?.value || '').trim() : ''
+          ].filter(Boolean).join(' • '),
           complaint: (document.getElementById('mess-pub-complaint')?.value || '').trim(),
           urgency: (f.querySelector('input[name="urgency"]:checked')?.value) || 'Biasa',
           status: 'Menunggu Respon',
