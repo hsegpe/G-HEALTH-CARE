@@ -408,7 +408,7 @@
 
       <!-- Footer Version & PT. GPE Identity -->
       <div class="mt-4 text-center space-y-1.5 px-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v3.1 PWA</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v3.2 PWA</span>
         <p class="text-[10.5px] font-medium text-slate-500 leading-relaxed">
           PT. Graha Prima Energy | SHE Departement | Industrial Hygiene &amp; Occupational Health
         </p>
@@ -2928,6 +2928,91 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
       return true;
     }
 
+    function openWhatsApp(waRaw, msg) {
+      const norm = normalizeWaNumber(waRaw || '');
+      const url = norm
+        ? buildWaDirectUrl(norm, msg)
+        : `https://wa.me/?text=${encodeURIComponent(msg || '')}`;
+      launchExternalWa(url);
+    }
+
+    function formatStandardRegNo(rec, seqIdx) {
+      const num = String(Math.max(1, Number(seqIdx) || 1)).padStart(3, '0');
+      const rawDate = String((rec && rec.date) || todayStr()).slice(0, 10);
+      const datePart = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+        ? rawDate.replace(/-/g, ',')
+        : todayStr().replace(/-/g, ',');
+      return `G-Health Care. ${num}. ${datePart}`;
+    }
+
+    async function sharePdfToWhatsApp({ sheetEl, fileName, phone, message, landscape = false, btnEl = null }) {
+      if (!sheetEl) {
+        openWhatsApp(phone, message);
+        return;
+      }
+      if (!window.html2canvas || !window.jspdf) {
+        showToast('Library PDF belum termuat, membuka WhatsApp langsung...', 'info');
+        openWhatsApp(phone, message);
+        return;
+      }
+      const origHtml = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = '<span>Menyiapkan PDF...</span>';
+      }
+      try {
+        const canvasOut = await html2canvas(sheetEl, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+        const imgData = canvasOut.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const orient = landscape ? (canvasOut.width >= canvasOut.height ? 'landscape' : 'portrait') : 'portrait';
+        const pdf = new jsPDF({ orientation: orient, unit: 'mm', format: 'a4' });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = landscape ? 8 : 12;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+        let renderW = maxW;
+        let renderH = (canvasOut.height * renderW) / canvasOut.width;
+        if (renderH > maxH) {
+          renderH = maxH;
+          renderW = (canvasOut.width * renderH) / canvasOut.height;
+        }
+        const offsetX = (pageW - renderW) / 2;
+        pdf.addImage(imgData, 'PNG', offsetX, margin, renderW, renderH);
+
+        const pdfBlob = pdf.output('blob');
+        const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          try {
+            await navigator.share({
+              files: [pdfFile],
+              title: fileName,
+              text: message
+            });
+            showToast('PDF siap dikirim ke WhatsApp!');
+            return;
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === 'AbortError') return;
+          }
+        }
+
+        // Desktop / fallback: auto-download PDF + buka chat WhatsApp pasien
+        pdf.save(fileName);
+        openWhatsApp(phone, message);
+        showToast('File PDF otomatis terunduh & WhatsApp dibuka — tinggal lampirkan file PDF-nya!');
+      } catch (err) {
+        showToast('Gagal menyiapkan PDF, membuka chat WhatsApp...', 'info');
+        openWhatsApp(phone, message);
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = origHtml;
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+    }
+
     function openWhatsAppControl(waRaw, patientName, title, due) {
       const norm = normalizeWaNumber(waRaw);
       if (!norm) {
@@ -4639,13 +4724,21 @@ Deno.serve(async () => {
 
       document.getElementById('sks-save-rec-btn').addEventListener('click', () => persistSksToRecord(false));
 
-      document.getElementById('sks-wa-btn').addEventListener('click', () => {
+      document.getElementById('sks-wa-btn').addEventListener('click', async () => {
         persistSksToRecord(true);
         const days = Math.max(1, Number(daysInp.value) || 1);
         const startIso = startInp.value || todayStr();
         const endIso = addDaysIso(startIso, days);
-        const msg = `*FAR GPE KM 32*\n\nHalo *${r.name}* (${r.nik}),\nSurat Keterangan Sakit (SKS) Anda telah tervalidasi:\n• No. Surat: *${r.sks_no}*\n• Lama Istirahat: *${days} hari* (${formatIndoDateLong(startIso)} s/d ${formatIndoDateLong(endIso)})\n• Dokter: *${r.doctor}*${r.paramedic ? `\n• Paramedis: *${r.paramedic}*` : ''}\n\nSemoga lekas pulih dan tetap jaga kesehatan.\n_Klinik PT. Graha Prima Energy_`;
-        openWhatsApp(r.phone || emp.phone || '', msg);
+        const msg = `*FAR GPE KM 32*\n\nHalo *${r.name}* (${r.nik}),\nBerikut terlampir file PDF Surat Keterangan Sakit (SKS) Anda yang telah tervalidasi:\n• No. Surat: *${r.sks_no}*\n• Lama Istirahat: *${days} hari* (${formatIndoDateLong(startIso)} s/d ${formatIndoDateLong(endIso)})\n• Dokter: *${r.doctor}*${r.paramedic ? `\n• Paramedis: *${r.paramedic}*` : ''}\n\nSemoga lekas pulih dan tetap jaga kesehatan.\n_Klinik PT. Graha Prima Energy_`;
+        const safeNik = String(r.nik || 'Karyawan').replace(/[^a-zA-Z0-9_-]/g, '_');
+        await sharePdfToWhatsApp({
+          sheetEl: document.getElementById('sks-preview-sheet'),
+          fileName: `SKS_${safeNik}_${r.sks_start || todayStr()}.pdf`,
+          phone: r.phone || emp.phone || '',
+          message: msg,
+          landscape: false,
+          btnEl: document.getElementById('sks-wa-btn')
+        });
       });
 
       document.getElementById('sks-print-btn').addEventListener('click', () => {
@@ -4885,7 +4978,7 @@ Deno.serve(async () => {
           <tr class="border-b border-slate-200/80 align-top hover:bg-teal-50/30 transition">
             <td class="py-2.5 px-2 whitespace-nowrap">
               <div class="font-bold text-slate-900">${formatIndoDateLong(r.date)}</div>
-              <div class="text-[10px] text-slate-500">${escapeHtml(r.id)}</div>
+              <div class="text-[8px] text-slate-400 font-medium tracking-tight mt-0.5">${escapeHtml(formatStandardRegNo(r, idx + 1))}</div>
             </td>
             <td class="py-2.5 px-2 whitespace-nowrap">
               <div class="font-bold text-slate-900">${escapeHtml(r.bp || '-')} mmHg</div>
@@ -5045,15 +5138,23 @@ Deno.serve(async () => {
         openEmployeeClinicModal(emp.id, 'exam');
       });
 
-      document.getElementById('book-wa-btn')?.addEventListener('click', () => {
+      document.getElementById('book-wa-btn')?.addEventListener('click', async () => {
         const last = visits[visits.length - 1];
         const nextTxt = highRiskEntry && highRiskEntry.next_control
           ? formatIndoDateLong(highRiskEntry.next_control)
           : nextSched
             ? `${formatIndoDateLong(nextSched.date)} (${nextSched.time || '09:00'} WIB)`
             : 'Sesuai anjuran dokter';
-        const msg = `*FAR GPE KM 32*\n\nHalo *${emp.name}* (${emp.nik}),\nRingkasan Buku Catatan Kontrol Kesehatan Anda:\n• Total Kunjungan: *${visits.length} kali*${last ? `\n• Kunjungan Terakhir: *${formatIndoDateLong(last.date)}*\n• Tensi / SpO2: *${last.bp || '-'} mmHg* / *${last.spo2 || '98%'}*\n• Diagnosa: *${last.diagnosis || '-'}*\n• Obat / Terapi: *${last.medicine || '-'}*` : ''}\n• Jadwal Kontrol Berikutnya: *${nextTxt}*\n\nTetap jaga kesehatan & keselamatan kerja.\n_Klinik PT. Graha Prima Energy_`;
-        openWhatsApp(emp.phone || '', msg);
+        const msg = `*FAR GPE KM 32*\n\nHalo *${emp.name}* (${emp.nik}),\nBerikut terlampir file PDF Buku Catatan Kontrol Kesehatan Anda:\n• Total Kunjungan: *${visits.length} kali*${last ? `\n• Kunjungan Terakhir: *${formatIndoDateLong(last.date)}*\n• Tensi / SpO2: *${last.bp || '-'} mmHg* / *${last.spo2 || '98%'}*\n• Diagnosa: *${last.diagnosis || '-'}*\n• Obat / Terapi: *${last.medicine || '-'}*` : ''}\n• Jadwal Kontrol Berikutnya: *${nextTxt}*\n\nTetap jaga kesehatan & keselamatan kerja.\n_Klinik PT. Graha Prima Energy_`;
+        const safeNik = String(emp.nik || emp.name || 'Karyawan').replace(/[^a-zA-Z0-9_-]/g, '_');
+        await sharePdfToWhatsApp({
+          sheetEl: document.getElementById('control-book-sheet'),
+          fileName: `Buku_Kontrol_${safeNik}_${todayStr()}.pdf`,
+          phone: emp.phone || '',
+          message: msg,
+          landscape: true,
+          btnEl: document.getElementById('book-wa-btn')
+        });
       });
 
       document.getElementById('book-print-btn')?.addEventListener('click', () => {
