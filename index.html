@@ -409,7 +409,7 @@
 
       <!-- Footer Version & PT. GPE Identity -->
       <div class="mt-4 text-center space-y-1.5 px-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v3.6 PWA</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v3.8 PWA</span>
         <p class="text-[10.5px] font-medium text-slate-500 leading-relaxed">
           PT. Graha Prima Energy | SHE Departement | Industrial Hygiene &amp; Occupational Health
         </p>
@@ -758,63 +758,63 @@
               <span><strong>Mode Privasi HR/HSE Aktif:</strong> Anda hanya melihat statistik agregat &amp; status Fit-to-Work. Detail diagnosa &amp; rekam medis individu disembunyikan secara otomatis.</span>
             </div>
           </div>
-          <!-- KPI Row -->
+          <!-- KPI Row (Clickable Panel Cards) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <div class="soft-teal neu-card-hover p-4 sm:p-5 rounded-2xl flex items-start justify-between">
+            <button type="button" data-kpi-card="records" class="text-left w-full soft-teal neu-card-hover p-4 sm:p-5 rounded-2xl flex items-start justify-between cursor-pointer hover:ring-2 hover:ring-teal-400/60 transition group">
               <div>
                 <p class="text-xs font-semibold text-teal-800/80">Total Health Record</p>
                 <p id="kpi-total-records" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0</p>
                 <p class="text-xs text-teal-600 font-medium mt-1.5 flex items-center gap-1">
                   <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-                  <span>Aktif bulan ini</span>
+                  <span>Klik untuk lihat data</span>
                 </p>
               </div>
-              <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition flex items-center justify-center shrink-0">
                 <i data-lucide="file-heart" class="w-5 h-5"></i>
               </div>
-            </div>
+            </button>
 
-            <div class="soft-sky neu-card-hover p-4 sm:p-5 rounded-2xl flex items-start justify-between">
+            <button type="button" data-kpi-card="schedules" class="text-left w-full soft-sky neu-card-hover p-4 sm:p-5 rounded-2xl flex items-start justify-between cursor-pointer hover:ring-2 hover:ring-sky-400/60 transition group">
               <div>
                 <p class="text-xs font-semibold text-sky-800/80">Control Schedule Aktif</p>
                 <p id="kpi-active-schedules" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0</p>
                 <p class="text-xs text-sky-600 font-medium mt-1.5 flex items-center gap-1">
                   <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                  <span>Menunggu kontrol</span>
+                  <span>Klik untuk lihat jadwal</span>
                 </p>
               </div>
-              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 group-hover:bg-sky-600 group-hover:text-white transition flex items-center justify-center shrink-0">
                 <i data-lucide="calendar-clock" class="w-5 h-5"></i>
               </div>
-            </div>
+            </button>
 
-            <div class="soft-amber neu-card-hover p-4 sm:p-5 rounded-2xl flex items-start justify-between">
+            <button type="button" data-kpi-card="high-risk" class="text-left w-full soft-amber neu-card-hover p-4 sm:p-5 rounded-2xl flex items-start justify-between cursor-pointer hover:ring-2 hover:ring-amber-400/60 transition group">
               <div>
                 <p class="text-xs font-semibold text-amber-800/80">Pantauan Risiko Tinggi</p>
                 <p id="kpi-high-risk" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0</p>
                 <p class="text-xs text-amber-600 font-medium mt-1.5 flex items-center gap-1">
                   <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
-                  <span>Perlu monitoring rutin</span>
+                  <span>Klik untuk lihat pasien</span>
                 </p>
               </div>
-              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white transition flex items-center justify-center shrink-0">
                 <i data-lucide="heart-pulse" class="w-5 h-5"></i>
               </div>
-            </div>
+            </button>
 
-            <div class="soft-rose neu-card-hover p-4 sm:p-5 rounded-2xl flex items-start justify-between">
+            <button type="button" data-kpi-card="reminders" class="text-left w-full soft-rose neu-card-hover p-4 sm:p-5 rounded-2xl flex items-start justify-between cursor-pointer hover:ring-2 hover:ring-rose-400/60 transition group">
               <div>
                 <p class="text-xs font-semibold text-rose-800/80">Reminder Belum Selesai</p>
                 <p id="kpi-pending-reminders" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0</p>
                 <p class="text-xs text-rose-600 font-medium mt-1.5 flex items-center gap-1">
                   <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
-                  <span>Tindakan segera</span>
+                  <span>Klik untuk lihat tugas</span>
                 </p>
               </div>
-              <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition flex items-center justify-center shrink-0">
                 <i data-lucide="bell" class="w-5 h-5"></i>
               </div>
-            </div>
+            </button>
           </div>
 
           <!-- Interactive Pie Charts Section -->
@@ -1373,6 +1373,14 @@
                 <button id="mess-sound-toggle-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition" title="Aktifkan/Matikan Bunyi Alert">
                   <i data-lucide="volume-2" class="w-4 h-4"></i>
                   <span id="mess-sound-label">Suara: Aktif</span>
+                </button>
+                <button id="mess-push-sub-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition" title="Aktifkan Pop-Up Notifikasi di Layar Terkunci HP">
+                  <i data-lucide="bell-plus" class="w-4 h-4"></i>
+                  <span id="mess-push-sub-label">Aktifkan Notif HP</span>
+                </button>
+                <button id="mess-push-test-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-indigo-700 border border-indigo-200 text-xs font-semibold transition" title="Kirim Tes Notifikasi ke HP Terdaftar">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  <span>Tes Notif HP</span>
                 </button>
               </div>
             </div>
@@ -3459,10 +3467,35 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
       return map[status] || 'bg-slate-100 text-slate-700 border-slate-200';
     }
 
+    // ==================== PWA MOBILE BACK BUTTON HISTORY MANAGER ====================
+    const pwaNavHistory = {
+      stack: ['dashboard'],
+      lastExitAttempt: 0,
+      seeded: false
+    };
+
+    function pushPwaState(payload) {
+      try {
+        if (window.location.hash && window.location.hash.indexOf('#lapor-mess') === 0) return;
+        window.history.pushState(Object.assign({ ghealth: true }, payload || {}), '', window.location.href);
+      } catch (e) {}
+    }
+
+    function seedPwaBackGuard() {
+      if (pwaNavHistory.seeded) return;
+      try {
+        if (window.location.hash && window.location.hash.indexOf('#lapor-mess') === 0) return;
+        window.history.replaceState({ ghealth: true, type: 'root', view: 'dashboard' }, '', window.location.href);
+        window.history.pushState({ ghealth: true, type: 'guard', view: activeView || 'dashboard' }, '', window.location.href);
+        pwaNavHistory.seeded = true;
+      } catch (e) {}
+    }
+
     function openModal(title, bodyHtml, opts = {}) {
       const overlay = document.getElementById('modal-overlay');
       const card = document.getElementById('modal-card');
       const body = document.getElementById('modal-body');
+      const wasHidden = overlay && overlay.classList.contains('hidden');
       if (card) {
         card.classList.remove('max-w-lg', 'max-w-4xl', 'max-w-5xl', 'max-w-6xl');
         card.classList.add(opts.book ? 'max-w-6xl' : (opts.wide ? 'max-w-5xl' : 'max-w-lg'));
@@ -3473,6 +3506,7 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
       document.body.style.overflow = 'hidden';
       body.scrollTop = 0;
       overlay.scrollTop = 0;
+      if (wasHidden) pushPwaState({ type: 'modal', view: activeView });
       if (window.lucide) lucide.createIcons();
     }
 
@@ -3953,7 +3987,15 @@ Deno.serve(async () => {
       `).join('') : '<div class="text-xs text-slate-400 py-6 text-center">Belum ada jadwal antrean atau kontrol.</div>';
     }
 
-    function switchView(viewName) {
+    function switchView(viewName, opts = {}) {
+      const prevView = activeView;
+      if (!opts.fromPopState && viewName && viewName !== prevView) {
+        if (pwaNavHistory.stack[pwaNavHistory.stack.length - 1] !== viewName) {
+          pwaNavHistory.stack.push(viewName);
+          if (pwaNavHistory.stack.length > 30) pwaNavHistory.stack.shift();
+        }
+        pushPwaState({ type: 'view', view: viewName });
+      }
       activeView = viewName;
       document.querySelectorAll('main > section').forEach(sec => {
         sec.classList.add('hidden');
@@ -6397,21 +6439,20 @@ Deno.serve(async () => {
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
               <div class="text-xs font-bold text-slate-800">Penanganan / Tindakan Tim Medik (pilih satu atau lebih):</div>
 
-              <!-- 1. Pemberian Obat -->
+              <!-- 1. Pemberian Obat (Multi-Obat + Satuan Strip/Tablet) -->
               <div class="p-2.5 rounded-xl bg-white border border-slate-200/90 space-y-2">
-                <label class="flex items-center gap-2 text-xs font-bold text-teal-800 cursor-pointer">
-                  <input type="checkbox" name="tr_obat" checked class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500" />
-                  <span>1. Pemberian Obat (Jenis Obat)</span>
-                </label>
-                <div id="tr-obat-box" class="space-y-2 pl-6">
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <select name="ph_item_id" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs">
-                      <option value="">-- Potong Stok Farmasi (Opsional) --</option>
-                      ${phOpts}
-                    </select>
-                    <input type="number" name="ph_qty" min="1" value="1" placeholder="Qty" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
-                  </div>
-                  <input name="medicine_text" placeholder="Ketik jenis obat &amp; dosis (contoh: Paracetamol 500mg 3x1, Ambroxol)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+                <div class="flex items-center justify-between gap-2">
+                  <label class="flex items-center gap-2 text-xs font-bold text-teal-800 cursor-pointer">
+                    <input type="checkbox" name="tr_obat" checked class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500" />
+                    <span>1. Pemberian Obat (Jenis Obat)</span>
+                  </label>
+                  <button type="button" id="btn-add-med-row" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-[11px] font-bold inline-flex items-center gap-1 transition">
+                    <i data-lucide="plus" class="w-3 h-3"></i> Tambah Obat
+                  </button>
+                </div>
+                <div id="tr-obat-box" class="space-y-2 pl-2 sm:pl-6">
+                  <div id="tr-med-rows" class="space-y-2"></div>
+                  <input name="medicine_text" placeholder="Catatan dosis / aturan pakai tambahan (opsional, contoh: 3x1 sesudah makan)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-slate-50/70" />
                 </div>
               </div>
 
@@ -6555,6 +6596,73 @@ Deno.serve(async () => {
         });
       };
       bindToggle('tr_obat', 'tr-obat-box');
+      const medRowsWrap = document.getElementById('tr-med-rows');
+      const addMedRowBtn = document.getElementById('btn-add-med-row');
+      function createMedRow(idx) {
+        const row = document.createElement('div');
+        row.className = 'tr-med-row p-2 rounded-lg bg-slate-50 border border-slate-200/90 space-y-1.5';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-teal-700 uppercase tracking-wide med-row-label">Obat #${idx}</span>
+            <button type="button" class="btn-remove-med-row text-[11px] text-rose-500 hover:text-rose-700 font-semibold px-1.5 py-0.5 rounded hover:bg-rose-50 transition ${idx === 1 ? 'hidden' : ''}">Hapus</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5">
+            <select class="tr-med-ph sm:col-span-5 px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs">
+              <option value="">-- Pilih Stok Farmasi (Opsional) --</option>
+              ${phOpts}
+            </select>
+            <input type="text" class="tr-med-name sm:col-span-3 px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" placeholder="Nama obat (cth: Paracetamol)" />
+            <input type="number" class="tr-med-qty sm:col-span-2 px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" min="1" value="1" placeholder="Jml" />
+            <select class="tr-med-unit sm:col-span-2 px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-teal-800">
+              <option value="Strip">Strip</option>
+              <option value="Tablet">Tablet</option>
+            </select>
+          </div>
+        `;
+        const phSel = row.querySelector('.tr-med-ph');
+        const nameInp = row.querySelector('.tr-med-name');
+        const unitSel = row.querySelector('.tr-med-unit');
+        const rmBtn = row.querySelector('.btn-remove-med-row');
+        phSel.addEventListener('change', () => {
+          const phItem = (state.pharmacy || []).find(x => x.id === phSel.value);
+          if (phItem) {
+            nameInp.value = phItem.name;
+            const u = String(phItem.unit || '').toLowerCase();
+            if (u.includes('tablet') || u.includes('tab')) unitSel.value = 'Tablet';
+            else if (u.includes('strip')) unitSel.value = 'Strip';
+          }
+        });
+        rmBtn.addEventListener('click', () => {
+          row.remove();
+          refreshMedRowLabels();
+        });
+        return row;
+      }
+      function refreshMedRowLabels() {
+        if (!medRowsWrap) return;
+        const rows = medRowsWrap.querySelectorAll('.tr-med-row');
+        rows.forEach((r, i) => {
+          const lbl = r.querySelector('.med-row-label');
+          if (lbl) lbl.textContent = `Obat #${i + 1}`;
+          const rm = r.querySelector('.btn-remove-med-row');
+          if (rm) rm.classList.toggle('hidden', rows.length <= 1);
+        });
+      }
+      if (medRowsWrap) {
+        medRowsWrap.appendChild(createMedRow(1));
+      }
+      if (addMedRowBtn && medRowsWrap) {
+        addMedRowBtn.addEventListener('click', () => {
+          const trObatCb = formEl.querySelector('[name="tr_obat"]');
+          if (trObatCb && !trObatCb.checked) {
+            trObatCb.checked = true;
+            document.getElementById('tr-obat-box')?.classList.remove('hidden');
+          }
+          const nextIdx = medRowsWrap.querySelectorAll('.tr-med-row').length + 1;
+          medRowsWrap.appendChild(createMedRow(nextIdx));
+          refreshMedRowLabels();
+        });
+      }
       bindToggle('tr_observasi', 'tr-obs-box');
       bindToggle('tr_sks', 'tr-sks-box', (checked) => {
         if (checked) document.getElementById('emp-exam-status').value = 'Unfit / SKS';
@@ -6593,18 +6701,32 @@ Deno.serve(async () => {
 
         if (fd.get('tr_obat')) {
           treatments.push('Pemberian Obat');
-          const phItemId = fd.get('ph_item_id');
-          const phQty = Math.max(1, Number(fd.get('ph_qty')) || 1);
-          if (phItemId) {
-            const phItem = (state.pharmacy || []).find(x => x.id === phItemId);
-            if (phItem) {
-              phItem.stock = Math.max(0, phItem.stock - phQty);
-              const phTxt = `${phItem.name} (${phQty} ${phItem.unit})`;
-              medStr = medStr ? `${medStr}, ${phTxt}` : phTxt;
-              state.pharmacyLogs = state.pharmacyLogs || [];
-              state.pharmacyLogs.unshift({ date: todayIso, item: phItem.name, delta: -phQty, note: `Pemeriksaan ${emp.name}` });
-              sbSyncOp(sb => sb.from('pharmacy_items').update({ stock: phItem.stock }).eq('id', phItem.id));
+          const medItemsList = [];
+          const medRows = formEl.querySelectorAll('.tr-med-row');
+          medRows.forEach(row => {
+            const phItemId = row.querySelector('.tr-med-ph')?.value || '';
+            const customName = (row.querySelector('.tr-med-name')?.value || '').trim();
+            const qtyVal = Math.max(1, Number(row.querySelector('.tr-med-qty')?.value) || 1);
+            const unitVal = row.querySelector('.tr-med-unit')?.value || 'Strip';
+            if (phItemId) {
+              const phItem = (state.pharmacy || []).find(x => x.id === phItemId);
+              if (phItem) {
+                phItem.stock = Math.max(0, phItem.stock - qtyVal);
+                const labelName = customName || phItem.name;
+                medItemsList.push(`${labelName} (${qtyVal} ${unitVal})`);
+                state.pharmacyLogs = state.pharmacyLogs || [];
+                state.pharmacyLogs.unshift({ date: todayIso, item: phItem.name, delta: -qtyVal, note: `Pemeriksaan ${emp.name} (${qtyVal} ${unitVal})` });
+                sbSyncOp(sb => sb.from('pharmacy_items').update({ stock: phItem.stock }).eq('id', phItem.id));
+                return;
+              }
             }
+            if (customName) {
+              medItemsList.push(`${customName} (${qtyVal} ${unitVal})`);
+            }
+          });
+          const extraMedText = medStr;
+          if (medItemsList.length) {
+            medStr = extraMedText ? `${medItemsList.join(', ')} — ${extraMedText}` : medItemsList.join(', ');
           }
           if (medStr) details.push(`Obat: ${medStr}`);
         }
@@ -9024,6 +9146,102 @@ Deno.serve(async (req) => {
     // ==================== TANGGAP SAKIT MESS GPE ENGINE (v3.4 PWA) ====================
     const MESS_CFG_KEY = 'ghealthcare_mess_cfg_v1';
     const MESS_MUTE_KEY = 'ghealthcare_mess_mute_v1';
+    const VAPID_PUBLIC_KEY = 'BHzW2k3BQScV8-hhMa0JwzCQet4FaADveAutnw-WkI4j8jp3_D6pN6SseuKGkfFDj_5GTMSskNAb0GTuXZ7SFrc';
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - base64String.length % 4) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+      return outputArray;
+    }
+
+    async function updatePushSubButtonUI() {
+      const btn = document.getElementById('mess-push-sub-btn');
+      const lbl = document.getElementById('mess-push-sub-label');
+      if (!btn || !lbl) return;
+      if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+        lbl.textContent = 'Notif HP (Buka di PWA)';
+        return;
+      }
+      try {
+        const reg = await navigator.serviceWorker.getRegistration();
+        const sub = reg ? await reg.pushManager.getSubscription() : null;
+        if (Notification.permission === 'granted' && sub) {
+          lbl.textContent = 'Notif HP: Aktif';
+          btn.className = 'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition';
+        } else {
+          lbl.textContent = 'Aktifkan Notif HP';
+          btn.className = 'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition';
+        }
+      } catch (e) {}
+    }
+
+    async function subscribeMessWebPush() {
+      if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+        showToast('Buka aplikasi G-Health Care yang sudah di-install di HP (HTTPS) untuk mengaktifkan Notif Layar Mati.', 'error');
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') {
+          showToast('Izin notifikasi ditolak browser. Aktifkan izin notifikasi di pengaturan HP/browser.', 'error');
+          return;
+        }
+        const reg = await navigator.serviceWorker.ready;
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+          });
+        }
+        const subJson = sub.toJSON();
+        if (supabaseClient && subJson && subJson.endpoint && subJson.keys) {
+          const { error } = await supabaseClient.from('push_subscriptions').upsert({
+            endpoint: subJson.endpoint,
+            p256dh: subJson.keys.p256dh,
+            auth: subJson.keys.auth,
+            user_email: (currentUser && currentUser.email) || '',
+            user_name: (currentUser && currentUser.name) || 'Tim Medik',
+            role: (currentUser && currentUser.role) || 'dokter',
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'endpoint' });
+          if (error) {
+            showToast('Notif lokal aktif, namun tabel push_subscriptions di Supabase belum dibuat: ' + error.message, 'error');
+          } else {
+            showToast('Notif Pop-Up Layar Mati HP berhasil diaktifkan & terdaftar ke server!');
+          }
+        } else {
+          showToast('Notif HP aktif di perangkat ini!');
+        }
+        updatePushSubButtonUI();
+      } catch (err) {
+        showToast('Gagal mengaktifkan Notif HP: ' + (err && err.message ? err.message : 'cek koneksi HTTPS'), 'error');
+      }
+    }
+
+    async function triggerServerWebPush(payload) {
+      if (!sbConfig || !sbConfig.url || !sbConfig.anonKey) return { ok: false, reason: 'no_supabase' };
+      try {
+        const fnUrl = sbConfig.url.replace(/\/$/, '') + '/functions/v1/send-mess-push';
+        const res = await fetch(fnUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': sbConfig.anonKey,
+            'Authorization': 'Bearer ' + sbConfig.anonKey
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) return { ok: false, status: res.status };
+        const data = await res.json().catch(() => ({}));
+        return { ok: true, data };
+      } catch (e) {
+        return { ok: false, reason: 'network' };
+      }
+    }
     let activeMessFilter = 'Menunggu Respon';
     let messBannerDismissed = false;
     let lastAlertedMessId = '';
@@ -9175,6 +9393,7 @@ Deno.serve(async (req) => {
       if (domEl && document.activeElement !== domEl) domEl.value = cfg.domain || 'https://ghealth.gsmartjobsitegamjo.com';
 
       updateMessSoundToggleUI();
+      updatePushSubButtonUI();
       renderMessQrPoster();
 
       const all = state.messReports || [];
@@ -9389,6 +9608,10 @@ Deno.serve(async (req) => {
         openPublicMessOverlay(loc, false, mess, room);
         return true;
       }
+      if (h.startsWith('#tanggap-mess')) {
+        setTimeout(() => { if (typeof switchView === 'function') switchView('mess-alert'); }, 400);
+        return true;
+      }
       return false;
     }
 
@@ -9471,6 +9694,26 @@ Deno.serve(async (req) => {
         updateMessSoundToggleUI();
         if (muted) playMessAlertChime();
         showToast(!muted ? 'Suara notifikasi Tanggap Mess dimatikan.' : 'Suara notifikasi Tanggap Mess diaktifkan!');
+      });
+
+      document.getElementById('mess-push-sub-btn')?.addEventListener('click', subscribeMessWebPush);
+
+      document.getElementById('mess-push-test-btn')?.addEventListener('click', async () => {
+        showToast('Mengirim tes Pop-Up Notifikasi ke semua HP Tim Medik terdaftar...', 'info');
+        const res = await triggerServerWebPush({
+          name: 'Tes Sistem Klinik',
+          dept: 'SHE Department',
+          mess_location: 'Site GAM • Mess Blok B',
+          complaint: 'Uji coba notifikasi Pop-Up layar mati HP Tim Medik G-Health Care',
+          urgency: 'Butuh Cepat',
+          is_test: true
+        });
+        if (res.ok) {
+          const sent = (res.data && typeof res.data.sent === 'number') ? res.data.sent : 1;
+          showToast(`Tes Notif HP terkirim ke ${sent} perangkat terdaftar!`);
+        } else {
+          showToast('Edge Function send-mess-push belum aktif di Supabase. Ikuti PANDUAN_PUSH_NOTIF_HP.txt di dalam zip.', 'error');
+        }
       });
 
       document.getElementById('mess-banner-open-btn')?.addEventListener('click', () => {
@@ -9606,6 +9849,15 @@ Deno.serve(async (req) => {
           } catch (err) { /* ignore network errors */ }
         }
 
+        // Kirim Web Push Pop-Up ke semua HP Dokter & Tim Medik terdaftar (walau layar HP mati)
+        triggerServerWebPush({
+          name: report.name,
+          dept: report.dept,
+          mess_location: report.mess_location,
+          complaint: report.complaint,
+          urgency: report.urgency
+        });
+
         const sumEl = document.getElementById('mess-pub-success-summary');
         if (sumEl) {
           sumEl.innerHTML = `
@@ -9661,12 +9913,197 @@ Deno.serve(async (req) => {
         btn.addEventListener('click', () => switchView(btn.dataset.goto));
       });
 
+      // Clickable Dashboard KPI Panel Cards
+      function openDashboardKpiModal(kpiType) {
+        const isPrivacy = typeof isHrPrivacyMode === 'function' && isHrPrivacyMode();
+        if (kpiType === 'records') {
+          const list = (state.records || []).slice();
+          const rowsHtml = list.length ? list.map(r => `
+            <tr class="hover:bg-teal-50/50 transition cursor-pointer" data-kpi-rec-id="${escapeHtml(r.id || '')}">
+              <td class="px-3 py-2 text-xs text-slate-600 whitespace-nowrap">${escapeHtml(r.date || '-')}</td>
+              <td class="px-3 py-2">
+                <div class="text-xs font-bold text-slate-900">${escapeHtml(r.name || '-')}</div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(r.nik || '-')} • ${escapeHtml(r.dept || '-')}</div>
+              </td>
+              <td class="px-3 py-2 text-xs font-semibold text-slate-800">${isPrivacy ? '<span class="italic text-slate-400">Disembunyikan (Privasi HR)</span>' : escapeHtml(r.diagnosis || '-')}</td>
+              <td class="px-3 py-2 text-xs text-slate-600">${isPrivacy ? '-' : escapeHtml(r.medicine || r.treatment || '-')}</td>
+              <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700">${escapeHtml(r.status || '-')}</span></td>
+            </tr>
+          `).join('') : '<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-slate-400">Belum ada data Health Record.</td></tr>';
+          openModal(`Total Health Record (${list.length} Data)`, `
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs text-slate-500">Klik salah satu baris untuk melihat detail rekam medis pasien.</p>
+                <button type="button" id="kpi-jump-view" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition">Buka Halaman Health Record →</button>
+              </div>
+              <div class="overflow-x-auto max-h-[60vh] border border-slate-200 rounded-xl">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-slate-50 sticky top-0 text-[11px] font-bold text-slate-600 uppercase">
+                    <tr><th class="px-3 py-2.5">Tanggal</th><th class="px-3 py-2.5">Karyawan</th><th class="px-3 py-2.5">Diagnosa</th><th class="px-3 py-2.5">Obat / Tindakan</th><th class="px-3 py-2.5">Status</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          `, { wide: true });
+          document.getElementById('kpi-jump-view')?.addEventListener('click', () => { closeModal(); switchView('health-record'); });
+          document.querySelectorAll('[data-kpi-rec-id]').forEach(tr => {
+            tr.addEventListener('click', () => {
+              if (!isPrivacy && tr.dataset.kpiRecId && typeof showRecordDetailModal === 'function') {
+                showRecordDetailModal(tr.dataset.kpiRecId);
+              }
+            });
+          });
+        } else if (kpiType === 'schedules') {
+          const list = (state.schedules || []).filter(sc => sc.status === 'Terjadwal');
+          const rowsHtml = list.length ? list.map(sc => `
+            <tr class="hover:bg-sky-50/50 transition">
+              <td class="px-3 py-2 text-xs font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(sc.date || '-')} <span class="text-slate-400">${escapeHtml(sc.time || '')}</span></td>
+              <td class="px-3 py-2">
+                <div class="text-xs font-bold text-slate-900">${escapeHtml(sc.name || '-')}</div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(sc.dept || '-')} • ${escapeHtml(sc.phone || '-')}</div>
+              </td>
+              <td class="px-3 py-2 text-xs text-slate-700">${escapeHtml(sc.type || '-')}</td>
+              <td class="px-3 py-2 text-xs text-slate-600">${escapeHtml(sc.doctor || '-')}</td>
+              <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700">${escapeHtml(sc.status || 'Terjadwal')}</span></td>
+            </tr>
+          `).join('') : '<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-slate-400">Tidak ada Control Schedule aktif saat ini.</td></tr>';
+          openModal(`Control Schedule Aktif (${list.length} Jadwal)`, `
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs text-slate-500">Daftar karyawan dengan jadwal kontrol berstatus <strong>Terjadwal</strong>.</p>
+                <button type="button" id="kpi-jump-view" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">Buka Control Schedule →</button>
+              </div>
+              <div class="overflow-x-auto max-h-[60vh] border border-slate-200 rounded-xl">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-slate-50 sticky top-0 text-[11px] font-bold text-slate-600 uppercase">
+                    <tr><th class="px-3 py-2.5">Tanggal & Jam</th><th class="px-3 py-2.5">Karyawan</th><th class="px-3 py-2.5">Jenis Kontrol</th><th class="px-3 py-2.5">Dokter</th><th class="px-3 py-2.5">Status</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          `, { wide: true });
+          document.getElementById('kpi-jump-view')?.addEventListener('click', () => { closeModal(); switchView('control-schedule'); });
+        } else if (kpiType === 'high-risk') {
+          const list = (state.monitoring || []).filter(m => m.risk === 'Risiko Tinggi');
+          const rowsHtml = list.length ? list.map(m => `
+            <tr class="hover:bg-amber-50/50 transition">
+              <td class="px-3 py-2">
+                <div class="text-xs font-bold text-slate-900">${escapeHtml(m.name || '-')}</div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(m.dept || '-')} • ${escapeHtml(m.phone || '-')}</div>
+              </td>
+              <td class="px-3 py-2 text-xs font-semibold text-amber-800">${isPrivacy ? 'Disembunyikan' : escapeHtml(m.condition || '-')}</td>
+              <td class="px-3 py-2 text-xs text-slate-700 whitespace-nowrap">TD ${escapeHtml(m.sys || '-')}/${escapeHtml(m.dia || '-')} • GDS ${escapeHtml(m.glucose || '-')}</td>
+              <td class="px-3 py-2 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(m.updated || '-')}</td>
+              <td class="px-3 py-2 text-xs text-slate-600">${isPrivacy ? '-' : escapeHtml(m.note || '-')}</td>
+            </tr>
+          `).join('') : '<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-slate-400">Belum ada pasien dalam kategori Risiko Tinggi.</td></tr>';
+          openModal(`Pantauan Risiko Tinggi (${list.length} Pasien)`, `
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs text-slate-500">Karyawan yang memerlukan pemantauan rutin oleh tim medis & dokter.</p>
+                <button type="button" id="kpi-jump-view" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">Buka Health Monitoring →</button>
+              </div>
+              <div class="overflow-x-auto max-h-[60vh] border border-slate-200 rounded-xl">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-slate-50 sticky top-0 text-[11px] font-bold text-slate-600 uppercase">
+                    <tr><th class="px-3 py-2.5">Karyawan</th><th class="px-3 py-2.5">Kondisi</th><th class="px-3 py-2.5">Vital</th><th class="px-3 py-2.5">Update</th><th class="px-3 py-2.5">Catatan</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          `, { wide: true });
+          document.getElementById('kpi-jump-view')?.addEventListener('click', () => { closeModal(); switchView('health-monitoring'); });
+        } else if (kpiType === 'reminders') {
+          const list = (state.reminders || []).filter(r => !r.done);
+          const rowsHtml = list.length ? list.map(r => `
+            <tr class="hover:bg-rose-50/50 transition">
+              <td class="px-3 py-2 text-xs font-bold text-slate-900">${escapeHtml(r.title || '-')}</td>
+              <td class="px-3 py-2 text-xs text-slate-700">${escapeHtml(r.patient_name || '-')}</td>
+              <td class="px-3 py-2 text-xs text-slate-600">${escapeHtml(r.category || '-')}</td>
+              <td class="px-3 py-2 text-xs font-semibold text-rose-700 whitespace-nowrap">${escapeHtml(r.due || '-')}</td>
+              <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700">${escapeHtml(r.priority || 'Normal')}</span></td>
+            </tr>
+          `).join('') : '<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-slate-400">Semua reminder sudah selesai!</td></tr>';
+          openModal(`Reminder Belum Selesai (${list.length} Tugas)`, `
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs text-slate-500">Daftar pengingat kontrol & WA yang masih menunggu tindak lanjut.</p>
+                <button type="button" id="kpi-jump-view" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">Buka Reminder & WA →</button>
+              </div>
+              <div class="overflow-x-auto max-h-[60vh] border border-slate-200 rounded-xl">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-slate-50 sticky top-0 text-[11px] font-bold text-slate-600 uppercase">
+                    <tr><th class="px-3 py-2.5">Judul</th><th class="px-3 py-2.5">Pasien</th><th class="px-3 py-2.5">Kategori</th><th class="px-3 py-2.5">Jatuh Tempo</th><th class="px-3 py-2.5">Prioritas</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          `, { wide: true });
+          document.getElementById('kpi-jump-view')?.addEventListener('click', () => { closeModal(); switchView('reminder'); });
+        }
+      }
+      document.querySelectorAll('[data-kpi-card]').forEach(card => {
+        card.addEventListener('click', () => openDashboardKpiModal(card.dataset.kpiCard));
+      });
+
+      // PWA Mobile Hardware Back Button Guard
+      seedPwaBackGuard();
+      window.addEventListener('popstate', () => {
+        // Ignore if public mess form is active
+        const pubView = document.getElementById('mess-public-overlay');
+        if (pubView && !pubView.classList.contains('hidden')) return;
+
+        // 1. Close photo lightbox if open
+        const lb = document.getElementById('photo-lightbox-modal');
+        if (lb && !lb.classList.contains('hidden')) {
+          lb.classList.add('hidden');
+          pushPwaState({ type: 'guard', view: activeView });
+          return;
+        }
+        // 2. Close active modal if open
+        const modalOv = document.getElementById('modal-overlay');
+        if (modalOv && !modalOv.classList.contains('hidden')) {
+          closeModal();
+          pushPwaState({ type: 'guard', view: activeView });
+          return;
+        }
+        // 3. Close mobile sidebar if open
+        const sbEl = document.getElementById('sidebar');
+        const bdEl = document.getElementById('sidebar-backdrop');
+        if (sbEl && !sbEl.classList.contains('-translate-x-full')) {
+          sbEl.classList.add('-translate-x-full');
+          if (bdEl) bdEl.classList.add('hidden');
+          pushPwaState({ type: 'guard', view: activeView });
+          return;
+        }
+        // 4. Navigate back to previous view or dashboard
+        if (activeView && activeView !== 'dashboard') {
+          if (pwaNavHistory.stack.length > 1) pwaNavHistory.stack.pop();
+          const prev = pwaNavHistory.stack[pwaNavHistory.stack.length - 1] || 'dashboard';
+          switchView(prev, { fromPopState: true });
+          if (prev === 'dashboard') pushPwaState({ type: 'guard', view: 'dashboard' });
+          return;
+        }
+        // 5. Already on dashboard: require double-back within 2.5s to exit
+        const now = Date.now();
+        if (now - pwaNavHistory.lastExitAttempt > 2500) {
+          pwaNavHistory.lastExitAttempt = now;
+          pushPwaState({ type: 'guard', view: 'dashboard' });
+          showToast('Tekan tombol Kembali sekali lagi untuk keluar aplikasi');
+        }
+      });
+
       // Mobile sidebar toggle
       const sidebar = document.getElementById('sidebar');
       const backdrop = document.getElementById('sidebar-backdrop');
       document.getElementById('open-sidebar-btn').addEventListener('click', () => {
         sidebar.classList.remove('-translate-x-full');
         backdrop.classList.remove('hidden');
+        pushPwaState({ type: 'sidebar', view: activeView });
       });
       const closeMobileNav = () => {
         sidebar.classList.add('-translate-x-full');
