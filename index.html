@@ -51,15 +51,53 @@
       overscroll-behavior: contain;
       touch-action: pan-y;
     }
+    #login-overlay {
+      display: block !important;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: max(1.25rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom)) 1rem;
+    }
+    #login-overlay.hidden {
+      display: none !important;
+    }
+    #login-card-shell {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      min-height: calc(100dvh - 3rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
     @media (max-width: 640px) {
       #login-overlay {
-        padding-top: max(1.25rem, env(safe-area-inset-top));
+        padding-top: max(1rem, env(safe-area-inset-top));
         padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
         padding-left: 1rem;
         padding-right: 1rem;
       }
       #login-card-shell {
         max-width: 100%;
+        min-height: auto;
+        justify-content: flex-start;
+        padding-top: 0.75rem;
+        padding-bottom: 1.5rem;
+      }
+      .gpe-orbit-wrap {
+        width: 96px !important;
+        height: 96px !important;
+        margin-bottom: 0.75rem !important;
+      }
+      .gpe-orbit-wrap > div:last-child {
+        width: 78px !important;
+        height: 78px !important;
+        padding: 0.5rem !important;
       }
       #app-shell header {
         padding-top: env(safe-area-inset-top);
@@ -328,6 +366,7 @@
     body.role-viewer #emp-add-btn,
     body.role-viewer #emp-import-btn,
     body.role-viewer #hr-add-btn,
+    body.role-viewer #cs-add-highrisk-btn,
     body.role-viewer #hm-add-btn,
     body.role-viewer #rem-add-btn {
       display: none !important;
@@ -490,8 +529,8 @@
   <!-- Top Progress Bar -->
   <div id="top-progress-bar" class="no-print"></div>
   <!-- ==================== MANDATORY LOGIN SCREEN (MODERN EXECUTIVE) ==================== -->
-  <div id="login-overlay" class="fixed inset-0 z-50 login-studio-bg flex items-start sm:items-center justify-center py-6 px-4 overflow-y-auto no-print">
-    <div id="login-card-shell" class="w-full max-w-[420px] mx-auto my-auto flex flex-col items-center view-animate">
+  <div id="login-overlay" class="fixed inset-0 z-50 login-studio-bg overflow-y-auto no-print">
+    <div id="login-card-shell" class="w-full max-w-[420px] mx-auto flex flex-col items-center">
       <!-- Glowing Orbital GPE Logo -->
       <div class="gpe-orbit-wrap mb-4">
         <div class="gpe-orbit-ring"></div>
@@ -562,15 +601,8 @@
         </form>
       </div>
 
-      <!-- PWA Install Button (Login) -->
-      <button type="button" id="login-pwa-install-btn" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 hover:bg-teal-50 border border-teal-200/80 text-teal-700 text-xs font-bold shadow-sm transition active:scale-95">
-        <i data-lucide="smartphone" class="w-3.5 h-3.5 text-teal-600"></i>
-        <span>Install Aplikasi di HP / Desktop</span>
-      </button>
-
-      <!-- Footer Version & PT. GPE Identity -->
-      <div class="mt-4 text-center space-y-1.5 px-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-[11px] font-bold text-teal-700">G-Health Care v4.2 PWA</span>
+      <!-- PT. GPE Identity Footer -->
+      <div class="mt-5 text-center px-2">
         <p class="text-[10.5px] font-medium text-slate-500 leading-relaxed">
           PT. Graha Prima Energy | SHE DEPARTEMENT | Industrial Hygiene &amp; Occupational Health
         </p>
@@ -732,13 +764,6 @@
             <span>Health Monitoring</span>
           </span>
           <span id="badge-monitoring" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-semibold">0</span>
-        </button>
-        <button type="button" data-view="reminder" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-100 transition">
-          <span class="flex items-center gap-3">
-            <i data-lucide="bell-ring" class="w-4 h-4"></i>
-            <span>Reminder</span>
-          </span>
-          <span id="badge-reminder" class="text-[11px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-semibold">0</span>
         </button>
         <button type="button" data-view="mess-alert" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-100 transition">
           <span class="flex items-center gap-3">
@@ -971,15 +996,15 @@
 
             <button type="button" data-kpi-card="reminders" class="text-left w-full soft-rose neu-card-hover p-4 sm:p-5 rounded-2xl flex items-start justify-between cursor-pointer hover:ring-2 hover:ring-rose-400/60 transition group">
               <div>
-                <p class="text-xs font-semibold text-rose-800/80">Reminder Belum Selesai</p>
+                <p class="text-xs font-semibold text-rose-800/80">Kontrol Mendesak (&le;3 Hari)</p>
                 <p id="kpi-pending-reminders" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0</p>
                 <p class="text-xs text-rose-600 font-medium mt-1.5 flex items-center gap-1">
-                  <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
-                  <span>Klik untuk lihat tugas</span>
+                  <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                  <span>Klik untuk lihat jadwal</span>
                 </p>
               </div>
               <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition flex items-center justify-center shrink-0">
-                <i data-lucide="bell" class="w-5 h-5"></i>
+                <i data-lucide="alarm-clock" class="w-5 h-5"></i>
               </div>
             </button>
           </div>
@@ -1071,10 +1096,10 @@
             <div class="neu-surface rounded-2xl p-5">
               <div class="flex items-center justify-between mb-3.5">
                 <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <i data-lucide="bell-ring" class="w-4 h-4 text-rose-600"></i>
-                  <span>Reminder Prioritas</span>
+                  <i data-lucide="shield-alert" class="w-4 h-4 text-rose-600"></i>
+                  <span>Kontrol Prioritas</span>
                 </h3>
-                <button type="button" data-goto="reminder" class="text-xs font-semibold text-teal-600 hover:text-teal-700">Kelola Reminder &rarr;</button>
+                <button type="button" data-goto="control-schedule" class="text-xs font-semibold text-teal-600 hover:text-teal-700">Kelola Kontrol &rarr;</button>
               </div>
               <div id="dash-urgent-reminders" class="space-y-2.5"></div>
             </div>
@@ -1197,6 +1222,10 @@
                 <button id="cs-mode-split" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-teal-700 shadow-sm">2 Panel</button>
                 <button id="cs-mode-tabs" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">Tab Kategori</button>
               </div>
+              <button id="cs-add-highrisk-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                <span>+ Risiko Tinggi</span>
+              </button>
               <button id="cs-add-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
                 <i data-lucide="calendar-plus" class="w-4 h-4"></i>
                 <span>Jadwal Kontrol Baru</span>
@@ -3743,28 +3772,28 @@ create policy "Allow read own profile" on user_profiles for select using (auth.u
       dokter: {
         role: 'dokter', name: 'dr. Annisa', initials: 'DA', subtitle: 'Role: Admin (Dokter / Tim Medik)',
         avatarClass: 'bg-teal-100 text-teal-700',
-        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'mess-alert', 'pharmacy', 'report', 'users-manage'],
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'mess-alert', 'pharmacy', 'report', 'users-manage'],
         defaultView: 'dashboard',
         canEdit: true, isAdmin: true
       },
       hr: {
         role: 'hr', name: 'SHE Department (PT. GPE)', initials: 'SH', subtitle: 'Role: Admin (SHE / HR)',
         avatarClass: 'bg-indigo-100 text-indigo-700',
-        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'mess-alert', 'pharmacy', 'report', 'users-manage'],
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'mess-alert', 'pharmacy', 'report', 'users-manage'],
         defaultView: 'dashboard',
         canEdit: true, isAdmin: true
       },
       admin: {
         role: 'admin', name: 'Admin Klinik PT. GPE', initials: 'AD', subtitle: 'Role: Admin (Akses Penuh)',
         avatarClass: 'bg-teal-100 text-teal-700',
-        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'mess-alert', 'pharmacy', 'report', 'users-manage'],
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'mess-alert', 'pharmacy', 'report', 'users-manage'],
         defaultView: 'dashboard',
         canEdit: true, isAdmin: true
       },
       viewer: {
         role: 'viewer', name: 'Pelihat (Read-Only)', initials: 'PL', subtitle: 'Role: Pelihat (Read-Only)',
         avatarClass: 'bg-sky-100 text-sky-700',
-        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'reminder', 'mess-alert', 'pharmacy', 'report'],
+        views: ['dashboard', 'employees', 'health-record', 'control-schedule', 'health-monitoring', 'mess-alert', 'pharmacy', 'report'],
         defaultView: 'dashboard',
         canEdit: false, isAdmin: false
       },
@@ -4285,15 +4314,25 @@ Deno.serve(async () => {
 
     // ==================== SIDEBAR BADGES & KPIS ====================
     function updateCounters() {
-      const activeSchedules = state.schedules.filter(s => s.status === 'Terjadwal').length;
-      const highRisk = state.monitoring.filter(m => m.risk === 'Risiko Tinggi').length;
-      const pendingRem = state.reminders.filter(r => !r.done).length;
+      if (typeof syncAutoRemindersFromMonitoringAndHighRisk === 'function') {
+        syncAutoRemindersFromMonitoringAndHighRisk();
+      }
+      const activeSchedules = (state.schedules || []).filter(s => s.status !== 'Selesai').length;
+      const highRisk = (state.highRisk || []).filter(h => h.status !== 'Selesai Ditangani').length || (state.monitoring || []).filter(m => m.risk === 'Risiko Tinggi').length;
+      const todayMs = new Date().setHours(0, 0, 0, 0);
+      const urgentSchedules = (state.schedules || []).filter(s => {
+        if (s.status === 'Selesai') return false;
+        const cleanDate = String(s.date || '').trim().slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) return false;
+        const diffDays = Math.round((new Date(cleanDate + 'T00:00:00') - todayMs) / 86400000);
+        return diffDays <= 3;
+      }).length;
 
       document.getElementById('badge-records').textContent = state.records.length;
       const bEmp = document.getElementById('badge-employees'); if (bEmp) bEmp.textContent = (state.employees || []).length;
       document.getElementById('badge-schedule').textContent = activeSchedules;
       document.getElementById('badge-monitoring').textContent = state.monitoring.length;
-      document.getElementById('badge-reminder').textContent = pendingRem;
+      const pendingRem = urgentSchedules;
       const pendingMess = (state.messReports || []).filter(mr => mr.status === 'Menunggu Respon').length;
       const badgeMess = document.getElementById('badge-mess');
       updateMessLiveBanner();
@@ -10445,33 +10484,42 @@ Deno.serve(async (req) => {
           `, { wide: true });
           document.getElementById('kpi-jump-view')?.addEventListener('click', () => { closeModal(); switchView('health-monitoring'); });
         } else if (kpiType === 'reminders') {
-          const list = (state.reminders || []).filter(r => !r.done);
-          const rowsHtml = list.length ? list.map(r => `
+          const todayMs = new Date().setHours(0, 0, 0, 0);
+          const list = (state.schedules || []).filter(s => {
+            if (s.status === 'Selesai') return false;
+            const cleanDate = String(s.date || '').trim().slice(0, 10);
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) return false;
+            return Math.round((new Date(cleanDate + 'T00:00:00') - todayMs) / 86400000) <= 3;
+          });
+          const rowsHtml = list.length ? list.map(s => {
+            const cd = getControlCountdownBadge(s.date, s.status);
+            const catLabel = classifyScheduleCategory(s) === 'high_risk' ? 'Penyakit Risiko Tinggi' : 'Evaluasi Pasca SKS & MCU';
+            return `
             <tr class="hover:bg-rose-50/50 transition">
-              <td class="px-3 py-2 text-xs font-bold text-slate-900">${escapeHtml(r.title || '-')}</td>
-              <td class="px-3 py-2 text-xs text-slate-700">${escapeHtml(r.patient_name || '-')}</td>
-              <td class="px-3 py-2 text-xs text-slate-600">${escapeHtml(r.category || '-')}</td>
-              <td class="px-3 py-2 text-xs font-semibold text-rose-700 whitespace-nowrap">${escapeHtml(r.due || '-')}</td>
-              <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700">${escapeHtml(r.priority || 'Normal')}</span></td>
-            </tr>
-          `).join('') : '<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-slate-400">Semua reminder sudah selesai!</td></tr>';
-          openModal(`Reminder Belum Selesai (${list.length} Tugas)`, `
+              <td class="px-3 py-2 text-xs font-bold text-slate-900">${escapeHtml(s.name || '-')}</td>
+              <td class="px-3 py-2 text-xs text-slate-700">${escapeHtml(catLabel)}</td>
+              <td class="px-3 py-2 text-xs text-slate-600">${escapeHtml(s.type || '-')}</td>
+              <td class="px-3 py-2 text-xs font-semibold text-rose-700 whitespace-nowrap">${escapeHtml(s.date || '-')}</td>
+              <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${cd.cls}">${escapeHtml(cd.text)}</span></td>
+            </tr>`;
+          }).join('') : '<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-slate-400">Tidak ada jadwal kontrol mendesak (&le;3 hari).</td></tr>';
+          openModal(`Kontrol Mendesak & Terlewat (${list.length} Pasien)`, `
             <div class="space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="text-xs text-slate-500">Daftar pengingat kontrol & WA yang masih menunggu tindak lanjut.</p>
-                <button type="button" id="kpi-jump-view" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">Buka Reminder & WA →</button>
+                <p class="text-xs text-slate-500">Daftar karyawan dengan jadwal kontrol &le;3 hari lagi, hari ini, atau terlewat.</p>
+                <button type="button" id="kpi-jump-view" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">Buka Control Schedule →</button>
               </div>
               <div class="overflow-x-auto max-h-[60vh] border border-slate-200 rounded-xl">
                 <table class="w-full text-left border-collapse">
                   <thead class="bg-slate-50 sticky top-0 text-[11px] font-bold text-slate-600 uppercase">
-                    <tr><th class="px-3 py-2.5">Judul</th><th class="px-3 py-2.5">Pasien</th><th class="px-3 py-2.5">Kategori</th><th class="px-3 py-2.5">Jatuh Tempo</th><th class="px-3 py-2.5">Prioritas</th></tr>
+                    <tr><th class="px-3 py-2.5">Karyawan</th><th class="px-3 py-2.5">Kategori</th><th class="px-3 py-2.5">Agenda Kontrol</th><th class="px-3 py-2.5">Tanggal</th><th class="px-3 py-2.5">Sisa Waktu</th></tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
                 </table>
               </div>
             </div>
           `, { wide: true });
-          document.getElementById('kpi-jump-view')?.addEventListener('click', () => { closeModal(); switchView('reminder'); });
+          document.getElementById('kpi-jump-view')?.addEventListener('click', () => { closeModal(); switchView('control-schedule'); });
         }
       }
       document.querySelectorAll('[data-kpi-card]').forEach(card => {
@@ -10577,7 +10625,8 @@ Deno.serve(async (req) => {
       document.getElementById('hr-add-btn').addEventListener('click', openAddRecordModal);
       document.getElementById('cs-add-btn').addEventListener('click', openAddScheduleModal);
       document.getElementById('hm-add-btn').addEventListener('click', () => openMonitoringModal(null));
-      document.getElementById('rem-add-btn').addEventListener('click', openAddReminderModal);
+      document.getElementById('rem-add-btn')?.addEventListener('click', openAddReminderModal);
+      document.getElementById('cs-add-highrisk-btn')?.addEventListener('click', () => openHighRiskModal());
     document.getElementById('highrisk-add-btn')?.addEventListener('click', () => openHighRiskModal());
     document.getElementById('highrisk-cat-pills')?.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-hr-cat]');
@@ -10695,8 +10744,8 @@ Deno.serve(async (req) => {
       });
 
       // Reminder filters
-      document.getElementById('rem-cat-filter').addEventListener('change', renderReminders);
-      document.getElementById('rem-prio-filter').addEventListener('change', renderReminders);
+      document.getElementById('rem-cat-filter')?.addEventListener('change', renderReminders);
+      document.getElementById('rem-prio-filter')?.addEventListener('change', renderReminders);
 
       // Report actions
       document.getElementById('export-csv-btn').addEventListener('click', exportRecordsCSV);
@@ -11035,8 +11084,8 @@ Deno.serve(async (req) => {
       });
 
       // WA Gateway Otomatis listeners
-      document.getElementById('wa-gw-config-btn').addEventListener('click', openWaGatewayModal);
-      document.getElementById('wa-run-h1-btn').addEventListener('click', async () => {
+      document.getElementById('wa-gw-config-btn')?.addEventListener('click', openWaGatewayModal);
+      document.getElementById('wa-run-h1-btn')?.addEventListener('click', async () => {
         const targets = state.reminders.filter(r => !r.done && !r.notified && r.wa_number);
         if (!targets.length) {
           showToast('Semua reminder WA H-1 sudah terkirim!', 'info');
@@ -11116,7 +11165,7 @@ Deno.serve(async (req) => {
 
       function updatePwaInstallButtons() {
         const installed = isRunningStandalone();
-        ['login-pwa-install-btn', 'sidebar-pwa-install-btn'].forEach(id => {
+        ['sidebar-pwa-install-btn'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.toggle('hidden', installed);
         });
@@ -11195,7 +11244,6 @@ Deno.serve(async (req) => {
         showToast('Aplikasi G-Health Care berhasil terinstal!');
       });
 
-      document.getElementById('login-pwa-install-btn')?.addEventListener('click', handlePwaInstallClick);
       document.getElementById('sidebar-pwa-install-btn')?.addEventListener('click', handlePwaInstallClick);
       updatePwaInstallButtons();
 

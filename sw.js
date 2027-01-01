@@ -1,5 +1,5 @@
 // G-Health Care PT. Graha Prima Energy — PWA Service Worker (Standalone Network-First)
-const CACHE_NAME = 'g-health-care-pwa-v4.2';
+const CACHE_NAME = 'g-health-care-pwa-v4.4';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
