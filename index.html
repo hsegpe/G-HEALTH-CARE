@@ -5153,7 +5153,8 @@ Deno.serve(async () => {
               </div>
               <div>
                 <label class="block text-[11px] font-semibold text-slate-700 mb-1">Diagnosa / Keterangan Medis (Opsional di Surat)</label>
-                <input id="sks-diag-inp" type="text" value="${escapeHtml(initDiag)}" placeholder="Contoh: ISPA / Observasi Febris / Perlu istirahat penuh" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <input id="sks-diag-inp" type="text" list="gpe-diagnosis-datalist" value="${escapeHtml(initDiag)}" placeholder="Pilih atau ketik diagnosa manual..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <datalist id="gpe-diagnosis-datalist">${GPE_DIAGNOSIS_LIST.map(d => `<option value="${escapeHtml(d)}"></option>`).join('')}</datalist>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
@@ -5990,6 +5991,54 @@ Deno.serve(async () => {
 
 
 
+    const GPE_DIAGNOSIS_LIST = [
+      'Commound Cold',
+      'Cepalgia',
+      'Gastritis',
+      'Diare',
+      'Miyalgia',
+      'Hipertensi',
+      'Commound Cough',
+      'Dermatitis',
+      'LBP',
+      'Frunkel'
+    ];
+
+    function buildDiagnosisFieldHtml(prefix) {
+      const opts = GPE_DIAGNOSIS_LIST.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+      return `
+        <select id="${prefix}-diag-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <option value="">-- Pilih Diagnosa --</option>
+          ${opts}
+          <option value="__MANUAL__">+ Lainnya (Input Manual)</option>
+        </select>
+        <input id="${prefix}-diag-manual" type="text" placeholder="Ketik diagnosa manual di sini..." class="hidden mt-2 w-full px-3 py-2 rounded-xl border border-teal-300 bg-teal-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <input type="hidden" name="diagnosis" id="${prefix}-diag-value" value="" />
+      `;
+    }
+
+    function bindDiagnosisField(prefix) {
+      const sel = document.getElementById(`${prefix}-diag-select`);
+      const man = document.getElementById(`${prefix}-diag-manual`);
+      const hid = document.getElementById(`${prefix}-diag-value`);
+      if (!sel || !man || !hid) return;
+      sel.addEventListener('change', () => {
+        if (sel.value === '__MANUAL__') {
+          man.classList.remove('hidden');
+          hid.value = man.value.trim();
+          setTimeout(() => man.focus(), 40);
+        } else {
+          man.classList.add('hidden');
+          hid.value = sel.value;
+        }
+      });
+      man.addEventListener('input', () => {
+        if (sel.value === '__MANUAL__') {
+          hid.value = man.value.trim();
+        }
+      });
+    }
+
     function openAddRecordModal() {
       openModal('Tambah Health Record Baru', `
         <form id="add-record-form" class="space-y-3.5 text-xs sm:text-sm">
@@ -6019,8 +6068,8 @@ Deno.serve(async () => {
               ${renderDeptSelectHtml('Departemen Produksi')}
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Diagnosa (Diisi Dokter / Medik)</label>
-              <input name="diagnosis" type="text" value="" placeholder="Kosong — diisi manual oleh Dokter / Tim Medik" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Diagnosa (Pilih Daftar / Input Manual)</label>
+              ${buildDiagnosisFieldHtml('hr-add')}
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -6080,6 +6129,7 @@ Deno.serve(async () => {
       `);
       document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
       const addRecForm = document.getElementById('add-record-form');
+      bindDiagnosisField('hr-add');
       bindVendorManualToggle(addRecForm);
       bindPhotoDocWidget('hr-add', () => document.getElementById('add-rec-jobsite')?.value || 'Site GAM');
       addRecForm.addEventListener('submit', (e) => {
@@ -6862,8 +6912,8 @@ Deno.serve(async () => {
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Diagnosa (Diisi Dokter / Medik)</label>
-                <input name="diagnosis" type="text" value="" placeholder="Kosong — diisi manual oleh Dokter / Tim Medik" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Diagnosa (Pilih Daftar / Input Manual)</label>
+                ${buildDiagnosisFieldHtml('emp-exam')}
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Status Fit-to-Work</label>
@@ -7022,6 +7072,7 @@ Deno.serve(async () => {
         </div>
       `);
 
+      bindDiagnosisField('emp-exam');
       const tabExam = document.getElementById('emp-tab-exam');
       const tabHist = document.getElementById('emp-tab-history');
       const formEl = document.getElementById('emp-clinic-exam-form');
